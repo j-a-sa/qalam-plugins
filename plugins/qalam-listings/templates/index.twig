@@ -1,0 +1,83 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}q-listings{% endblock %}
+
+{% block content %}
+<section class="q-wrap q-wrap--wide qls">
+    <style>
+        .qls{padding-block:2rem 3rem}
+        .qls h1{margin:0 0 .5rem}
+        .qls-intro{color:var(--q-muted,#64748b);max-width:720px;white-space:pre-line;margin:0}
+        .qls-filters{display:grid;gap:.75rem;grid-template-columns:2fr repeat(5,minmax(0,1fr)) auto;align-items:end;margin:1.5rem 0 .75rem;padding:1rem;border:1px solid var(--q-border,rgba(0,0,0,.1));border-radius:1rem;background:var(--q-surface,#fff)}
+        .qls-filters label{display:flex;flex-direction:column;gap:.3rem;font-size:.8rem;font-weight:700;color:var(--q-muted,#64748b);min-width:0}
+        .qls-filters input,.qls-filters select{font:inherit;font-weight:400;color:var(--q-text,#111);background:var(--q-background,#fff);border:1px solid var(--q-border,rgba(0,0,0,.2));border-radius:.6rem;padding:.55rem .7rem;min-height:44px;width:100%;box-sizing:border-box}
+        .qls-filters input:focus-visible,.qls-filters select:focus-visible{outline:3px solid var(--q-accent,#1fbf9f);outline-offset:1px}
+        .qls-filters__actions{display:flex;gap:.5rem;align-items:center}
+        .qls-filters button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:.6rem;padding:.55rem 1.2rem;min-height:44px;background:var(--q-primary,#0f3d3e);color:#fff;white-space:nowrap}
+        .qls-filters__reset{font-size:.85rem;color:var(--q-muted,#64748b);white-space:nowrap}
+        @media(max-width:1000px){.qls-filters{grid-template-columns:repeat(3,minmax(0,1fr))}.qls-filters__q{grid-column:1/-1}.qls-filters__actions{grid-column:1/-1}}
+        @media(max-width:580px){.qls-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.qls-filters__actions button{flex:1}}
+        .qls-count{font-size:.9rem;color:var(--q-muted,#64748b);margin:0}
+        .qls-empty{padding:3rem 1rem;text-align:center;color:var(--q-muted,#64748b);border:1px dashed var(--q-border,rgba(0,0,0,.2));border-radius:1rem;margin:1.5rem 0}
+        .qls-pages{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;align-items:center;margin:2rem 0 0}
+        .qls-pages a,.qls-pages span{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 .8rem;border-radius:.6rem;border:1px solid var(--q-border,rgba(0,0,0,.15));text-decoration:none;color:inherit;box-sizing:border-box}
+        .qls-pages span[aria-current]{background:var(--q-primary,#0f3d3e);border-color:transparent;color:#fff;font-weight:700}
+    </style>
+    <h1>{{ listings.title }}</h1>
+    {% if listings.intro %}<p class="qls-intro">{{ listings.intro }}</p>{% endif %}
+
+    <form class="qls-filters" action="{{ listings.url }}" method="get" role="search" aria-label="{{ listings.labels.filters }}">
+        <label class="qls-filters__q">{{ listings.labels.search }}
+            <input type="search" name="q" value="{{ listings.filters.q }}" placeholder="{{ listings.labels.search_placeholder }}" maxlength="80">
+        </label>
+        <label>{{ listings.labels.kind }}
+            <select name="kind">
+                <option value="">{{ listings.labels.any_kind }}</option>
+                {% for kind in listings.kinds %}<option value="{{ kind }}"{% if kind == listings.filters.kind %} selected{% endif %}>{{ kind }}</option>{% endfor %}
+            </select>
+        </label>
+        <label>{{ listings.labels.city }}
+            <select name="city">
+                <option value="">{{ listings.labels.any_city }}</option>
+                {% for city in listings.cities %}<option value="{{ city }}"{% if city == listings.filters.city %} selected{% endif %}>{{ city }}</option>{% endfor %}
+            </select>
+        </label>
+        <label>{{ listings.labels.offer }}
+            <select name="offer">
+                <option value="">{{ listings.labels.any_offer }}</option>
+                {% for value, label in listings.offers %}<option value="{{ value }}"{% if value == listings.filters.offer %} selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select>
+        </label>
+        <label>{{ listings.labels.min }}
+            <input type="text" inputmode="numeric" name="min" value="{{ listings.filters.min }}" dir="ltr" maxlength="15">
+        </label>
+        <label>{{ listings.labels.max }}
+            <input type="text" inputmode="numeric" name="max" value="{{ listings.filters.max }}" dir="ltr" maxlength="15">
+        </label>
+        <div class="qls-filters__actions">
+            <button type="submit">{{ listings.labels.filter }}</button>
+            {% if listings.filtered %}<a class="qls-filters__reset" href="{{ listings.url }}">{{ listings.labels.reset }}</a>{% endif %}
+        </div>
+    </form>
+
+    {% if listings.grid %}
+        <p class="qls-count" aria-live="polite">{{ listings.count }}</p>
+        {{ listings.grid|raw }}
+    {% else %}
+        <p class="qls-empty">{{ listings.labels.empty }}</p>
+    {% endif %}
+
+    {% set pagination = listings.pagination %}
+    {% if pagination.last > 1 %}
+        <nav class="qls-pages" aria-label="{{ listings.labels.pagination }}">
+            {% if pagination.prev_url %}<a rel="prev" href="{{ pagination.prev_url }}">{{ listings.labels.previous }}</a>{% endif %}
+            {% for page in pagination.pages %}
+                {% if page.number == 1 or page.number == pagination.last or (page.number >= pagination.current - 2 and page.number <= pagination.current + 2) %}
+                    {% if page.current %}<span aria-current="page">{{ page.number|digits }}</span>{% else %}<a href="{{ page.url }}">{{ page.number|digits }}</a>{% endif %}
+                {% endif %}
+            {% endfor %}
+            {% if pagination.next_url %}<a rel="next" href="{{ pagination.next_url }}">{{ listings.labels.next }}</a>{% endif %}
+        </nav>
+    {% endif %}
+</section>
+{% endblock %}

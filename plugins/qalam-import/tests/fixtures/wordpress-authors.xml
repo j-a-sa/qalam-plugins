@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:excerpt="http://wordpress.org/export/1.2/excerpt/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:wp="http://wordpress.org/export/1.2/">
+<channel>
+    <title>Blog</title>
+    <link>https://old.example.com</link>
+    <wp:wxr_version>1.2</wp:wxr_version>
+    <wp:author><wp:author_id>1</wp:author_id><wp:author_login><![CDATA[huda]]></wp:author_login><wp:author_email><![CDATA[Huda@Example.com]]></wp:author_email><wp:author_display_name><![CDATA[هدى]]></wp:author_display_name></wp:author>
+    <wp:author><wp:author_id>2</wp:author_id><wp:author_login><![CDATA[editor]]></wp:author_login><wp:author_email><![CDATA[existing@example.com]]></wp:author_email><wp:author_display_name><![CDATA[Editor]]></wp:author_display_name></wp:author>
+    <wp:category><wp:term_id>3</wp:term_id><wp:category_nicename><![CDATA[news]]></wp:category_nicename><wp:category_parent><![CDATA[]]></wp:category_parent><wp:cat_name><![CDATA[News]]></wp:cat_name></wp:category>
+    <item>
+        <title>First</title>
+        <link>https://old.example.com/2024/05/first/</link>
+        <dc:creator><![CDATA[huda]]></dc:creator>
+        <content:encoded><![CDATA[<p>See <a href="https://www.old.example.com/2024/05/second/">the second</a>, <a href="/?page_id=22">about</a>, <a href="https://old.example.com/category/news/">news</a> and <a href="https://elsewhere.example/x">elsewhere</a>.</p>]]></content:encoded>
+        <wp:post_id>21</wp:post_id>
+        <wp:post_date_gmt><![CDATA[2024-05-01 09:00:00]]></wp:post_date_gmt>
+        <wp:post_name><![CDATA[first]]></wp:post_name>
+        <wp:status><![CDATA[publish]]></wp:status>
+        <wp:post_type><![CDATA[post]]></wp:post_type>
+        <category domain="category" nicename="news"><![CDATA[News]]></category>
+    </item>
+    <item>
+        <title>Second</title>
+        <link>https://old.example.com/2024/05/second/</link>
+        <dc:creator><![CDATA[editor]]></dc:creator>
+        <content:encoded><![CDATA[<p>Back to <a href="https://old.example.com/?p=21">the first</a>.</p>]]></content:encoded>
+        <wp:post_id>23</wp:post_id>
+        <wp:post_date_gmt><![CDATA[2024-05-02 09:00:00]]></wp:post_date_gmt>
+        <wp:post_name><![CDATA[second]]></wp:post_name>
+        <wp:status><![CDATA[publish]]></wp:status>
+        <wp:post_type><![CDATA[post]]></wp:post_type>
+    </item>
+    <item>
+        <title>About</title>
+        <link>https://old.example.com/about/</link>
+        <dc:creator><![CDATA[huda]]></dc:creator>
+        <content:encoded><![CDATA[<p>About us</p>]]></content:encoded>
+        <wp:post_id>22</wp:post_id>
+        <wp:post_name><![CDATA[about]]></wp:post_name>
+        <wp:status><![CDATA[publish]]></wp:status>
+        <wp:post_type><![CDATA[page]]></wp:post_type>
+    </item>
+</channel>
+</rss>

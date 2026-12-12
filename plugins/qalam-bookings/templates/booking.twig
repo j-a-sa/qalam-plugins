@@ -1,0 +1,26 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}q-bookings-booking{% endblock %}
+
+{% block content %}
+<section class="q-wrap" style="padding-block:2rem 3rem;max-width:640px">
+    {{ include('@qalam-bookings/_styles.twig') }}
+    <h1 class="q-article__title">{{ labels.your_booking }}</h1>
+    <div class="qb-note" style="display:grid;gap:.4rem{% if booking.status_key == 'cancelled' %};background:#fef2f2{% endif %}">
+        <strong style="font-size:1.1rem">{{ booking.title }}</strong>
+        <span>{{ labels.when }}: {{ booking.when }}</span>
+        {% if booking.location %}<span>{{ labels.location }}: {{ booking.location }}</span>{% endif %}
+        {% if booking.seats > 1 %}<span>{{ labels.seats }}: {{ booking.seats }}</span>{% endif %}
+        <span>{{ labels.status }}: <strong>{{ booking.status }}</strong></span>
+    </div>
+    <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.2rem">
+        {% if booking.status_key != 'cancelled' %}<a class="qb-btn" href="{{ booking.ics }}">{{ labels.add_calendar }}</a>{% endif %}
+        {% if booking.cancel %}
+            <form method="post" action="{{ booking.cancel }}" onsubmit="return confirm({{ labels.cancel_confirm|json_encode }})">
+                <button type="submit" class="qb-btn" style="background:transparent;color:#b91c1c;border:1px solid #fca5a5">{{ labels.cancel }}</button>
+            </form>
+        {% endif %}
+        <a href="{{ booking.home }}" style="align-self:center">{{ labels.back }}</a>
+    </div>
+</section>
+{% endblock %}

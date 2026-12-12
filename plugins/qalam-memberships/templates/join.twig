@@ -1,0 +1,38 @@
+{% extends 'layout.twig' %}
+{% block body_class %}q-members{% endblock %}
+{% block content %}
+{{ include('@qalam-memberships/_styles.twig') }}
+<section class="qm-box qm-box--wide">
+    <h1 style="margin-top:0">{{ labels.join }}</h1>
+    <form class="qm-form" method="post" action="{{ members.base }}/join">
+        {{ include('@qalam-memberships/_messages.twig') }}
+        <input type="hidden" name="_token" value="{{ members.csrf }}">
+        <div class="qm-hp" aria-hidden="true"><label>Website <input type="text" name="_website" tabindex="-1" autocomplete="off"></label></div>
+        {% if plans %}
+            <fieldset style="border:0;padding:0;margin:0">
+                <legend style="font-weight:700;margin-bottom:.5rem">{{ labels.choose_plan }}</legend>
+                <div class="qm-plans">
+                    {% for plan in plans %}
+                        <label class="qm-plan{% if plan.featured %} qm-plan--featured{% endif %}">
+                            <input type="radio" name="plan" value="{{ plan.id }}"{% if (selected and selected == plan.slug) or (not selected and loop.first) or members.old.plan|default('') == plan.id ~ '' %} checked{% endif %}>
+                            <strong>{{ plan.name }}</strong>
+                            <span>{{ plan.price }} · {{ plan.period }}</span>
+                            {% if plan.summary %}<span style="opacity:.75;font-size:.9rem">{{ plan.summary }}</span>{% endif %}
+                            {% if plan.features %}<ul>{% for feature in plan.features %}<li>{{ feature }}</li>{% endfor %}</ul>{% endif %}
+                        </label>
+                    {% endfor %}
+                </div>
+            </fieldset>
+        {% endif %}
+        <div><label for="qm-name">{{ labels.name }}</label><input id="qm-name" class="qm-input" name="name" value="{{ members.old.name|default('') }}" required maxlength="120" autocomplete="name"></div>
+        <div><label for="qm-email">{{ labels.email }}</label><input id="qm-email" class="qm-input" type="email" name="email" value="{{ members.old.email|default('') }}" required maxlength="160" autocomplete="email" dir="ltr"></div>
+        <div><label for="qm-phone">{{ labels.phone }} <small style="font-weight:400;opacity:.7">({{ labels.optional }})</small></label><input id="qm-phone" class="qm-input" name="phone" value="{{ members.old.phone|default('') }}" inputmode="tel" maxlength="20" dir="ltr"></div>
+        <div><label for="qm-password">{{ labels.password }}</label><input id="qm-password" class="qm-input" type="password" name="password" required minlength="8" autocomplete="new-password" dir="ltr"></div>
+        <div><label for="qm-password2">{{ labels.password_confirmation }}</label><input id="qm-password2" class="qm-input" type="password" name="password_confirmation" required minlength="8" autocomplete="new-password" dir="ltr"></div>
+        {{ members.captcha|raw }}
+        <button type="submit" class="qm-btn">{{ labels.join }}</button>
+        <div class="qm-links"><a href="{{ members.base }}/login">{{ labels.have_account }}</a></div>
+    </form>
+    {{ members.social|raw }}
+</section>
+{% endblock %}

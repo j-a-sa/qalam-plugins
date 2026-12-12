@@ -1,0 +1,12 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}nz-404{% endblock %}
+
+{% block content %}
+    <section class="nz-wrap nz-404">
+        <p class="nz-404__code">{{ '404'|digits }}</p>
+        <h1 class="nz-pagehead__title">{{ __('theme.not_found_title') }}</h1>
+        <p class="nz-pagehead__text">{{ __('theme.not_found_text') }}</p>
+        <a class="nz-button" href="{{ site.url }}">{{ __('theme.back_home') }}</a>
+    </section>
+{% endblock %}

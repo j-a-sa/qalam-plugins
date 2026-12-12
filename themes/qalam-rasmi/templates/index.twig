@@ -1,0 +1,37 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}rs-blog{% endblock %}
+
+{% block content %}
+    {% set first_page = not pagination or pagination.current == 1 %}
+    {% set intro = first_page and not is_posts_page|default(false) %}
+    {% if intro %}
+        <section class="rs-hero">
+            <div class="rs-wrap rs-hero__inner">
+                <p class="rs-hero__kicker">{{ __('theme.hero_kicker') }}</p>
+                <h1 class="rs-hero__title">{{ site.title }}</h1>
+                <p class="rs-hero__text">{{ site.tagline ?: __('theme.hero_title') }}</p>
+                <form class="rs-hero__search" action="{{ url('search') }}" method="get" role="search">
+                    <label class="rs-hero__label" for="rs-hero-q">{{ __('theme.hero_text') }}</label>
+                    <div class="rs-hero__field">
+                        <input id="rs-hero-q" type="search" name="q" placeholder="{{ __('theme.search_placeholder') }}">
+                        <button class="rs-button" type="submit">{{ __('theme.search') }}</button>
+                    </div>
+                </form>
+                <a class="rs-hero__link" href="#rs-news">{{ __('theme.hero_button') }}</a>
+            </div>
+            <svg class="rs-hero__band" width="100%" height="18" aria-hidden="true" focusable="false"><defs><pattern id="rs-band" width="36" height="18" patternUnits="userSpaceOnUse"><path class="rs-hero__band-line" d="M18 1 35 9 18 17 1 9z"/><path class="rs-hero__band-dot" d="M18 6l6 3-6 3-6-3z"/></pattern></defs><rect width="100%" height="18" fill="url(#rs-band)"/></svg>
+        </section>
+    {% else %}
+        {% include 'partials/hero.twig' with {title: is_posts_page|default(false) and page ? page.title : __('theme.latest'), text: __('theme.latest_intro')} %}
+    {% endif %}
+    <section id="rs-news" class="rs-wrap rs-section">
+        {% if intro %}
+            <header class="rs-heading">
+                <h2>{{ __('theme.latest') }}</h2>
+                <p>{{ __('theme.latest_intro') }}</p>
+            </header>
+        {% endif %}
+        {% include 'partials/grid.twig' %}
+    </section>
+{% endblock %}

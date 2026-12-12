@@ -1,0 +1,17 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}k-search-page{% endblock %}
+
+{% block content %}
+    <section class="k-wrap k-section">
+        <header class="k-section__head">
+            <h1 class="k-title">{{ __('theme.results_for', {query: search.query}) }}</h1>
+            <p class="k-subtitle">{{ __('theme.results_count', {count: search.total|digits}) }}</p>
+            <form class="k-search k-search--inline" action="{{ url('search') }}" method="get" role="search">
+                <input type="search" name="q" value="{{ search.query }}" placeholder="{{ __('theme.search_placeholder') }}" aria-label="{{ __('theme.search') }}">
+                <button type="submit" class="k-btn">{{ __('theme.search') }}</button>
+            </form>
+        </header>
+        {% include 'partials/grid.twig' with {empty_message: __('theme.no_results')} %}
+    </section>
+{% endblock %}

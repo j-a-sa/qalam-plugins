@@ -1,0 +1,22 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}rs-search-page{% endblock %}
+
+{% block content %}
+    <section class="rs-pagehead">
+        <div class="rs-wrap rs-pagehead__inner">
+            <nav class="rs-crumb" aria-label="{{ __('theme.breadcrumb') }}"><a href="{{ site.url }}">{{ __('theme.home') }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ __('theme.search') }}</span></nav>
+            <h1 class="rs-pagehead__title">{{ __('theme.results_for', {query: search.query}) }}</h1>
+            <p class="rs-pagehead__text">{{ __('theme.results_count', {count: search.total|digits}) }}</p>
+            <form class="rs-hero__search" action="{{ url('search') }}" method="get" role="search">
+                <div class="rs-hero__field">
+                    <input type="search" name="q" value="{{ search.query }}" placeholder="{{ __('theme.search_placeholder') }}" aria-label="{{ __('theme.search') }}">
+                    <button class="rs-button" type="submit">{{ __('theme.search') }}</button>
+                </div>
+            </form>
+        </div>
+    </section>
+    <section class="rs-wrap rs-section">
+        {% include 'partials/grid.twig' with {empty_message: __('theme.no_results')} %}
+    </section>
+{% endblock %}

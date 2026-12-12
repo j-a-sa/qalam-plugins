@@ -1,0 +1,45 @@
+<header class="hb-header">
+    <div class="hb-wrap hb-header__inner">
+        <a class="hb-brand" href="{{ site.url }}">
+            {% if site.logo %}
+                <img class="hb-brand__logo" src="{{ site.logo }}" alt="{{ site.title }}">
+            {% else %}
+                <span class="hb-brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2l5 9-5 11-5-11z"/><path d="M12 11v11"/><circle cx="12" cy="10" r="1.3"/></svg></span>
+                <span class="hb-brand__name">{{ site.title }}</span>
+            {% endif %}
+        </a>
+
+        {% set items = menu('primary') %}
+        {# No-JS fallback: a visually hidden but focusable checkbox opens the menu. With JS, layout.twig swaps the
+           label for the real button (aria-expanded) and keeps the checkbox only as the CSS state. #}
+        <input type="checkbox" id="hb-nav-toggle" class="hb-nav-toggle" aria-label="{{ __('theme.menu') }}" autocomplete="off">
+        <label for="hb-nav-toggle" class="hb-nav-button" aria-hidden="true"><span></span></label>
+        <button type="button" id="hb-nav-open" class="hb-nav-button" aria-expanded="false" aria-controls="hb-nav" aria-label="{{ __('theme.menu') }}" hidden><span></span></button>
+        <nav class="hb-nav" id="hb-nav" aria-label="{{ __('theme.menu') }}">
+            {% if items %}
+                <ul class="hb-nav__list">
+                    {% for item in items %}
+                        <li class="hb-nav__item{% if item.children %} hb-nav__item--parent{% endif %}{% if loop.last and loop.length > 2 %} hb-nav__item--cta{% endif %}">
+                            <a href="{{ item.url }}"{% if item.target %} target="{{ item.target }}" rel="noopener"{% endif %}{% if item.active %} aria-current="page"{% endif %}>{{ item.label }}</a>
+                            {% if item.children %}
+                                <ul class="hb-nav__sub">
+                                    {% for child in item.children %}
+                                        <li><a href="{{ child.url }}"{% if child.target %} target="{{ child.target }}" rel="noopener"{% endif %}>{{ child.label }}</a></li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            <div class="hb-nav__extra">
+                <form class="hb-search" action="{{ url('search') }}" method="get" role="search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <input type="search" name="q" value="{{ request.query }}" placeholder="{{ __('theme.search_placeholder') }}" aria-label="{{ __('theme.search') }}">
+                </form>
+                {% if theme.tokens.options.dark_mode ?? true %}<button type="button" class="hb-mode" data-qalam-mode aria-pressed="false" aria-label="{{ __('theme.dark') }}" title="{{ __('theme.dark') }}"><svg class="hb-mode__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="hb-mode__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>{% endif %}
+                {{ hook('header') }}
+            </div>
+        </nav>
+    </div>
+</header>

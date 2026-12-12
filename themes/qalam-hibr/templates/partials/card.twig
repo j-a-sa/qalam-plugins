@@ -1,0 +1,15 @@
+<article class="hb-entry" lang="{{ post.locale }}" dir="{{ post.dir }}">
+    <div class="hb-entry__body">
+        <div class="hb-entry__meta">
+            {% if post.categories %}<a class="hb-tag" href="{{ (post.categories|first).url }}">{{ (post.categories|first).name }}</a>{% endif %}
+            {% include 'partials/meta.twig' with {post: post} only %}
+        </div>
+        <h2 class="hb-entry__title"><a href="{{ post.url }}">{{ post.title }}</a></h2>
+        {% if post.excerpt %}<p class="hb-entry__excerpt">{{ post.excerpt }}</p>{% endif %}
+    </div>
+    {% if post.featured_image %}
+        <a class="hb-entry__thumb" href="{{ post.url }}" tabindex="-1" aria-hidden="true">
+            {{ image(post.featured_image, {size: 'medium', sizes: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px', priority: lead|default(false)}) }}
+        </a>
+    {% endif %}
+</article>

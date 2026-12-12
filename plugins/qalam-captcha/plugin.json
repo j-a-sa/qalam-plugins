@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "التحقق البشري (كابتشا)", "en": "Qalam Captcha"},
+    "slug": "qalam-captcha",
+    "version": "1.0.0",
+    "description": {
+        "ar": "حماية النماذج والتعليقات والتسجيل والحجوزات والطلبات من الرسائل المزعجة والبوتات عبر Cloudflare Turnstile أو Google reCAPTCHA أو hCaptcha، أو بكابتشا قلم المدمجة دون أي خدمة خارجية: رمز في صورة، أو مسألة حسابية، أو تحقق خفي بإثبات العمل.",
+        "en": "Protect forms, comments, sign-ups, bookings and orders from spam and bots with Cloudflare Turnstile, Google reCAPTCHA or hCaptcha, or with Qalam's own captcha that needs no outside service: a code in an image, a sum, or an invisible proof-of-work check."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamCaptcha\\Plugin",
+    "namespace": "QalamCaptcha\\",
+    "permissions": ["db", "http-outbound", "admin-pages", "cron"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

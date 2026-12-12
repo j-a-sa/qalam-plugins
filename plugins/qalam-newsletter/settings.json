@@ -1,0 +1,234 @@
+{
+    "sections": {
+        "signup": {"label": {"ar": "نموذج الاشتراك", "en": "Signup form"}},
+        "sending": {"label": {"ar": "الإرسال", "en": "Sending"}},
+        "integrations": {"label": {"ar": "الربط مع خدمات أخرى", "en": "Integrations"}}
+    },
+    "fields": [
+        {
+            "key": "double_optin",
+            "section": "signup",
+            "type": "toggle",
+            "label": {
+                "ar": "تأكيد الاشتراك عبر البريد",
+                "en": "Confirm subscriptions by email"
+            },
+            "help": {
+                "ar": "موصى به لحماية سمعة البريد ومنع الاشتراكات الوهمية.",
+                "en": "Recommended to protect sender reputation and prevent fake signups."
+            },
+            "default": true
+        },
+        {
+            "key": "footer_form",
+            "section": "signup",
+            "type": "toggle",
+            "label": {
+                "ar": "إظهار نموذج الاشتراك في تذييل الموقع",
+                "en": "Show the signup form in the site footer"
+            },
+            "default": true
+        },
+        {
+            "key": "footer_tags",
+            "section": "signup",
+            "type": "text",
+            "label": {
+                "ar": "وسوم نموذج التذييل",
+                "en": "Footer form tags"
+            },
+            "help": {
+                "ar": "معرّفات وسوم موجودة مفصولة بفواصل تُضاف لمن يشترك من التذييل، مثل: blog,offers. تجدها في صفحة الوسوم.",
+                "en": "Comma-separated slugs of existing tags given to people who subscribe from the footer, e.g. blog,offers. Find them on the Tags page."
+            },
+            "default": ""
+        },
+        {
+            "key": "title_ar",
+            "section": "signup",
+            "type": "text",
+            "label": {
+                "ar": "عنوان النموذج (عربي)",
+                "en": "Form title (Arabic)"
+            },
+            "default": "اشترك في نشرتنا البريدية"
+        },
+        {
+            "key": "title_en",
+            "section": "signup",
+            "type": "text",
+            "label": {
+                "ar": "عنوان النموذج (إنجليزي)",
+                "en": "Form title (English)"
+            },
+            "default": "Subscribe to our newsletter"
+        },
+        {
+            "key": "text_ar",
+            "section": "signup",
+            "type": "text",
+            "label": {
+                "ar": "وصف النموذج (عربي)",
+                "en": "Form text (Arabic)"
+            },
+            "default": "أحدث المقالات والأخبار في بريدك."
+        },
+        {
+            "key": "text_en",
+            "section": "signup",
+            "type": "text",
+            "label": {
+                "ar": "وصف النموذج (إنجليزي)",
+                "en": "Form text (English)"
+            },
+            "default": "The latest articles and news in your inbox."
+        },
+        {
+            "key": "from_name",
+            "section": "sending",
+            "type": "text",
+            "label": {
+                "ar": "اسم المرسل",
+                "en": "Sender name"
+            },
+            "help": {
+                "ar": "يُستخدم اسم الموقع إذا تُرك فارغاً.",
+                "en": "Defaults to the site name."
+            },
+            "default": ""
+        },
+        {
+            "key": "from_email",
+            "section": "sending",
+            "type": "email",
+            "label": {
+                "ar": "بريد المرسل",
+                "en": "Sender email"
+            },
+            "help": {
+                "ar": "يُستخدم بريد إعدادات البريد إذا تُرك فارغاً.",
+                "en": "Defaults to the mail settings address."
+            },
+            "default": ""
+        },
+        {
+            "key": "address",
+            "section": "sending",
+            "type": "text",
+            "label": {
+                "ar": "العنوان البريدي للمنشأة (يظهر أسفل الرسائل)",
+                "en": "Business address (shown under emails)"
+            },
+            "default": ""
+        },
+        {
+            "key": "color",
+            "section": "sending",
+            "type": "text",
+            "label": {
+                "ar": "لون الرسائل (HEX)",
+                "en": "Email accent color (HEX)"
+            },
+            "help": {
+                "ar": "يُستخدم اللون الرئيسي للقالب النشط إذا تُرك فارغاً. تأخذ القوالب المميزة شعار الموقع من الإعدادات العامة.",
+                "en": "Defaults to the active theme's main colour. The branded layouts take the site logo from the general settings."
+            },
+            "default": ""
+        },
+        {
+            "key": "per_minute",
+            "section": "sending",
+            "type": "number",
+            "label": {
+                "ar": "عدد الرسائل في الدقيقة",
+                "en": "Emails per minute"
+            },
+            "help": {
+                "ar": "الاستضافة المشتركة تحدّ عادة الإرسال بالساعة، مثلاً 300 رسالة/ساعة = 5 في الدقيقة.",
+                "en": "Shared hosting usually caps hourly sending, e.g. 300/hour = 5 per minute."
+            },
+            "default": 5
+        },
+        {
+            "key": "auto_draft",
+            "section": "sending",
+            "type": "toggle",
+            "label": {
+                "ar": "إنشاء حملة مسودة تلقائياً عند نشر مقال",
+                "en": "Draft a campaign automatically when a post is published"
+            },
+            "default": false
+        },
+        {
+            "key": "tracking",
+            "section": "sending",
+            "type": "toggle",
+            "label": {
+                "ar": "تتبع فتح الرسائل والنقر على الروابط",
+                "en": "Track email opens and link clicks"
+            },
+            "help": {
+                "ar": "يضيف صورة 1×1 إلى الحملات ورسائل الأتمتة ويمرّر روابطها عبر رابط موقّع في موقعك، لعرض نسب الفتح والنقر. لا يُحفظ عنوان IP. عند تفعيله تظهر جملة توضح ذلك تحت نماذج الاشتراك، فاذكره أيضاً في سياسة الخصوصية.",
+                "en": "Adds a 1x1 image to campaigns and automation emails and sends their links through a signed link on your site, to show open and click rates. IP addresses are not stored. While it is on, a line under the signup forms says so; mention it in your privacy policy too."
+            },
+            "default": false
+        },
+        {
+            "key": "mailchimp_api_key",
+            "section": "integrations",
+            "type": "password",
+            "label": {
+                "ar": "Mailchimp: مفتاح API",
+                "en": "Mailchimp: API key"
+            },
+            "help": {
+                "ar": "اختياري. من Mailchimp > Profile > Extras > API keys. يُحفظ مشفّراً، وينتهي بمنطقة الخادم مثل -us21.",
+                "en": "Optional. From Mailchimp > Profile > Extras > API keys. Stored encrypted; it ends with the server region, e.g. -us21."
+            },
+            "default": ""
+        },
+        {
+            "key": "mailchimp_audience",
+            "section": "integrations",
+            "type": "text",
+            "dir": "ltr",
+            "label": {
+                "ar": "Mailchimp: معرّف الجمهور (Audience ID)",
+                "en": "Mailchimp: audience ID"
+            },
+            "help": {
+                "ar": "من Audience > Settings > Audience name and defaults. يُرسل إليه كل تأكيد وإلغاء اشتراك وتغيير وسوم. اختبر الاتصال وزامن الجميع من صفحة المشتركين.",
+                "en": "From Audience > Settings > Audience name and defaults. Every confirmation, unsubscribe and tag change is sent to it. Test the connection and sync everyone from the Subscribers page."
+            },
+            "default": ""
+        },
+        {
+            "key": "webhook_url",
+            "section": "integrations",
+            "type": "url",
+            "label": {
+                "ar": "عنوان Webhook",
+                "en": "Webhook address"
+            },
+            "help": {
+                "ar": "اختياري. يُرسل كل تأكيد وإلغاء اشتراك وتغيير وسوم بصيغة JSON إلى هذا العنوان (HTTPS) مثل Zapier أو Make أو n8n.",
+                "en": "Optional. Every confirmation, unsubscribe and tag change is sent as JSON to this HTTPS address (Zapier, Make, n8n, a CRM)."
+            },
+            "default": ""
+        },
+        {
+            "key": "webhook_secret",
+            "section": "integrations",
+            "type": "password",
+            "label": {
+                "ar": "المفتاح السري للـ Webhook",
+                "en": "Webhook secret"
+            },
+            "help": {
+                "ar": "مطلوب مع العنوان. يحمل كل طلب الترويسة X-Qalam-Signature: sha256= وهي HMAC لـ «timestamp.body» بهذا المفتاح، والوقت في X-Qalam-Timestamp.",
+                "en": "Required with the address. Each request carries X-Qalam-Signature: sha256= HMAC of \"timestamp.body\" with this secret, and the timestamp in X-Qalam-Timestamp."
+            },
+            "default": ""
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "fields": [
+        {"key": "ga4", "type": "text", "dir": "ltr", "label": {"ar": "معرّف Google Analytics 4", "en": "Google Analytics 4 ID"}, "help": {"ar": "مثل G-XXXXXXXXXX", "en": "Like G-XXXXXXXXXX"}, "default": ""},
+        {"key": "gtm", "type": "text", "dir": "ltr", "label": {"ar": "معرّف Google Tag Manager", "en": "Google Tag Manager ID"}, "help": {"ar": "مثل GTM-XXXXXXX", "en": "Like GTM-XXXXXXX"}, "default": ""},
+        {"key": "meta", "type": "text", "dir": "ltr", "label": {"ar": "معرّف بكسل Meta (فيسبوك وإنستغرام)", "en": "Meta (Facebook/Instagram) pixel ID"}, "default": ""},
+        {"key": "tiktok", "type": "text", "dir": "ltr", "label": {"ar": "معرّف بكسل TikTok", "en": "TikTok pixel ID"}, "default": ""},
+        {"key": "snap", "type": "text", "dir": "ltr", "label": {"ar": "معرّف بكسل Snapchat", "en": "Snapchat pixel ID"}, "default": ""},
+        {"key": "gtm_category", "type": "select", "label": {"ar": "فئة الموافقة لـ Tag Manager", "en": "Consent category for Tag Manager"}, "options": {"analytics": "الإحصاءات / Analytics", "marketing": "التسويق / Marketing"}, "default": "analytics"},
+        {"key": "anonymize", "type": "toggle", "label": {"ar": "عدم إرسال بيانات الإعلانات من GA4", "en": "Disable GA4 ad personalisation signals"}, "default": true}
+    ]
+}

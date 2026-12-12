@@ -1,0 +1,58 @@
+{
+    "name": "نُزل — Nuzul",
+    "slug": "qalam-nuzul",
+    "version": "1.0.0",
+    "requires": {"qalam": ">=1.0.0"},
+    "author": "Jumaat Alamal",
+    "description": "قالب للفنادق والشاليهات والاستراحات: صور واسعة، الوحدات والمرافق، وزر طلب حجز بارز.",
+    "parent": null,
+    "supports": [
+        "rtl",
+        "ltr",
+        "menus",
+        "featured-image",
+        "search",
+        "dark-mode",
+        "pagination",
+        "full-width"
+    ],
+    "credit_badge": "dark",
+    "tokens": {
+        "colors": {
+            "primary": "#A44A2A",
+            "accent": "#55633A",
+            "background": "#FBF6EC",
+            "surface": "#F3E9D8",
+            "text": "#2E2620",
+            "muted": "#685A4D",
+            "border": "#E4D6BF",
+            "footer_bg": "#EDE2CF",
+            "footer_text": "#4B4035"
+        },
+        "fonts": {
+            "body": "Readex Pro",
+            "heading": "Almarai"
+        },
+        "layout": {
+            "content_width": "740px",
+            "wide_width": "1200px"
+        }
+    },
+    "customizer": {
+        "colors": [
+            "primary",
+            "accent",
+            "background",
+            "surface",
+            "text",
+            "muted",
+            "border",
+            "footer_bg",
+            "footer_text"
+        ],
+        "fonts": [
+            "body",
+            "heading"
+        ]
+    }
+}

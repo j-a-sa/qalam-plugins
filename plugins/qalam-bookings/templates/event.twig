@@ -1,0 +1,28 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}q-bookings-event{% endblock %}
+
+{% block content %}
+<article class="q-wrap" style="padding-block:2rem 3rem">
+    {{ include('@qalam-bookings/_styles.twig') }}
+    {% if schema %}<script type="application/ld+json">{{ schema|raw }}</script>{% endif %}
+    {% if event.cover %}<img src="{{ event.cover }}" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:1rem;margin-bottom:1.2rem">{% endif %}
+    <h1 class="q-article__title">{{ event.title }}</h1>
+    <p class="qb-meta">{{ event.when }}{% if event.location %} · {{ event.location }}{% endif %}{% if event.price %} · {{ event.price }}{% endif %}</p>
+    {% if event.description %}<div class="q-prose">{{ event.description|raw }}</div>{% endif %}
+    {% if event.past %}
+        <p class="qb-note">{{ labels.nothing }}</p>
+    {% elseif event.full %}
+        <p class="qb-note qb-error">{{ labels.full }}</p>
+    {% else %}
+        <form class="qb-form" method="post" action="{{ form.action }}" data-qb-form novalidate style="margin-top:1.5rem">
+            <h2 style="margin:0">{{ labels.register }}</h2>
+            {% if event.seats_left is not null %}<p class="qb-meta" style="margin:0">{{ labels.seats_left }}: {{ event.seats_left }}</p>{% endif %}
+            {{ include('@qalam-bookings/_form.twig') }}
+            <div><label for="qb-seats">{{ labels.seats }}</label><input id="qb-seats" class="qb-input" type="number" name="seats" min="1" max="{{ event.seats_left is null ? 10 : min(10, event.seats_left) }}" value="1" style="width:6rem"></div>
+            <button type="submit" class="qb-btn">{{ labels.confirm }}</button>
+        </form>
+        {{ include('@qalam-bookings/_submit.twig') }}
+    {% endif %}
+</article>
+{% endblock %}

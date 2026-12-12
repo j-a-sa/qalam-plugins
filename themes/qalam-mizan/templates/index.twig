@@ -1,0 +1,57 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}mz-blog{% endblock %}
+
+{% block content %}
+    {% set first_page = not pagination or pagination.current == 1 %}
+    {% set intro = first_page and not is_posts_page|default(false) %}
+    {% if intro %}
+        {% set mz_items = menu('primary') %}
+        <section class="mz-hero">
+            <div class="mz-wrap mz-hero__inner">
+                <div class="mz-hero__copy">
+                    <p class="mz-hero__kicker">{{ site.title }}</p>
+                    <h1 class="mz-hero__title">{{ __('theme.hero_title') }}</h1>
+                    <p class="mz-hero__text">{{ site.tagline ?: __('theme.hero_text') }}</p>
+                    <div class="mz-hero__actions">
+                        {% if mz_items|length > 0 %}
+                            {% set mz_cta = mz_items|last %}
+                            <a class="mz-button" href="{{ mz_cta.url }}"{% if mz_cta.target %} target="{{ mz_cta.target }}" rel="noopener"{% endif %}>{{ mz_cta.label }}</a>
+                        {% endif %}
+                        <a class="mz-button{% if mz_items|length > 0 %} mz-button--ghost{% endif %}" href="#mz-news">{{ __('theme.hero_button') }}</a>
+                    </div>
+                </div>
+                <div class="mz-hero__art" aria-hidden="true">
+                    <svg viewBox="0 0 320 320" focusable="false">
+                        <circle class="mz-hero__ring" cx="160" cy="160" r="152"/>
+                        <circle class="mz-hero__ring" cx="160" cy="160" r="140"/>
+                        <path class="mz-hero__flutes" d="M148 84v168M160 84v168M172 84v168"/>
+                        <path d="M140 84h40M136 76h48M132 252h56M120 262h80M108 272h104"/>
+                        <circle cx="160" cy="58" r="9"/>
+                        <path d="M160 67v9M58 100c40-14 70-14 102-14s62 0 102 14"/>
+                        <path d="M58 100 28 178M58 100l30 78M20 178h76a38 24 0 0 1-76 0z"/>
+                        <path d="M262 100l-30 78M262 100l30 78M224 178h76a38 24 0 0 1-76 0z"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="mz-wrap">
+                <ul class="mz-hero__values">
+                    <li><b>{{ __('theme.hero_value_1') }}</b>{{ __('theme.hero_value_1_text') }}</li>
+                    <li><b>{{ __('theme.hero_value_2') }}</b>{{ __('theme.hero_value_2_text') }}</li>
+                    <li><b>{{ __('theme.hero_value_3') }}</b>{{ __('theme.hero_value_3_text') }}</li>
+                </ul>
+            </div>
+        </section>
+    {% else %}
+        {% include 'partials/hero.twig' with {title: is_posts_page|default(false) and page ? page.title : __('theme.latest'), text: __('theme.latest_intro')} %}
+    {% endif %}
+    <section id="mz-news" class="mz-wrap mz-section">
+        {% if intro %}
+            <header class="mz-heading">
+                <h2>{{ __('theme.latest') }}</h2>
+                <p>{{ __('theme.latest_intro') }}</p>
+            </header>
+        {% endif %}
+        {% include 'partials/grid.twig' %}
+    </section>
+{% endblock %}

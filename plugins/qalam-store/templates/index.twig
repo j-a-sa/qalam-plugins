@@ -1,0 +1,43 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}q-store{% endblock %}
+
+{% block content %}
+<section class="q-wrap q-wrap--wide" style="padding-block:2rem 3rem">
+    {{ include('@qalam-store/_styles.twig') }}
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap"><h1 class="q-article__title">{{ store.title }}</h1>{% if store.wishlist_url %}<a href="{{ store.wishlist_url }}"><span aria-hidden="true">&#9825;</span> {{ labels.wishlist }}</a>{% endif %}</div>
+    {% if store.categories|length > 1 %}
+        <div class="qs-filters" style="display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0 1.5rem">
+            <button type="button" class="qs-btn qs-btn--ghost" data-qs-filter="" aria-pressed="true">{{ labels.all }}</button>
+            {% for category in store.categories %}
+                <button type="button" class="qs-btn qs-btn--ghost" data-qs-filter="{{ category }}" aria-pressed="false">{{ category }}</button>
+            {% endfor %}
+        </div>
+    {% endif %}
+    {% if store.products %}
+        <div class="qs-grid">
+            {% for product in store.products %}
+                <a class="qs-card" href="{{ product.url }}" data-qs-category="{{ product.category }}">
+                    <span class="qs-card__media">{% if product.cover %}<img src="{{ product.cover }}" alt="{{ product.name }}" loading="lazy">{% endif %}</span>
+                    <span class="qs-card__body">
+                        <strong>{{ product.name }}</strong>
+                        <span class="qs-price">{% if product.from %}{{ labels.from }} {% endif %}{{ product.price }}{% if product.per %} {{ product.per }}{% endif %}{% if product.compare_price %} <s>{{ product.compare_price }}</s>{% endif %}</span>
+                        {% if not product.in_stock %}<span class="qs-badge">{{ labels.out_of_stock_short }}</span>{% endif %}
+                    </span>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="qs-note">{{ labels.empty_store }}</p>
+    {% endif %}
+    <script nonce="{{ csp_nonce() }}">
+        document.querySelectorAll('[data-qs-filter]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var value = btn.getAttribute('data-qs-filter');
+                document.querySelectorAll('[data-qs-filter]').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); b.style.background = b === btn ? 'rgba(0,0,0,.06)' : ''; });
+                document.querySelectorAll('[data-qs-category]').forEach(function (card) { card.hidden = value !== '' && card.getAttribute('data-qs-category') !== value; });
+            });
+        });
+    </script>
+</section>
+{% endblock %}

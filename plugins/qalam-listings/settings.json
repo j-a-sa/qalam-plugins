@@ -1,0 +1,19 @@
+{
+    "fields": [
+        {"key": "base", "type": "text", "label": {"ar": "مسار الصفحة", "en": "Page path"}, "help": {"ar": "مثل listings أو properties أو cars أو عقارات", "en": "Like listings, properties or cars"}, "default": "listings", "required": true},
+        {"key": "title_ar", "type": "text", "label": {"ar": "عنوان الصفحة (عربي)", "en": "Page title (Arabic)"}, "default": "العروض"},
+        {"key": "title_en", "type": "text", "label": {"ar": "عنوان الصفحة (إنجليزي)", "en": "Page title (English)"}, "default": "Listings"},
+        {"key": "intro_ar", "type": "textarea", "label": {"ar": "مقدمة (عربي)", "en": "Intro (Arabic)"}, "default": ""},
+        {"key": "intro_en", "type": "textarea", "label": {"ar": "مقدمة (إنجليزي)", "en": "Intro (English)"}, "default": ""},
+        {"key": "columns", "type": "select", "label": {"ar": "عدد الأعمدة", "en": "Columns"}, "options": {"2": "2", "3": "3", "4": "4"}, "default": "3"},
+        {"key": "per_page", "type": "select", "label": {"ar": "عدد العروض في الصفحة", "en": "Listings per page"}, "options": {"9": "9", "12": "12", "18": "18", "24": "24"}, "default": "12"},
+        {"key": "currency_ar", "type": "text", "label": {"ar": "العملة (عربي)", "en": "Currency (Arabic)"}, "default": "ر.س"},
+        {"key": "currency_en", "type": "text", "label": {"ar": "العملة (إنجليزي)", "en": "Currency (English)"}, "default": "SAR"},
+        {"key": "area_unit_ar", "type": "text", "label": {"ar": "وحدة المساحة (عربي)", "en": "Area unit (Arabic)"}, "default": "م²"},
+        {"key": "area_unit_en", "type": "text", "label": {"ar": "وحدة المساحة (إنجليزي)", "en": "Area unit (English)"}, "default": "m²"},
+        {"key": "whatsapp", "type": "text", "label": {"ar": "رقم واتساب للاستفسار", "en": "WhatsApp number for enquiries"}, "help": {"ar": "بالصيغة الدولية، مثل 966500000000", "en": "International format, like 966500000000"}, "default": ""},
+        {"key": "phone", "type": "text", "label": {"ar": "رقم الاتصال", "en": "Phone number"}, "default": ""},
+        {"key": "email", "type": "email", "label": {"ar": "بريد الاستفسارات", "en": "Enquiry email"}, "default": ""},
+        {"key": "map", "type": "select", "label": {"ar": "الخريطة في صفحة العرض", "en": "Map on the listing page"}, "help": {"ar": "الخريطة المضمّنة تُحمَّل من OpenStreetMap في متصفح الزائر.", "en": "The embedded map loads from OpenStreetMap in the visitor's browser."}, "options": {"link": {"ar": "رابط فقط", "en": "Link only"}, "embed": {"ar": "خريطة مضمّنة", "en": "Embedded map"}}, "default": "link"}
+    ]
+}

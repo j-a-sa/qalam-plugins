@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "المتجر", "en": "Qalam Store"},
+    "slug": "qalam-store",
+    "version": "1.0.0",
+    "description": {
+        "ar": "متجر إلكتروني بسيط: منتجات وسلة وطلبات وكوبونات خصم، مع فاتورة ضريبية مبسطة برمز QR متوافق مع هيئة الزكاة والضريبة (المرحلة الأولى)، والدفع بالتحويل البنكي أو عند الاستلام.",
+        "en": "A simple online store: products, cart, orders and discount coupons, with a simplified tax invoice and ZATCA phase-1 QR code, paid by bank transfer or cash on delivery."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamStore\\Plugin",
+    "namespace": "QalamStore\\",
+    "permissions": ["db", "http-outbound", "filesystem", "mail", "admin-pages", "cron"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0", "plugins": ["qalam-saudi-business:>=1.0.0"]}
+}

@@ -1,0 +1,53 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}md-blog{% endblock %}
+
+{% block content %}
+    {% set first_page = not pagination or pagination.current == 1 %}
+    {% set intro = first_page and not is_posts_page|default(false) %}
+    {% if intro %}
+        <section class="md-hero">
+            <div class="md-wrap md-hero__inner">
+                <div class="md-hero__copy">
+                    <p class="md-hero__kicker"><span aria-hidden="true"></span>{{ site.title }}</p>
+                    <h1 class="md-hero__title">{{ site.tagline ?: __('theme.intro_title') }}</h1>
+                    <p class="md-hero__text">{{ __('theme.intro_text') }}</p>
+                    <form class="md-search md-search--hero" action="{{ url('search') }}" method="get" role="search">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                        <input type="search" name="q" placeholder="{{ __('theme.hero_search') }}" aria-label="{{ __('theme.search') }}">
+                        <button type="submit">{{ __('theme.search') }}</button>
+                    </form>
+                    <a class="md-hero__link" href="#md-news">{{ __('theme.see_work') }}</a>
+                </div>
+                <div class="md-hero__art" aria-hidden="true">
+                    <svg class="md-hero__car" viewBox="0 0 760 230" focusable="false">
+                        <defs>
+                            <linearGradient id="md-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F6F8"/><stop offset=".5" stop-color="#8B939E"/><stop offset="1" stop-color="#3A3F47"/></linearGradient>
+                            <linearGradient id="md-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2E34"/><stop offset="1" stop-color="#0F1113"/></linearGradient>
+                        </defs>
+                        <g class="md-hero__speed"><path d="M612 92h140"/><path d="M628 118h96"/><path d="M618 142h132"/><path d="M640 66h70"/></g>
+                        <path class="md-hero__shell" fill="url(#md-body)" stroke="url(#md-metal)" d="M40 152c0-12 12-22 38-28l72-14c35-28 75-46 135-50h105c50 2 90 20 130 46l55 8c21 4 31 16 31 30v10c0 6-4 10-10 10h-48a44 44 0 0 0-88 0H212a44 44 0 0 0-88 0H52c-8 0-12-4-12-12z"/>
+                        <path class="md-hero__glass" d="M190 108c25-20 55-34 98-36h42v36zM344 72h44c37 2 67 16 94 36H344z"/>
+                        <path class="md-hero__trim" d="M150 110h380M337 72v88M66 136h44M560 128h40"/>
+                        <path class="md-hero__lamp" d="M44 140h22v8H42z"/>
+                        <path class="md-hero__tail" d="M592 124h12v10h-12z"/>
+                        <g class="md-hero__wheel" stroke="url(#md-metal)"><circle cx="168" cy="164" r="36"/><circle cx="168" cy="164" r="15"/><circle cx="504" cy="164" r="36"/><circle cx="504" cy="164" r="15"/></g>
+                        <path class="md-hero__road" d="M0 204h760"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+        {% set md_listings = hook('listings', {limit: 6, columns: 3}) %}{% if md_listings|trim %}<section class="md-wrap md-stock"><header class="md-heading"><h2>{{ __('theme.stock_title') }}</h2><p>{{ __('theme.stock_intro') }}</p></header>{{ md_listings|raw }}</section>{% endif %}
+    {% else %}
+        {% include 'partials/hero.twig' with {title: is_posts_page|default(false) and page ? page.title : __('theme.latest'), text: __('theme.latest_intro')} %}
+    {% endif %}
+    <section id="md-news" class="md-wrap md-section">
+        {% if intro %}
+            <header class="md-heading">
+                <h2>{{ __('theme.selected_work') }}</h2>
+                <p>{{ __('theme.latest_intro') }}</p>
+            </header>
+        {% endif %}
+        {% include 'partials/grid.twig' %}
+    </section>
+{% endblock %}

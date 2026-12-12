@@ -1,0 +1,17 @@
+{% extends 'layout.twig' %}
+{% block body_class %}q-members{% endblock %}
+{% block content %}
+{{ include('@qalam-memberships/_styles.twig') }}
+<section class="qm-box">
+    <h1 style="margin-top:0">{{ labels.reset }}</h1>
+    <form class="qm-form" method="post" action="{{ members.base }}/reset">
+        {{ include('@qalam-memberships/_messages.twig') }}
+        <input type="hidden" name="_token" value="{{ members.csrf }}">
+        <input type="hidden" name="token" value="{{ token }}">
+        <div><label for="qm-email">{{ labels.email }}</label><input id="qm-email" class="qm-input" type="email" name="email" value="{{ email }}" required dir="ltr"></div>
+        <div><label for="qm-password">{{ labels.new_password }}</label><input id="qm-password" class="qm-input" type="password" name="password" required minlength="8" autocomplete="new-password" dir="ltr"></div>
+        <div><label for="qm-password2">{{ labels.password_confirmation }}</label><input id="qm-password2" class="qm-input" type="password" name="password_confirmation" required minlength="8" autocomplete="new-password" dir="ltr"></div>
+        <button type="submit" class="qm-btn">{{ labels.reset }}</button>
+    </form>
+</section>
+{% endblock %}

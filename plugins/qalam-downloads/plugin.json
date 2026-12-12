@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "مدير التحميلات", "en": "Qalam Downloads"},
+    "slug": "qalam-downloads",
+    "version": "1.0.0",
+    "description": {
+        "ar": "ملفات للتحميل مثل الكتيبات والنماذج والبرامج، بروابط محمية وعدّاد تحميل، وتصنيفات، وإتاحة للأعضاء فقط أو بكلمة مرور.",
+        "en": "Downloadable files such as brochures, forms and software, with protected links, download counts, categories, and members-only or password access."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamDownloads\\Plugin",
+    "namespace": "QalamDownloads\\",
+    "permissions": ["db", "filesystem", "admin-pages"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

@@ -1,0 +1,15 @@
+{
+    "name": {"ar": "الملف التعريفي للشركة", "en": "Qalam Company Profile"},
+    "slug": "qalam-company-profile",
+    "version": "1.0.0",
+    "description": {
+        "ar": "ملف تعريفي بتصميم كتاب يُبنى من محتوى موقعك: الغلاف والفهرس ومن نحن والخدمات والأعمال والفريق والعملاء وبيانات التواصل، يُتصفَّح ككتاب تُقلب صفحاته، بطول أو عرض الصفحة وعشرة تصاميم، ويُحمَّل PDF بضغطة.",
+        "en": "A book-style company profile built from your site: cover, contents, about, services, portfolio, team, clients and contact details, read as a page-turning flip book, in portrait or landscape with ten designs, downloadable as PDF in one click."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamCompanyProfile\\Plugin",
+    "namespace": "QalamCompanyProfile\\",
+    "settings_page": "QalamCompanyProfile\\Filament\\ProfilePage",
+    "permissions": ["filesystem", "admin-pages"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0", "plugins": ["qalam-saudi-business:>=1.0.0"]}
+}

@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'title' => 'Testimonials',
+    'testimonial' => 'Testimonial',
+    'reviews_block' => 'Testimonials',
+    'logos_block' => 'Client logos (from Testimonials)',
+    'logos' => 'Client logos',
+    'logo' => 'Logo',
+    'client' => 'Client name',
+    'client_help' => "Read out as the logo's alternative text. An empty language uses the default language's name.",
+    'client_logo' => 'Client logo',
+    'website' => 'Client website',
+    'name' => 'Name',
+    'role' => 'Role or company',
+    'quote' => 'Testimonial',
+    'stars' => 'Rating',
+    'rating' => 'Rated :n out of 5',
+    'language' => 'Language',
+    'photo' => 'Photo',
+    'sort' => 'Order',
+    'active' => 'Visible',
+    'limit' => 'How many',
+    'columns' => 'Columns',
+    'grayscale' => 'Grey logos that colour on hover',
+];

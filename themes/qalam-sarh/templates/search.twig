@@ -1,0 +1,21 @@
+{% extends 'layout.twig' %}
+
+{% block overlay %}1{% endblock %}
+{% block body_class %}s-search-page{% endblock %}
+
+{% block content %}
+    <section class="s-pagehead">
+        <div class="s-wrap s-pagehead__inner">
+            <p class="s-pagehead__kicker">{{ __('theme.search') }}</p>
+            <h1 class="s-pagehead__title">{{ __('theme.results_for', {query: search.query}) }}</h1>
+            <p class="s-pagehead__text">{{ __('theme.results_count', {count: search.total|digits}) }}</p>
+            <form class="s-search__form s-search__form--large" action="{{ url('search') }}" method="get" role="search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input type="search" name="q" value="{{ search.query }}" placeholder="{{ __('theme.search_placeholder') }}" aria-label="{{ __('theme.search') }}">
+            </form>
+        </div>
+    </section>
+    <section class="s-wrap s-section">
+        {% include 'partials/grid.twig' with {empty_message: __('theme.no_results')} %}
+    </section>
+{% endblock %}

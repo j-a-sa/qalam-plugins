@@ -1,0 +1,7 @@
+{% if pagination and pagination.last > 1 %}
+    <nav class="k-pagination" aria-label="{{ __('theme.pagination') }}">
+        {% if pagination.prev_url %}<a rel="prev" href="{{ pagination.prev_url }}" aria-label="{{ __('theme.previous') }}">{{ __('theme.previous') }}</a>{% endif %}
+        <span class="k-pagination__info">{{ pagination.current|digits }} / {{ pagination.last|digits }}</span>
+        {% if pagination.next_url %}<a rel="next" href="{{ pagination.next_url }}" aria-label="{{ __('theme.next') }}">{{ __('theme.next') }}</a>{% endif %}
+    </nav>
+{% endif %}

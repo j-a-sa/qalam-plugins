@@ -1,0 +1,102 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}q-store-order{% endblock %}
+
+{% block content %}
+<section class="q-wrap" style="padding-block:2rem 3rem;max-width:820px">
+    {{ include('@qalam-store/_styles.twig') }}
+    <style>
+        .qs-invoice{border:1px solid rgba(0,0,0,.1);border-radius:1rem;padding:1.4rem;margin-top:1.5rem;background:var(--q-surface,#fff)}
+        .qs-invoice table{width:100%;border-collapse:collapse}
+        .qs-invoice th,.qs-invoice td{padding:.5rem .3rem;border-bottom:1px solid rgba(0,0,0,.07);text-align:start}
+        .qs-invoice td.num,.qs-invoice th.num{text-align:end;white-space:nowrap}
+        .qs-invoice .qs-head{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+        .qs-invoice .qs-qr svg{width:150px;height:150px}
+        @media print{.q-header,.q-footer,.qs-noprint{display:none!important}.qs-invoice{border:0}}
+    </style>
+    <div class="qs-note" style="background:#ecfdf3;color:#166534">
+        <strong>{{ labels.order_received }}</strong>
+        <div>{{ labels.order_number }}: <bdi dir="ltr">{{ order.number }}</bdi> · {{ order.date }}</div>
+        <div>{{ labels.order_status }}: {{ order.status }} · {{ labels.payment_status }}: {{ order.payment_status }}</div>
+        {% if order.subscription_url %}<div class="qs-noprint"><a href="{{ order.subscription_url }}">{{ labels.view_subscription }}</a></div>{% endif %}
+        {% if order.tracking %}<div>{{ labels.tracking }}: <bdi dir="ltr">{{ order.tracking }}</bdi>{% if order.tracking_url %} · <a href="{{ order.tracking_url }}" target="_blank" rel="noopener noreferrer">{{ labels.track_shipment }}</a>{% endif %}</div>{% endif %}
+    </div>
+    {% if order.instructions %}
+        <div class="qs-note" style="margin-top:1rem">
+            <strong style="display:block;margin-bottom:.4rem">{{ labels.how_to_pay }} — {{ order.method }}</strong>
+            {{ order.instructions|raw }}
+        </div>
+    {% endif %}
+    {% if order.downloads %}
+        <div class="qs-note" style="margin-top:1rem">
+            <strong style="display:block;margin-bottom:.4rem">{{ labels.your_downloads }}</strong>
+            {% for file in order.downloads %}
+                <div><a href="{{ file.url }}" rel="nofollow">{{ labels.download }}: {{ file.name }}</a></div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    <div class="qs-invoice">
+        <div class="qs-head">
+            <div>
+                <h2 style="margin:0 0 .3rem">{{ labels.invoice_title }}</h2>
+                <div>{{ labels.seller }}: {{ order.seller }}</div>
+                {% if order.seller_vat %}<div>{{ labels.vat_number }}: <bdi dir="ltr">{{ order.seller_vat }}</bdi></div>{% endif %}
+                <div>{{ labels.invoice_date }}: {{ order.date }}</div>
+                <div>{{ labels.order_number }}: <bdi dir="ltr">{{ order.number }}</bdi></div>
+                {% if order.official %}<div>{{ labels.invoice_number }}: <bdi dir="ltr">{{ order.official.number }}</bdi></div>{% endif %}
+            </div>
+            {% if order.qr %}<div class="qs-qr">{{ order.qr|raw }}</div>{% endif %}
+        </div>
+        <table>
+            <thead><tr><th>{{ labels.product }}</th><th class="num">{{ labels.quantity }}</th><th class="num">{{ labels.unit_price }}</th><th class="num">{{ labels.line_total }}</th></tr></thead>
+            <tbody>
+                {% for item in order.items %}
+                    <tr><td>{{ item.name }}</td><td class="num">{{ item.quantity }}</td><td class="num">{{ item.unit }}</td><td class="num">{{ item.total }}</td></tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr><td colspan="3">{{ labels.subtotal }}</td><td class="num">{{ order.subtotal }}</td></tr>
+                {% if order.discount %}<tr><td colspan="3">{{ labels.discount }}{% if order.coupon %} (<bdi dir="ltr">{{ order.coupon }}</bdi>){% endif %}</td><td class="num">{{ order.discount }}</td></tr>{% endif %}
+                <tr><td colspan="3">{{ labels.shipping }}</td><td class="num">{{ order.shipping }}</td></tr>
+                {% if order.fees %}<tr><td colspan="3">{{ labels.cod_fee }}</td><td class="num">{{ order.fees }}</td></tr>{% endif %}
+                {% if order.vat %}<tr><td colspan="3">{{ order.vat_label }}</td><td class="num">{{ order.vat }}</td></tr>{% endif %}
+                <tr><th colspan="3">{{ order.vat ? labels.total_with_vat : labels.total }}</th><th class="num">{{ order.total }}</th></tr>
+            </tfoot>
+        </table>
+        <div style="margin-top:1rem;font-size:.92rem">
+            <strong>{{ labels.customer }}:</strong> {{ order.customer }} · <bdi dir="ltr">{{ order.phone }}</bdi>{% if order.email %} · {{ order.email }}{% endif %}<br>
+            <strong>{{ labels.delivery_address }}:</strong> {{ order.address }}
+        </div>
+    </div>
+    {% if order.reviews %}
+        <section class="qs-invoice qs-noprint" id="qs-reviews">
+            <h2 style="margin:0 0 .6rem;font-size:1.2rem">{{ labels.write_review }}</h2>
+            {% if order.review_state == 'thanks' %}<p class="qs-note" style="background:#ecfdf3;color:#166534">{{ labels.review_thanks }}</p>{% endif %}
+            {% if order.review_state == 'invalid' %}<p class="qs-note qs-error">{{ labels.review_invalid }}</p>{% endif %}
+            {% for item in order.reviews %}
+                {% if item.done %}
+                    <p style="margin:.5rem 0">{{ item.name }} — {{ labels.reviewed }}</p>
+                {% else %}
+                    <form method="post" action="{{ order.review_url }}" style="display:grid;gap:.5rem;border-top:1px solid rgba(0,0,0,.08);padding-top:.8rem;margin-top:.8rem">
+                        <strong>{{ item.name }}</strong>
+                        <input type="hidden" name="number" value="{{ order.number }}">
+                        <input type="hidden" name="t" value="{{ order.token }}">
+                        <input type="hidden" name="product" value="{{ item.product }}">
+                        <fieldset style="border:0;padding:0;margin:0;display:flex;gap:.6rem;flex-wrap:wrap">
+                            <legend style="padding:0;margin-bottom:.3rem">{{ labels.rating }}</legend>
+                            {% for star in 5..1 %}<label style="display:flex;gap:.25rem;align-items:center"><input type="radio" name="rating" value="{{ star }}" required{% if star == 5 %} checked{% endif %}> {% for i in 1..star %}★{% endfor %}</label>{% endfor %}
+                        </fieldset>
+                        <label>{{ labels.review_text }} <span style="opacity:.6">({{ labels.optional }})</span><textarea name="body" maxlength="2000" rows="3" style="width:100%;box-sizing:border-box"></textarea></label>
+                        <div><button type="submit" class="qs-btn">{{ labels.send_review }}</button></div>
+                    </form>
+                {% endif %}
+            {% endfor %}
+        </section>
+    {% endif %}
+    <p class="qs-noprint" style="display:flex;gap:.8rem;margin-top:1.2rem;flex-wrap:wrap">
+        {% if order.official %}<a class="qs-btn" href="{{ order.official.url }}" target="_blank" rel="noopener noreferrer">{{ labels.download_invoice }}</a>{% endif %}
+        <button type="button" class="qs-btn qs-btn--ghost" onclick="window.print()">{{ labels.invoice }}</button>
+        <a class="qs-btn" href="{{ order.base_url }}">{{ labels.continue }}</a>
+    </p>
+</section>
+{% endblock %}

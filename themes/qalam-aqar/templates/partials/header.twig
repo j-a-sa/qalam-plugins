@@ -1,0 +1,48 @@
+<header class="aq-header">
+    <div class="aq-wrap aq-header__inner">
+        <a class="aq-brand" href="{{ site.url }}">
+            {% if site.logo %}
+                <img class="aq-brand__logo" src="{{ site.logo }}" alt="{{ site.title }}">
+            {% else %}
+                <span class="aq-brand__mark" aria-hidden="true">{{ site.title|slice(0, 1) }}</span>
+                <span class="aq-brand__name">{{ site.title }}</span>
+            {% endif %}
+        </a>
+
+        {% set items = menu('primary') %}
+        {# Header call-to-action: with tokens.options.header_cta on (default), the last primary-menu item
+           becomes a button when the menu has three or more top-level items. #}
+        {% set cta = (theme.tokens.options.header_cta ?? true) and items|length > 2 %}
+        {# No-JS fallback: a visually hidden but focusable checkbox opens the menu. With JS, layout.twig swaps the
+           label for the real button (aria-expanded) and keeps the checkbox only as the CSS state. #}
+        <input type="checkbox" id="aq-nav-toggle" class="aq-nav-toggle" aria-label="{{ __('theme.menu') }}" autocomplete="off">
+        <label for="aq-nav-toggle" class="aq-nav-button" aria-hidden="true"><span></span></label>
+        <button type="button" id="aq-nav-open" class="aq-nav-button" aria-expanded="false" aria-controls="aq-nav" aria-label="{{ __('theme.menu') }}" hidden><span></span></button>
+        <nav class="aq-nav" id="aq-nav" aria-label="{{ __('theme.menu') }}">
+            {% if items %}
+                <ul class="aq-nav__list">
+                    {% for item in items %}
+                        <li class="aq-nav__item{% if item.children %} aq-nav__item--parent{% endif %}{% if cta and loop.last %} aq-nav__item--cta{% endif %}">
+                            <a href="{{ item.url }}"{% if item.target %} target="{{ item.target }}" rel="noopener"{% endif %}{% if item.active %} aria-current="page"{% endif %}>{{ item.label }}</a>
+                            {% if item.children %}
+                                <ul class="aq-nav__sub">
+                                    {% for child in item.children %}
+                                        <li><a href="{{ child.url }}"{% if child.target %} target="{{ child.target }}" rel="noopener"{% endif %}>{{ child.label }}</a></li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            <div class="aq-nav__extra">
+                <form class="aq-search" action="{{ url('search') }}" method="get" role="search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <input type="search" name="q" value="{{ request.query }}" placeholder="{{ __('theme.search_placeholder') }}" aria-label="{{ __('theme.search') }}">
+                </form>
+                {% if theme.tokens.options.dark_mode ?? true %}<button type="button" class="aq-mode" data-qalam-mode aria-pressed="false" aria-label="{{ __('theme.dark') }}" title="{{ __('theme.dark') }}"><svg class="aq-mode__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="aq-mode__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>{% endif %}
+                {{ hook('header') }}
+            </div>
+        </nav>
+    </div>
+</header>

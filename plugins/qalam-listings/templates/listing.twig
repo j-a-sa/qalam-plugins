@@ -1,0 +1,105 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}q-listing{% endblock %}
+
+{% block content %}
+<article class="q-wrap q-wrap--wide qll" lang="{{ listing.locale }}" dir="{{ listing.dir }}">
+    <style>
+        .qll{padding-block:2rem 3rem}
+        .qll-back{display:inline-block;font-size:.9rem;color:var(--q-muted,#64748b);margin-bottom:1rem}
+        .qll-head{display:flex;gap:1rem 2rem;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;margin-bottom:1.25rem}
+        .qll-head h1{margin:.4rem 0 .3rem;font-size:clamp(1.5rem,3.2vw,2.2rem);line-height:1.35}
+        .qll-place{color:var(--q-muted,#64748b);margin:0}
+        .qll-tags{display:flex;gap:.4rem;flex-wrap:wrap}
+        .qll-tag{background:var(--q-primary,#0f3d3e);color:#fff;border-radius:999px;padding:.2rem .8rem;font-size:.78rem;font-weight:700}
+        .qll-tag--star{background:var(--q-accent,#c9a227);color:#111}
+        .qll-tag--status{background:#111}
+        .qll-price{font-family:var(--q-font-heading,inherit);font-size:clamp(1.5rem,3vw,2rem);font-weight:800;color:var(--q-primary,#0f3d3e);white-space:nowrap}
+        .qll-price small{font-size:.9rem;font-weight:500;color:var(--q-muted,#64748b)}
+        html[data-mode=dark] .qll-price{color:var(--q-accent,#1fbf9f)}
+        .qll-cover{margin:0 0 1.5rem;border-radius:1rem;overflow:hidden;background:var(--q-border,#e5e7eb)}
+        .qll-cover img{width:100%;max-height:560px;object-fit:cover;display:block}
+        .qll-cols{display:grid;gap:2rem;grid-template-columns:minmax(0,1fr) 340px;align-items:start}
+        @media(max-width:900px){.qll-cols{grid-template-columns:1fr}}
+        .qll h2{font-size:1.15rem;margin:0 0 .8rem}
+        .qll-block{margin-bottom:2rem}
+        .qll-summary{font-size:1.08rem;line-height:1.9;margin:0 0 1.5rem}
+        .qll-body{line-height:2}
+        .qll-facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem;margin:0}
+        .qll-facts div{border:1px solid var(--q-border,rgba(0,0,0,.1));border-radius:.8rem;padding:.7rem .9rem;background:var(--q-surface,#fff)}
+        .qll-facts dt{font-size:.78rem;color:var(--q-muted,#64748b)}
+        .qll-facts dd{margin:.15rem 0 0;font-weight:700}
+        .qll-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.6rem}
+        .qll-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:.6rem;display:block}
+        .qll-map iframe{width:100%;height:320px;border:0;border-radius:.8rem;display:block;margin-bottom:.6rem}
+        .qll-side{position:sticky;inset-block-start:calc(var(--q-dock-top,0px) + 90px);border:1px solid var(--q-border,rgba(0,0,0,.1));border-radius:1rem;padding:1.25rem;background:var(--q-surface,#fff)}
+        @media(max-width:900px){.qll-side{position:static}}
+        .qll-side .qll-price{display:block;margin-bottom:1rem;white-space:normal}
+        .qll-actions{display:flex;flex-direction:column;gap:.6rem}
+        .qll-btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:.7rem;padding:.5rem 1rem;font-weight:700;text-decoration:none;border:1px solid var(--q-border,rgba(0,0,0,.2));color:inherit}
+        .qll-btn--main{background:var(--q-primary,#0f3d3e);border-color:transparent;color:#fff}
+        .qll-btn--wa{background:#128c4a;border-color:transparent;color:#fff}
+    </style>
+    <a class="qll-back" href="{{ labels.back_url }}">{{ labels.back }}</a>
+    <header class="qll-head">
+        <div>
+            <div class="qll-tags">
+                {% if listing.featured %}<span class="qll-tag qll-tag--star">{{ labels.featured }}</span>{% endif %}
+                {% if listing.offer %}<span class="qll-tag">{{ listing.offer }}</span>{% endif %}
+                {% if listing.status_label %}<span class="qll-tag qll-tag--status">{{ listing.status_label }}</span>{% endif %}
+            </div>
+            <h1>{{ listing.title }}</h1>
+            {% if listing.place %}<p class="qll-place">{{ listing.place }}</p>{% endif %}
+        </div>
+    </header>
+    {% if listing.cover %}
+        <figure class="qll-cover"><img src="{{ listing.cover }}" alt="{{ listing.title }}" width="1600" height="900"></figure>
+    {% endif %}
+    <div class="qll-cols">
+        <div>
+            {% if listing.summary %}<p class="qll-summary">{{ listing.summary }}</p>{% endif %}
+            {% if listing.facts %}
+                <section class="qll-block">
+                    <h2>{{ labels.details }}</h2>
+                    <dl class="qll-facts">
+                        {% for fact in listing.facts %}<div><dt>{{ fact.label }}</dt><dd>{{ fact.value|digits }}</dd></div>{% endfor %}
+                    </dl>
+                </section>
+            {% endif %}
+            {% if listing.body %}
+                <section class="qll-block">
+                    <h2>{{ labels.description }}</h2>
+                    <div class="qll-body">{{ listing.body|raw }}</div>
+                </section>
+            {% endif %}
+            {% if listing.images %}
+                <section class="qll-block">
+                    <h2>{{ labels.photos }}</h2>
+                    <div class="qll-gallery">
+                        {% for image in listing.images %}<a href="{{ image }}"{% if lightbox %} data-qalam-lightbox="listing"{% endif %}><img src="{{ image }}" alt="{{ listing.title }}" loading="lazy" width="800" height="600"></a>{% endfor %}
+                    </div>
+                </section>
+            {% endif %}
+            {% if map %}
+                <section class="qll-block qll-map">
+                    <h2>{{ labels.location }}</h2>
+                    {% if map.embed %}<iframe src="{{ map.embed }}" title="{{ labels.map_title }}" loading="lazy" referrerpolicy="no-referrer"></iframe>{% endif %}
+                    <a class="qll-btn" href="{{ map.link }}" target="_blank" rel="noopener">{{ labels.open_map }}</a>
+                </section>
+            {% endif %}
+        </div>
+        <aside class="qll-side" aria-label="{{ labels.contact }}">
+            <span class="qll-price">{{ listing.price|digits }}{% if listing.period %} <small>{{ listing.period }}</small>{% endif %}</span>
+            {% if contact %}
+                <h2>{{ labels.contact }}</h2>
+                <div class="qll-actions">
+                    {% if contact.whatsapp %}<a class="qll-btn qll-btn--wa" href="{{ contact.whatsapp }}" target="_blank" rel="noopener">{{ labels.whatsapp }}</a>{% endif %}
+                    {% if contact.phone %}<a class="qll-btn qll-btn--main" href="{{ contact.phone }}">{{ labels.call }}</a>{% endif %}
+                    {% if contact.email %}<a class="qll-btn" href="{{ contact.email }}">{{ labels.email }}</a>{% endif %}
+                </div>
+            {% endif %}
+        </aside>
+    </div>
+    {% if lightbox %}{{ lightbox|raw }}{% endif %}
+</article>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}jm-blog{% endblock %}
+
+{% block content %}
+    {% set first_page = not pagination or pagination.current == 1 %}
+    {% set intro = first_page and not is_posts_page|default(false) %}
+    {% if intro %}
+        {% set book = null %}
+        {% for item in menu('primary') %}{% if loop.last and loop.length > 2 %}{% set book = item %}{% endif %}{% endfor %}
+        <section class="jm-hero">
+            <div class="jm-wrap jm-hero__inner">
+                <div class="jm-hero__copy">
+                    <p class="jm-hero__kicker"><span aria-hidden="true"></span>{{ __('theme.hero_kicker') }} {{ site.title }}</p>
+                    <h1 class="jm-hero__title">{{ site.tagline ?: __('theme.hero_title') }}</h1>
+                    <p class="jm-hero__text">{{ __('theme.hero_text') }}</p>
+                    <div class="jm-hero__actions">
+                        {% if book %}<a class="jm-button" href="{{ book.url }}"{% if book.target %} target="{{ book.target }}" rel="noopener"{% endif %}>{{ book.label }}</a>{% endif %}
+                        <a class="jm-button{% if book %} jm-button--ghost{% endif %}" href="#jm-news">{{ __('theme.hero_button') }}</a>
+                    </div>
+                </div>
+                <div class="jm-hero__art" aria-hidden="true">
+                    <span class="jm-hero__disc jm-hero__disc--a"></span>
+                    <span class="jm-hero__disc jm-hero__disc--b"></span>
+                    <span class="jm-hero__arch"></span>
+                    <svg class="jm-hero__lotus" viewBox="0 0 48 32" focusable="false"><path d="M24 4c5 6 5 14 0 22c-5-8-5-16 0-22z"/><path d="M24 26c-7-1-12-6-13-14c7 1 12 6 13 14z"/><path d="M24 26c7-1 12-6 13-14c-7 1-12 6-13 14z"/><path d="M24 26c-9 2-16-1-20-7c7-2 14 0 20 7z"/><path d="M24 26c9 2 16-1 20-7c-7-2-14 0-20 7z"/><path d="M12 30h24"/></svg>
+                </div>
+            </div>
+        </section>
+    {% else %}
+        {% include 'partials/hero.twig' with {title: is_posts_page|default(false) and page ? page.title : __('theme.latest'), text: __('theme.latest_intro')} %}
+    {% endif %}
+    <section id="jm-news" class="jm-wrap jm-section">
+        {% if intro %}
+            <header class="jm-heading">
+                <p class="jm-heading__kicker">{{ __('theme.latest_kicker') }}</p>
+                <h2>{{ __('theme.latest') }}</h2>
+                <p class="jm-heading__text">{{ __('theme.latest_intro') }}</p>
+            </header>
+        {% endif %}
+        {% include 'partials/grid.twig' %}
+    </section>
+{% endblock %}

@@ -1,0 +1,57 @@
+{
+    "name": "لمسة — Lamsa",
+    "slug": "qalam-lamsa",
+    "version": "1.0.0",
+    "requires": {"qalam": ">=1.0.0"},
+    "author": "Jumaat Alamal",
+    "description": "قالب لمعارض الأعمال والوكالات الإبداعية: خلفية داكنة، عناوين ضخمة، شبكة أعمال متدرجة الارتفاع، وصفحات مشاريع بصور كبيرة.",
+    "parent": null,
+    "supports": [
+        "rtl",
+        "ltr",
+        "menus",
+        "featured-image",
+        "search",
+        "pagination",
+        "full-width"
+    ],
+    "credit_badge": "light",
+    "tokens": {
+        "colors": {
+            "primary": "#C8F560",
+            "accent": "#FF6B4A",
+            "background": "#0F0F12",
+            "surface": "#18181D",
+            "text": "#F4F4F2",
+            "muted": "#9A9AA3",
+            "border": "#2A2A31",
+            "footer_bg": "#0A0A0C",
+            "footer_text": "#B9B9C0"
+        },
+        "fonts": {
+            "body": "IBM Plex Sans Arabic",
+            "heading": "Readex Pro"
+        },
+        "layout": {
+            "content_width": "720px",
+            "wide_width": "1320px"
+        }
+    },
+    "customizer": {
+        "colors": [
+            "primary",
+            "accent",
+            "background",
+            "surface",
+            "text",
+            "muted",
+            "border",
+            "footer_bg",
+            "footer_text"
+        ],
+        "fonts": [
+            "body",
+            "heading"
+        ]
+    }
+}

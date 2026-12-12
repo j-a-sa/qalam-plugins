@@ -1,0 +1,7 @@
+{
+    "fields": [
+        {"key": "page", "type": "toggle", "label": {"ar": "صفحة تعرض كل الملفات على ‎/downloads", "en": "A page listing every file at /downloads"}, "default": true},
+        {"key": "title_ar", "type": "text", "label": {"ar": "عنوان الصفحة (عربي)", "en": "Page title (Arabic)"}, "default": "التحميلات"},
+        {"key": "title_en", "type": "text", "label": {"ar": "عنوان الصفحة (إنجليزي)", "en": "Page title (English)"}, "default": "Downloads"}
+    ]
+}

@@ -1,0 +1,38 @@
+<footer class="nz-footer">
+    {% set links = menu('primary') %}
+    {% set booking = links and links|length > 2 ? links|last : null %}
+    <div class="nz-wrap">
+        <div class="nz-footer__cta">
+            <div>
+                <p class="nz-footer__cta-title">{{ __('theme.footer_cta_title') }}</p>
+                <p class="nz-footer__cta-text">{{ __('theme.footer_cta_text') }}</p>
+            </div>
+            {% if booking %}<a class="nz-button" href="{{ booking.url }}"{% if booking.target %} target="{{ booking.target }}" rel="noopener"{% endif %}>{{ booking.label }}</a>{% endif %}
+        </div>
+    </div>
+    <div class="nz-wrap nz-footer__grid">
+        <div class="nz-footer__about">
+            <a class="nz-footer__brand" href="{{ site.url }}">
+                {% if site.logo %}<img src="{{ site.logo }}" alt="{{ site.title }}">{% else %}{{ site.title }}{% endif %}
+            </a>
+            {% if site.tagline %}<p>{{ site.tagline }}</p>{% endif %}
+        </div>
+        {% set items = menu('footer') %}
+        {% if items %}
+            <nav class="nz-footer__col" aria-label="{{ __('theme.quick_links') }}">
+                <h2>{{ __('theme.quick_links') }}</h2>
+                <ul>
+                    {% for item in items %}
+                        <li><a href="{{ item.url }}"{% if item.target %} target="{{ item.target }}" rel="noopener"{% endif %}>{{ item.label }}</a></li>
+                    {% endfor %}
+                </ul>
+            </nav>
+        {% endif %}
+        <div class="nz-footer__col nz-footer__hook">{{ hook('footer') }}</div>
+    </div>
+    <div class="nz-wrap nz-footer__bottom">
+        <p>{% if site.footer %}{{ site.footer|nl2br }}{% else %}© {{ year|digits }} {{ site.title }}{% endif %}</p>
+        <a class="nz-footer__top" href="#nz-main">{{ __('theme.back_to_top') }}</a>
+        <div class="nz-footer__credit">{{ qalam_credit() }}</div>
+    </div>
+</footer>

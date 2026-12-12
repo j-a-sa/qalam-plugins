@@ -1,0 +1,18 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}s-404-page{% endblock %}
+
+{% block content %}
+    <section class="s-wrap s-404">
+        <p class="s-404__code">{{ '404'|digits }}</p>
+        <h1 class="s-404__title">{{ __('theme.not_found_title') }}</h1>
+        <p class="s-404__text">{{ __('theme.not_found_text') }}</p>
+        <div class="s-404__actions">
+            <a class="s-button" href="{{ site.url }}">{{ __('theme.back_home') }}</a>
+        </div>
+        <form class="s-search__form s-search__form--large" action="{{ url('search') }}" method="get" role="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" name="q" placeholder="{{ __('theme.search_placeholder') }}" aria-label="{{ __('theme.search') }}">
+        </form>
+    </section>
+{% endblock %}

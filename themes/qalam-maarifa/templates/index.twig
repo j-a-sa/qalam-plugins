@@ -1,0 +1,49 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}mf-blog{% endblock %}
+
+{% block content %}
+    {% set first_page = not pagination or pagination.current == 1 %}
+    {% set intro = first_page and not is_posts_page|default(false) %}
+    {% if intro %}
+        {% set topics = [] %}
+        {% set seen = [] %}
+        {% for post in posts %}{% for category in post.categories %}{% if category.name not in seen and seen|length < 6 %}{% set seen = seen|merge([category.name]) %}{% set topics = topics|merge([category]) %}{% endif %}{% endfor %}{% endfor %}
+        <section class="mf-hero">
+            <div class="mf-wrap mf-hero__inner">
+                <div class="mf-hero__copy">
+                    <p class="mf-hero__kicker">{{ site.title }}</p>
+                    <h1 class="mf-hero__title">{{ site.tagline ?: __('theme.hero_title') }}</h1>
+                    <p class="mf-hero__text">{{ __('theme.hero_text') }}</p>
+                    <form class="mf-search mf-search--hero" action="{{ url('search') }}" method="get" role="search">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                        <input type="search" name="q" placeholder="{{ __('theme.hero_search') }}" aria-label="{{ __('theme.search') }}">
+                        <button type="submit">{{ __('theme.search') }}</button>
+                    </form>
+                    {% if topics %}
+                        <ul class="mf-topics">
+                            {% for category in topics %}<li><a href="{{ category.url }}">{{ category.name }}</a></li>{% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+                <div class="mf-hero__art" aria-hidden="true">
+                    <span class="mf-hero__blob"></span>
+                    <span class="mf-hero__card mf-hero__card--a"><i></i><b></b><b></b></span>
+                    <span class="mf-hero__card mf-hero__card--b"><i></i><b></b><b></b></span>
+                    <span class="mf-hero__dot"></span>
+                </div>
+            </div>
+        </section>
+    {% else %}
+        {% include 'partials/hero.twig' with {title: is_posts_page|default(false) and page ? page.title : __('theme.latest'), text: __('theme.latest_intro')} %}
+    {% endif %}
+    <section class="mf-wrap mf-section">
+        {% if intro %}
+            <header class="mf-heading">
+                <h2>{{ __('theme.latest') }}</h2>
+                <p>{{ __('theme.latest_intro') }}</p>
+            </header>
+        {% endif %}
+        {% include 'partials/grid.twig' %}
+    </section>
+{% endblock %}

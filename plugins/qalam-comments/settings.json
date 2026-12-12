@@ -1,0 +1,15 @@
+{
+    "fields": [
+        {"key": "on_posts", "type": "toggle", "label": {"ar": "التعليقات على المقالات", "en": "Comments on posts"}, "default": true},
+        {"key": "on_pages", "type": "toggle", "label": {"ar": "التعليقات على الصفحات", "en": "Comments on pages"}, "default": false},
+        {"key": "moderation", "type": "select", "label": {"ar": "المراجعة قبل النشر", "en": "Moderation"}, "options": {"all": {"ar": "مراجعة كل التعليقات", "en": "Hold every comment"}, "known": {"ar": "نشر تلقائي لمن سبق قبول تعليقه", "en": "Auto-approve returning commenters"}, "none": {"ar": "نشر مباشر (مع فحص الرسائل المزعجة)", "en": "Publish immediately (spam checks still apply)"}}, "default": "known"},
+        {"key": "require_email", "type": "toggle", "label": {"ar": "البريد الإلكتروني إلزامي", "en": "Email is required"}, "default": true},
+        {"key": "close_after_days", "type": "number", "label": {"ar": "إغلاق التعليقات بعد (أيام من النشر، 0 = أبداً)", "en": "Close comments after (days since publishing, 0 = never)"}, "default": 0},
+        {"key": "max_links", "type": "number", "label": {"ar": "أقصى عدد روابط قبل التحويل للمراجعة", "en": "Links allowed before holding for review"}, "default": 1},
+        {"key": "blocked_words", "type": "textarea", "label": {"ar": "كلمات محظورة (كلمة في كل سطر)", "en": "Blocked words (one per line)"}, "help": {"ar": "التعليق الذي يحتوي إحداها يُصنّف مزعجاً.", "en": "Comments containing any of them are marked as spam."}, "default": ""},
+        {"key": "notify_email", "type": "email", "label": {"ar": "بريد تنبيهات التعليقات الجديدة", "en": "Email for new comment alerts"}, "default": ""},
+        {"key": "min_seconds", "type": "number", "label": {"ar": "أقل مدة لكتابة التعليق (ثوانٍ)", "en": "Minimum seconds to write a comment"}, "default": 4},
+        {"key": "per_minute", "type": "number", "label": {"ar": "أقصى عدد تعليقات في الدقيقة لكل زائر", "en": "Maximum comments per minute per visitor"}, "default": 3},
+        {"key": "spam_days", "type": "number", "label": {"ar": "حذف التعليقات المزعجة بعد (أيام)", "en": "Delete spam after (days)"}, "default": 30}
+    ]
+}

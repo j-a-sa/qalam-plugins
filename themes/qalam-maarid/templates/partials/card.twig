@@ -1,0 +1,17 @@
+<article class="md-card" lang="{{ post.locale }}" dir="{{ post.dir }}">
+    <a class="md-card__media{% if not post.featured_image %} md-card__media--empty{% endif %}" href="{{ post.url }}" tabindex="-1" aria-hidden="true">
+        {% if post.featured_image %}
+            {{ image(post.featured_image, {size: 'medium', sizes: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px', priority: lead|default(false)}) }}
+        {% else %}
+            <span>{{ post.title|slice(0, 1) }}</span>
+        {% endif %}
+    </a>
+    <div class="md-card__body">
+        {% if post.categories %}<a class="md-tag" href="{{ (post.categories|first).url }}">{{ (post.categories|first).name }}</a>{% endif %}
+        <h2 class="md-card__title"><a href="{{ post.url }}">{{ post.title }}</a></h2>
+        <div class="md-card__line">
+            {% if post.published_at %}<time datetime="{{ post.published_at }}">{{ post.published_at|qalam_date }}</time>{% endif %}
+            <a class="md-card__more" href="{{ post.url }}" aria-label="{{ __('theme.read_more') }}: {{ post.title }}">{{ __('theme.details') }}</a>
+        </div>
+    </div>
+</article>

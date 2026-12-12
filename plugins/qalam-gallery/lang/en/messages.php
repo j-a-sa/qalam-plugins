@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'galleries' => 'Galleries',
+    'gallery' => 'Gallery',
+    'gallery_block' => 'Image gallery',
+    'name' => 'Gallery name',
+    'images' => 'Images',
+    'captions' => 'Captions',
+    'captions_help' => 'Optional: paste an image path in the first column and its caption in the second.',
+    'file' => 'Image path',
+    'caption' => 'Caption',
+    'layout' => 'Layout',
+    'grid' => 'Grid with lightbox',
+    'slider' => 'Slider',
+    'columns' => 'Columns',
+    'before_after' => 'Before / after',
+    'before' => 'Before',
+    'after' => 'After',
+    'before_label' => '"Before" label',
+    'after_label' => '"After" label',
+    'video' => 'Video in article',
+    'video_url' => 'Video link',
+    'video_help' => 'A YouTube, Vimeo or MP4 link.',
+    'video_title' => 'Video title',
+    'play' => 'Play',
+];

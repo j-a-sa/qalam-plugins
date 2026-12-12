@@ -1,0 +1,10 @@
+{
+    "fields": [
+        {"key": "base", "type": "text", "label": {"ar": "مسار الصفحة", "en": "Page path"}, "help": {"ar": "مثل portfolio أو projects أو أعمالنا", "en": "Like portfolio, projects or work"}, "default": "portfolio", "required": true},
+        {"key": "title_ar", "type": "text", "label": {"ar": "عنوان الصفحة (عربي)", "en": "Page title (Arabic)"}, "default": "أعمالنا"},
+        {"key": "title_en", "type": "text", "label": {"ar": "عنوان الصفحة (إنجليزي)", "en": "Page title (English)"}, "default": "Our work"},
+        {"key": "intro_ar", "type": "textarea", "label": {"ar": "مقدمة (عربي)", "en": "Intro (Arabic)"}, "default": ""},
+        {"key": "intro_en", "type": "textarea", "label": {"ar": "مقدمة (إنجليزي)", "en": "Intro (English)"}, "default": ""},
+        {"key": "columns", "type": "select", "label": {"ar": "عدد الأعمدة", "en": "Columns"}, "options": {"2": "2", "3": "3", "4": "4"}, "default": "3"}
+    ]
+}

@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "معرض الأعمال", "en": "Qalam Portfolio"},
+    "slug": "qalam-portfolio",
+    "version": "1.0.0",
+    "description": {
+        "ar": "اعرض مشاريعك بتصنيفات قابلة للتصفية وصفحة لكل مشروع مع معرض صور وبيانات العميل.",
+        "en": "Showcase projects with filterable categories and a page per project with a gallery and client details."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamPortfolio\\Plugin",
+    "namespace": "QalamPortfolio\\",
+    "permissions": ["db", "filesystem", "admin-pages"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

@@ -1,0 +1,48 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}nz-blog{% endblock %}
+
+{% block content %}
+    {% set first_page = not pagination or pagination.current == 1 %}
+    {% set intro = first_page and not is_posts_page|default(false) %}
+    {% if intro %}
+        {% set cover = null %}
+        {% for post in posts %}{% if cover is null and post.featured_image %}{% set cover = post.featured_image %}{% endif %}{% endfor %}
+        {% set links = menu('primary') %}
+        {% set booking = links and links|length > 2 ? links|last : null %}
+        <section class="nz-hero{% if cover %} nz-hero--image{% endif %}">
+            {% if cover %}
+                {{ image(cover|merge({alt: ''}), {class: 'nz-hero__bg', sizes: '100vw', priority: true}) }}
+            {% else %}
+                <svg class="nz-hero__scene" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+                    <circle class="nz-hero__ring" cx="700" cy="300" r="230"/>
+                    <circle class="nz-hero__ring" cx="700" cy="300" r="172"/>
+                    <circle class="nz-hero__sun" cx="700" cy="300" r="118"/>
+                    <path class="nz-hero__dune nz-hero__dune--far" d="M0 430C200 360 380 470 600 410S980 330 1200 420V600H0Z"/>
+                    <path class="nz-hero__dune" d="M0 500C260 420 420 560 700 480S1040 430 1200 500V600H0Z"/>
+                </svg>
+            {% endif %}
+            <div class="nz-wrap nz-hero__inner">
+                <p class="nz-hero__kicker">{{ __('theme.hero_kicker') }}</p>
+                <h1 class="nz-hero__title">{{ site.title }}</h1>
+                <p class="nz-hero__text">{{ site.tagline ?: __('theme.hero_text') }}</p>
+                <div class="nz-hero__actions">
+                    {% if booking %}<a class="nz-button" href="{{ booking.url }}"{% if booking.target %} target="{{ booking.target }}" rel="noopener"{% endif %}>{{ booking.label }}</a>{% endif %}
+                    <a class="nz-button{% if booking %} nz-button--ghost{% endif %}" href="#nz-news">{{ __('theme.hero_button') }}</a>
+                </div>
+            </div>
+        </section>
+    {% else %}
+        {% include 'partials/hero.twig' with {title: is_posts_page|default(false) and page ? page.title : __('theme.latest'), text: __('theme.latest_intro')} %}
+    {% endif %}
+    <section id="nz-news" class="nz-wrap nz-section">
+        {% if intro %}
+            <header class="nz-heading">
+                <p class="nz-heading__kicker">{{ __('theme.latest_kicker') }}</p>
+                <h2>{{ __('theme.latest') }}</h2>
+                <p class="nz-heading__text">{{ __('theme.latest_intro') }}</p>
+            </header>
+        {% endif %}
+        {% include 'partials/grid.twig' %}
+    </section>
+{% endblock %}

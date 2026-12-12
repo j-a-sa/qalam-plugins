@@ -1,0 +1,3 @@
+{% set html = content|default('')|trim %}
+{% set tag = html|split('>')|first %}
+{% if html|slice(0, 8) == '<section' and 'data-qalam-section="hero"' in tag and ('qs-filled' not in tag or 'qs-light' in tag or 'qs-hero-cover' in tag) %}1{% endif %}

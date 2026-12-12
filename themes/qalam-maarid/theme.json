@@ -1,0 +1,57 @@
+{
+    "name": "معرض — Maarid",
+    "slug": "qalam-maarid",
+    "version": "1.0.0",
+    "requires": {"qalam": ">=1.0.0"},
+    "author": "Jumaat Alamal",
+    "description": "قالب لمعارض السيارات وشركات التأجير: واجهة داكنة، بطاقات سيارات بالسعر والموديل، وزر استفسار.",
+    "parent": null,
+    "supports": [
+        "rtl",
+        "ltr",
+        "menus",
+        "featured-image",
+        "search",
+        "pagination",
+        "full-width"
+    ],
+    "credit_badge": "light",
+    "tokens": {
+        "colors": {
+            "primary": "#F5A524",
+            "accent": "#C7CDD6",
+            "background": "#0C0D0F",
+            "surface": "#15171A",
+            "text": "#ECEEF1",
+            "muted": "#9BA3AE",
+            "border": "#2B2F36",
+            "footer_bg": "#060708",
+            "footer_text": "#AEB5BF"
+        },
+        "fonts": {
+            "body": "Almarai",
+            "heading": "Readex Pro"
+        },
+        "layout": {
+            "content_width": "780px",
+            "wide_width": "1360px"
+        }
+    },
+    "customizer": {
+        "colors": [
+            "primary",
+            "accent",
+            "background",
+            "surface",
+            "text",
+            "muted",
+            "border",
+            "footer_bg",
+            "footer_text"
+        ],
+        "fonts": [
+            "body",
+            "heading"
+        ]
+    }
+}

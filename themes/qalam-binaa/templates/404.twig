@@ -1,0 +1,12 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}bn-404{% endblock %}
+
+{% block content %}
+    <section class="bn-wrap bn-404">
+        <p class="bn-404__code">{{ '404'|digits }}</p>
+        <h1 class="bn-pagehead__title">{{ __('theme.not_found_title') }}</h1>
+        <p class="bn-pagehead__text">{{ __('theme.not_found_text') }}</p>
+        <a class="bn-button" href="{{ site.url }}">{{ __('theme.back_home') }}</a>
+    </section>
+{% endblock %}

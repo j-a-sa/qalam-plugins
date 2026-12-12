@@ -1,0 +1,33 @@
+<?php
+
+return [
+    'title' => 'Header and footer',
+    'header' => 'Site header',
+    'header_help' => 'A saved section shown at the top of every page in place of the theme’s header. Add the “Site menu” section to it to keep the navigation.',
+    'footer' => 'Site footer',
+    'footer_help' => 'A saved section shown at the bottom of every page in place of the theme’s footer.',
+    'all_languages' => 'For every language',
+    'for_language' => 'For :language only',
+    'theme_default' => 'The theme’s own',
+    'same_for_all' => 'Same as every language',
+    'save' => 'Save',
+    'saved' => 'Header and footer saved.',
+    'menu_block' => 'Site menu',
+    'menu_location' => 'Menu',
+    'locations' => [
+        'primary' => 'Main menu',
+        'footer' => 'Footer menu',
+    ],
+    'menu_brand' => 'Show the site logo or name',
+    'menu_brand_help' => 'Links to the home page.',
+    'menu_label' => 'Menu',
+    'is_template' => 'Page template',
+    'is_template_help' => 'Offer this saved section under “Start from a template” when creating a new page.',
+    'template' => 'Template',
+    'start_template' => 'Start from a template',
+    'start_template_help' => 'Copies the template into the editor. If the page already has content, you are asked before it is replaced.',
+    'replace_content' => 'Replace the page content with this template?',
+    'replace_content_help' => 'Everything now in the editor will be removed and the template put in its place. Cancel to keep your content.',
+    'replace_content_confirm' => 'Replace content',
+    'blank_page' => 'Blank page',
+];

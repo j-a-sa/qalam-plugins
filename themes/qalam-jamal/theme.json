@@ -1,0 +1,58 @@
+{
+    "name": "جمال — Jamal",
+    "slug": "qalam-jamal",
+    "version": "1.0.0",
+    "requires": {"qalam": ">=1.0.0"},
+    "author": "Jumaat Alamal",
+    "description": "قالب للصالونات ومراكز التجميل والسبا: مظهر أنيق هادئ، قائمة خدمات بالأسعار، صور بإطارات ناعمة، وزر حجز في الواجهة.",
+    "parent": null,
+    "supports": [
+        "rtl",
+        "ltr",
+        "menus",
+        "featured-image",
+        "search",
+        "dark-mode",
+        "pagination",
+        "full-width"
+    ],
+    "credit_badge": "light",
+    "tokens": {
+        "colors": {
+            "primary": "#8E4A62",
+            "accent": "#B8935A",
+            "background": "#FDF8F6",
+            "surface": "#F7E9E6",
+            "text": "#3A2233",
+            "muted": "#75606D",
+            "border": "#EBD9D6",
+            "footer_bg": "#2E1A28",
+            "footer_text": "#EBDCE2"
+        },
+        "fonts": {
+            "body": "Almarai",
+            "heading": "Readex Pro"
+        },
+        "layout": {
+            "content_width": "720px",
+            "wide_width": "1160px"
+        }
+    },
+    "customizer": {
+        "colors": [
+            "primary",
+            "accent",
+            "background",
+            "surface",
+            "text",
+            "muted",
+            "border",
+            "footer_bg",
+            "footer_text"
+        ],
+        "fonts": [
+            "body",
+            "heading"
+        ]
+    }
+}

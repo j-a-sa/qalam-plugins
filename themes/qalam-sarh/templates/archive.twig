@@ -1,0 +1,11 @@
+{% extends 'layout.twig' %}
+
+{% block overlay %}1{% endblock %}
+{% block body_class %}s-archive s-archive--{{ archive.type }}{% endblock %}
+
+{% block content %}
+    {% include 'partials/hero.twig' with {kicker: archive.label ?? (archive.type == 'tag' ? __('theme.tag') : __('theme.category')), title: archive.name, text: archive.description} %}
+    <section class="s-wrap s-section">
+        {% include 'partials/grid.twig' %}
+    </section>
+{% endblock %}

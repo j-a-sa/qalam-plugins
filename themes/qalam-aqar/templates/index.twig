@@ -1,0 +1,56 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}aq-blog{% endblock %}
+
+{% block content %}
+    {% set first_page = not pagination or pagination.current == 1 %}
+    {% set intro = first_page and not is_posts_page|default(false) %}
+    {% if intro %}
+        <section class="aq-hero">
+            <div class="aq-wrap aq-hero__inner">
+                <p class="aq-hero__kicker">{{ site.title }}</p>
+                <h1 class="aq-hero__title">{{ __('theme.hero_title') }}</h1>
+                <p class="aq-hero__text">{{ site.tagline ?: __('theme.hero_text') }}</p>
+                <form class="aq-hero__search" action="{{ url('search') }}" method="get" role="search">
+                    <label class="aq-hero__label" for="aq-hero-q">{{ __('theme.hero_search_label') }}</label>
+                    <div class="aq-hero__field">
+                        <input id="aq-hero-q" type="search" name="q" placeholder="{{ __('theme.hero_search_placeholder') }}">
+                        <button class="aq-hero__submit" type="submit">{{ __('theme.hero_button') }}</button>
+                    </div>
+                </form>
+                <ul class="aq-hero__points">
+                    <li>{{ __('theme.hero_point_1') }}</li>
+                    <li>{{ __('theme.hero_point_2') }}</li>
+                    <li>{{ __('theme.hero_point_3') }}</li>
+                </ul>
+            </div>
+            <svg class="aq-hero__skyline" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+                <path class="aq-hero__skyline-back" d="M0 220V150h60v-40h50v40h40V80h70v70h30V60h24V40h16v20h24v90h50v-50h60v50h40V96l40-26 40 26v54h50V70h80v80h30v-36h60v36h40V50h20V34h30v16h20v100h50V90h70v60h40V88h56v62h44v-44h50v44h40v70z"/>
+                <path class="aq-hero__skyline-mid" d="M0 220v-40h90v-30h70v30h60v-56h80v56h50v-24h90v24h70v-70h60v70h60v-36h100v36h50v-52h70v52h80v-28h90v28h60v-44h70v44h60v40z"/>
+                <path class="aq-hero__skyline-line" d="M96 220v-88l64-44 64 44v88M136 220v-48h48v48M400 220V64h116v156M740 220V112h150v108M790 220v-44h50v44M1010 220V92l48-30 48 30v128M0 219h1200"/>
+                <path class="aq-hero__skyline-win" d="M428 92h20v16h-20zM468 92h20v16h-20zM428 126h20v16h-20zM468 126h20v16h-20zM428 160h20v16h-20zM468 160h20v16h-20zM766 134h22v14h-22zM804 134h22v14h-22zM842 134h22v14h-22zM1046 112h24v20h-24zM1046 150h24v20h-24zM150 124h20v18h-20z"/>
+            </svg>
+        </section>
+        {% set aq_listings = hook('listings', {limit: 6, columns: 3}) %}
+        {% if aq_listings|trim %}
+            <section class="aq-wrap aq-listings">
+                <header class="aq-heading">
+                    <h2>{{ __('theme.listings_title') }}</h2>
+                    <p>{{ __('theme.listings_intro') }}</p>
+                </header>
+                {{ aq_listings|raw }}
+            </section>
+        {% endif %}
+    {% else %}
+        {% include 'partials/hero.twig' with {title: is_posts_page|default(false) and page ? page.title : __('theme.latest'), text: __('theme.latest_intro')} %}
+    {% endif %}
+    <section id="aq-news" class="aq-wrap aq-section">
+        {% if intro %}
+            <header class="aq-heading">
+                <h2>{{ __('theme.latest') }}</h2>
+                <p>{{ __('theme.latest_intro') }}</p>
+            </header>
+        {% endif %}
+        {% include 'partials/grid.twig' %}
+    </section>
+{% endblock %}

@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "الاستيراد من ووردبريس وبلوجر", "en": "Qalam Import"},
+    "slug": "qalam-import",
+    "version": "1.0.0",
+    "description": {
+        "ar": "انقل مقالاتك وصفحاتك وتصنيفاتك وصورك وتعليقاتك من ووردبريس أو بلوجر، من ملف التصدير أو من رابط الموقع مباشرة، مع تحويلات الروابط القديمة.",
+        "en": "Move posts, pages, categories, images and comments from WordPress or Blogger, from an export file or straight from the site URL, with redirects for old links."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamImport\\Plugin",
+    "namespace": "QalamImport\\",
+    "permissions": ["db", "http-outbound", "filesystem", "admin-pages", "cron"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

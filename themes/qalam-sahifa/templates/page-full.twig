@@ -1,0 +1,13 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}s-page s-page--full{% endblock %}
+
+{% block content %}
+    <article class="s-full" lang="{{ page.locale }}" dir="{{ page.dir }}">
+        {{ hook('before_content', {post: page}) }}
+        <div class="s-prose s-prose--full">
+            {{ page.content|raw }}
+        </div>
+        {{ hook('after_content', {post: page}) }}
+    </article>
+{% endblock %}

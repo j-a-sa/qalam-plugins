@@ -1,0 +1,57 @@
+{
+    "name": "عطاء — Ataa",
+    "slug": "qalam-ataa",
+    "version": "1.0.0",
+    "requires": {"qalam": ">=1.0.0"},
+    "author": "Jumaat Alamal",
+    "description": "قالب للجمعيات الخيرية والمؤسسات غير الربحية والمساجد: زر تبرع بارز، زخرفة هندسية هادئة، أرقام الأثر، وأخبار المبادرات.",
+    "parent": null,
+    "supports": [
+        "rtl",
+        "ltr",
+        "menus",
+        "featured-image",
+        "search", "dark-mode",
+        "pagination",
+        "full-width"
+    ],
+    "credit_badge": "light",
+    "tokens": {
+        "colors": {
+            "primary": "#0E7A5A",
+            "accent": "#D9A13B",
+            "background": "#FBFAF6",
+            "surface": "#F1EFE6",
+            "text": "#16231E",
+            "muted": "#5E6B65",
+            "border": "#E3DFD2",
+            "footer_bg": "#0B3B2E",
+            "footer_text": "#CFE0D8"
+        },
+        "fonts": {
+            "body": "IBM Plex Sans Arabic",
+            "heading": "Almarai"
+        },
+        "layout": {
+            "content_width": "740px",
+            "wide_width": "1200px"
+        }
+    },
+    "customizer": {
+        "colors": [
+            "primary",
+            "accent",
+            "background",
+            "surface",
+            "text",
+            "muted",
+            "border",
+            "footer_bg",
+            "footer_text"
+        ],
+        "fonts": [
+            "body",
+            "heading"
+        ]
+    }
+}

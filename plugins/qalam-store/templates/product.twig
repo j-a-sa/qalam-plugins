@@ -1,0 +1,98 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}q-store-product{% endblock %}
+
+{% block content %}
+<article class="q-wrap q-wrap--wide" style="padding-block:2rem 3rem">
+    {{ include('@qalam-store/_styles.twig') }}
+    <script type="application/ld+json">{{ schema|raw }}</script>
+    <p style="margin:0 0 1rem"><a href="{{ store.base_url }}"><span class="qs-back__arrow" aria-hidden="true">←</span> {{ labels.back }}</a></p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;align-items:start">
+        <div>
+            {% if product.images %}
+                <img data-qs-main src="{{ product.images|first }}" alt="{{ product.name }}" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:1rem;background:rgba(0,0,0,.04)">
+                {% if product.images|length > 1 %}
+                    <div style="display:flex;gap:.5rem;margin-top:.6rem;flex-wrap:wrap">
+                        {% for image in product.images %}
+                            <button type="button" data-qs-thumb="{{ image }}" style="padding:0;border:1px solid rgba(0,0,0,.12);border-radius:.5rem;overflow:hidden;cursor:pointer;background:none"><img src="{{ image }}" alt="" loading="lazy" style="width:64px;height:64px;object-fit:cover;display:block"></button>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endif %}
+        </div>
+        <div>
+            {% if product.category %}<p style="margin:0;opacity:.65">{{ product.category }}</p>{% endif %}
+            <h1 class="q-article__title" style="margin-top:.2rem">{{ product.name }}</h1>
+            <p class="qs-price" style="font-size:1.5rem;margin:.5rem 0 1rem"><span data-qs-price>{% if product.from %}{{ labels.from }} {% endif %}{{ product.price }}</span>{% if product.per %} <span class="qs-per" style="font-size:.65em;font-weight:600">{{ product.per }}</span>{% endif %}{% if product.compare_price %} <s>{{ product.compare_price }}</s>{% endif %}</p>
+            {% if product.subscription %}<p class="qs-note" data-qs-subscription>{{ product.subscription }}</p>{% endif %}
+            {% if product.summary %}<p>{{ product.summary }}</p>{% endif %}
+            {% if product.in_stock %}
+                {% if product.variants %}
+                    <label for="qs-variant" style="display:block;font-weight:600;margin-top:1rem">{{ labels.choose_option }}</label>
+                    <select id="qs-variant" class="qs-input" data-qs-variant style="max-width:22rem">
+                        {% for v in product.variants %}
+                            <option value="{{ v.id }}" data-price="{{ v.price }}" data-max="{{ v.max }}" data-sku="{{ v.sku }}"{% if not v.in_stock %} disabled{% endif %}>{{ v.name }} — {{ v.price }}{% if not v.in_stock %} ({{ labels.out_of_stock_short }}){% endif %}</option>
+                        {% endfor %}
+                    </select>
+                {% endif %}
+                <div style="display:flex;gap:.6rem;align-items:center;margin:1.2rem 0">
+                    <label for="qs-qty" class="qs-sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">{{ labels.quantity }}</label>
+                    <input id="qs-qty" class="qs-input" type="number" min="1" max="{{ product.stock is null ? 99 : (product.stock > 99 ? 99 : product.stock) }}" value="1" style="width:5.5rem">
+                    <button type="button" class="qs-btn" data-qs-add="{{ product.id }}">{{ labels.add_to_cart }}</button>
+                </div>
+                <p class="qs-note" data-qs-added hidden>{{ labels.added }} — <a href="{{ store.cart_url }}">{{ labels.view_cart }}</a></p>
+            {% else %}
+                <p class="qs-note qs-error">{{ labels.out_of_stock_short }}</p>
+            {% endif %}
+            {% if store.wishlist_url %}<p style="margin:.2rem 0 1rem"><button type="button" class="qs-btn qs-btn--ghost" data-qs-wish="{{ product.id }}" aria-pressed="false"><span aria-hidden="true">&#9825;</span> <span data-qs-wish-label data-add="{{ labels.add_to_wishlist }}" data-in="{{ labels.in_wishlist }}">{{ labels.add_to_wishlist }}</span></button> <a href="{{ store.wishlist_url }}" style="margin-inline-start:.5rem">{{ labels.wishlist }}</a></p>{% endif %}
+            {% if product.sku or product.variants %}<p style="opacity:.6;font-size:.85rem"{% if not product.sku %} hidden{% endif %} data-qs-sku-row>{{ labels.sku }}: <bdi dir="ltr" data-qs-sku>{{ product.sku }}</bdi></p>{% endif %}
+            {% if product.description %}<div class="q-prose" style="margin-top:1.5rem">{{ product.description|raw }}</div>{% endif %}
+        </div>
+    </div>
+    <script nonce="{{ csp_nonce() }}">
+        (function () {
+            var wish = document.querySelector('[data-qs-wish]');
+            if (wish) {
+                var wishId = parseInt(wish.getAttribute('data-qs-wish'), 10), wishLabel = wish.querySelector('[data-qs-wish-label]');
+                function wishList() { try { var l = JSON.parse(localStorage.getItem('qalam-store-wishlist') || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
+                function wishShow() { var on = wishList().indexOf(wishId) !== -1; wish.setAttribute('aria-pressed', on ? 'true' : 'false'); wish.firstElementChild.innerHTML = on ? '&#9829;' : '&#9825;'; wishLabel.textContent = wishLabel.getAttribute(on ? 'data-in' : 'data-add'); }
+                wish.addEventListener('click', function () { var l = wishList(), i = l.indexOf(wishId); if (i === -1) { l.unshift(wishId); } else { l.splice(i, 1); } try { localStorage.setItem('qalam-store-wishlist', JSON.stringify(l.slice(0, 50))); } catch (e) {} wishShow(); });
+                wishShow();
+            }
+            document.querySelectorAll('[data-qs-thumb]').forEach(function (b) { b.addEventListener('click', function () { document.querySelector('[data-qs-main]').src = b.getAttribute('data-qs-thumb'); }); });
+            var add = document.querySelector('[data-qs-add]'), variant = document.querySelector('[data-qs-variant]');
+            if (!add) return;
+            function choose() {
+                var o = variant.options[variant.selectedIndex], sku = o.getAttribute('data-sku'), row = document.querySelector('[data-qs-sku-row]');
+                document.querySelector('[data-qs-price]').textContent = o.getAttribute('data-price');
+                document.getElementById('qs-qty').max = o.getAttribute('data-max');
+                if (row) { row.hidden = !sku; document.querySelector('[data-qs-sku]').textContent = sku; }
+            }
+            if (variant) {
+                if (variant.options[variant.selectedIndex].disabled) { for (var i = 0; i < variant.options.length; i++) { if (!variant.options[i].disabled) { variant.selectedIndex = i; break; } } }
+                variant.addEventListener('change', choose); choose();
+            }
+            add.addEventListener('click', function () {
+                var id = add.getAttribute('data-qs-add') + (variant ? ':' + variant.value : ''), qty = document.getElementById('qs-qty'), max = parseInt(qty.max, 10) || 99;
+                var cart = {};
+                try { cart = JSON.parse(localStorage.getItem('qalam-store-cart') || '{}') || {}; } catch (e) {}
+                cart[id] = Math.min(max, (parseInt(cart[id], 10) || 0) + Math.max(1, parseInt(qty.value, 10) || 1));
+                try { localStorage.setItem('qalam-store-cart', JSON.stringify(cart)); } catch (e) {}
+                window.dispatchEvent(new Event('qalam-store:cart'));
+                document.querySelector('[data-qs-added]').hidden = false;
+            });
+        })();
+    </script>
+    {% if product.reviews %}
+        <section class="qs-reviews" id="qs-reviews" style="margin-top:2.5rem">
+            <h2 style="font-size:1.3rem">{{ labels.reviews }} <span style="font-weight:400;opacity:.75">· <span aria-hidden="true">★</span> {{ product.rating.average }} ({{ product.rating.count }})</span></h2>
+            {% for review in product.reviews %}
+                <div style="border-top:1px solid rgba(0,0,0,.08);padding:.9rem 0">
+                    <div><strong>{{ review.name }}</strong> · <span aria-label="{{ review.rating }}/5" style="color:#b45309">{{ review.stars }}<span style="opacity:.3">{{ review.empty }}</span></span> · <span style="opacity:.7;font-size:.9rem">{{ review.date }}</span></div>
+                    {% if review.body %}<p style="margin:.4rem 0 0">{{ review.body }}</p>{% endif %}
+                </div>
+            {% endfor %}
+        </section>
+    {% endif %}
+</article>
+{% endblock %}

@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "مواقيت الصلاة", "en": "Qalam Prayer Times"},
+    "slug": "qalam-prayer-times",
+    "version": "1.0.0",
+    "description": {
+        "ar": "مواقيت الصلاة بتقويم أم القرى لمدن المملكة مع التاريخ الهجري والعدّ التنازلي للصلاة القادمة، تُحسب على خادمك دون خدمات خارجية.",
+        "en": "Umm al-Qura prayer times for Saudi cities with the Hijri date and a countdown to the next prayer, calculated on your own server."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamPrayerTimes\\Plugin",
+    "namespace": "QalamPrayerTimes\\",
+    "permissions": [],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

@@ -1,0 +1,33 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}mw-blog{% endblock %}
+
+{% block content %}
+    {% set first_page = not pagination or pagination.current == 1 %}
+    {% set intro = first_page and not is_posts_page|default(false) %}
+    {% if intro %}
+        {% set cover = null %}
+        {% for post in posts %}{% if cover is null and post.featured_image %}{% set cover = post.featured_image %}{% endif %}{% endfor %}
+        <section class="mw-hero{% if cover %} mw-hero--image{% endif %}">
+            {% if cover %}{{ image(cover|merge({alt: ''}), {class: 'mw-hero__bg', sizes: '100vw', priority: true}) }}{% endif %}
+            <div class="mw-wrap mw-hero__inner">
+                <p class="mw-hero__kicker"><span aria-hidden="true"></span>{{ __('theme.hero_kicker') }}<span aria-hidden="true"></span></p>
+                <h1 class="mw-hero__title">{{ site.title }}</h1>
+                {% if site.tagline %}<p class="mw-hero__text">{{ site.tagline }}</p>{% endif %}
+                <a class="mw-button" href="#mw-news">{{ __('theme.hero_button') }}</a>
+            </div>
+        </section>
+    {% else %}
+        {% include 'partials/hero.twig' with {title: is_posts_page|default(false) and page ? page.title : __('theme.latest'), text: __('theme.latest_intro')} %}
+    {% endif %}
+    <section id="mw-news" class="mw-wrap mw-section">
+        {% if intro %}
+            <header class="mw-heading">
+                <p class="mw-heading__kicker">{{ __('theme.latest_kicker') }}</p>
+                <h2>{{ __('theme.latest') }}</h2>
+                <span class="mw-ornament" aria-hidden="true"></span>
+            </header>
+        {% endif %}
+        {% include 'partials/grid.twig' %}
+    </section>
+{% endblock %}

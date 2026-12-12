@@ -1,0 +1,10 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}rs-archive rs-archive--{{ archive.type }}{% endblock %}
+
+{% block content %}
+    {% include 'partials/hero.twig' with {kicker: archive.label ?? (archive.type == 'tag' ? __('theme.tag') : __('theme.category')), title: archive.name, text: archive.description} %}
+    <section class="rs-wrap rs-section">
+        {% include 'partials/grid.twig' %}
+    </section>
+{% endblock %}

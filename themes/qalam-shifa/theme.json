@@ -1,0 +1,57 @@
+{
+    "name": "شفاء — Shifa",
+    "slug": "qalam-shifa",
+    "version": "1.0.0",
+    "requires": {"qalam": ">=1.0.0"},
+    "author": "Jumaat Alamal",
+    "description": "قالب للعيادات والمراكز الصحية: شريط معلومات علوي، زر حجز موعد، ألوان هادئة تبعث الثقة، وبطاقات خدمات ومقالات توعوية.",
+    "parent": null,
+    "supports": [
+        "rtl",
+        "ltr",
+        "menus",
+        "featured-image",
+        "search", "dark-mode",
+        "pagination",
+        "full-width"
+    ],
+    "credit_badge": "dark",
+    "tokens": {
+        "colors": {
+            "primary": "#0B7A9C",
+            "accent": "#1FBF9F",
+            "background": "#ffffff",
+            "surface": "#F0F7F9",
+            "text": "#0E2A33",
+            "muted": "#587079",
+            "border": "#DCEAEE",
+            "footer_bg": "#E8F3F6",
+            "footer_text": "#2C4A54"
+        },
+        "fonts": {
+            "body": "IBM Plex Sans Arabic",
+            "heading": "Almarai"
+        },
+        "layout": {
+            "content_width": "740px",
+            "wide_width": "1200px"
+        }
+    },
+    "customizer": {
+        "colors": [
+            "primary",
+            "accent",
+            "background",
+            "surface",
+            "text",
+            "muted",
+            "border",
+            "footer_bg",
+            "footer_text"
+        ],
+        "fonts": [
+            "body",
+            "heading"
+        ]
+    }
+}

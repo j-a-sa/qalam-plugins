@@ -1,0 +1,18 @@
+<script nonce="{{ csp_nonce() }}">
+    (function () {
+        var form = document.querySelector('[data-qb-form]');
+        if (!form) return;
+        var error = form.querySelector('[data-qb-error]'), labels = {{ labels|json_encode|raw }};
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (form.dataset.needsSlot && !form.querySelector('input[name=starts_at]').value) { error.textContent = labels.choose_time; error.hidden = false; return; }
+            if (!form.checkValidity()) { form.reportValidity(); return; }
+            var button = form.querySelector('button[type=submit]'); button.disabled = true; button.textContent = labels.sending; error.hidden = true;
+            fetch(form.action, {method: 'POST', body: new FormData(form), headers: {'Accept': 'application/json'}})
+                .then(function (r) { return r.json(); })
+                .then(function (d) { if (d.ok) { location.href = d.redirect; return; } error.textContent = d.message; error.hidden = false; if (window.qbReloadSlots) window.qbReloadSlots(); })
+                .catch(function () { error.textContent = labels.network; error.hidden = false; })
+                .finally(function () { button.disabled = false; button.textContent = labels.confirm; });
+        });
+    })();
+</script>

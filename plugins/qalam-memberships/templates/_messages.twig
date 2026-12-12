@@ -1,0 +1,2 @@
+{% if members.status %}<div class="qm-note qm-ok" role="status">{{ members.status }}</div>{% endif %}
+{% if members.errors %}<div class="qm-note qm-err" role="alert">{% for error in members.errors %}<div>{{ error }}</div>{% endfor %}</div>{% endif %}

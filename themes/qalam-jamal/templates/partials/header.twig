@@ -1,0 +1,45 @@
+<header class="jm-header">
+    <div class="jm-wrap jm-header__inner">
+        <a class="jm-brand" href="{{ site.url }}">
+            {% if site.logo %}
+                <img class="jm-brand__logo" src="{{ site.logo }}" alt="{{ site.title }}">
+            {% else %}
+                <span class="jm-brand__mark" aria-hidden="true"><svg viewBox="0 0 48 32" focusable="false"><path d="M24 4c5 6 5 14 0 22c-5-8-5-16 0-22z"/><path d="M24 26c-7-1-12-6-13-14c7 1 12 6 13 14z"/><path d="M24 26c7-1 12-6 13-14c-7 1-12 6-13 14z"/><path d="M24 26c-9 2-16-1-20-7c7-2 14 0 20 7z"/><path d="M24 26c9 2 16-1 20-7c-7-2-14 0-20 7z"/></svg></span>
+                <span class="jm-brand__name">{{ site.title }}</span>
+            {% endif %}
+        </a>
+
+        {% set items = menu('primary') %}
+        {# No-JS fallback: a visually hidden but focusable checkbox opens the menu. With JS, layout.twig swaps the
+           label for the real button (aria-expanded) and keeps the checkbox only as the CSS state. #}
+        <input type="checkbox" id="jm-nav-toggle" class="jm-nav-toggle" aria-label="{{ __('theme.menu') }}" autocomplete="off">
+        <label for="jm-nav-toggle" class="jm-nav-button" aria-hidden="true"><span></span></label>
+        <button type="button" id="jm-nav-open" class="jm-nav-button" aria-expanded="false" aria-controls="jm-nav" aria-label="{{ __('theme.menu') }}" hidden><span></span></button>
+        <nav class="jm-nav" id="jm-nav" aria-label="{{ __('theme.menu') }}">
+            {% if items %}
+                <ul class="jm-nav__list">
+                    {% for item in items %}
+                        <li class="jm-nav__item{% if item.children %} jm-nav__item--parent{% endif %}{% if loop.last and loop.length > 2 %} jm-nav__item--cta{% endif %}">
+                            <a href="{{ item.url }}"{% if item.target %} target="{{ item.target }}" rel="noopener"{% endif %}{% if item.active %} aria-current="page"{% endif %}>{{ item.label }}</a>
+                            {% if item.children %}
+                                <ul class="jm-nav__sub">
+                                    {% for child in item.children %}
+                                        <li><a href="{{ child.url }}"{% if child.target %} target="{{ child.target }}" rel="noopener"{% endif %}>{{ child.label }}</a></li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            <div class="jm-nav__extra">
+                <form class="jm-search" action="{{ url('search') }}" method="get" role="search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <input type="search" name="q" value="{{ request.query }}" placeholder="{{ __('theme.search_placeholder') }}" aria-label="{{ __('theme.search') }}">
+                </form>
+                {% if theme.tokens.options.dark_mode ?? true %}<button type="button" class="jm-mode" data-qalam-mode aria-pressed="false" aria-label="{{ __('theme.dark') }}" title="{{ __('theme.dark') }}"><svg class="jm-mode__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="jm-mode__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>{% endif %}
+                {{ hook('header') }}
+            </div>
+        </nav>
+    </div>
+</header>

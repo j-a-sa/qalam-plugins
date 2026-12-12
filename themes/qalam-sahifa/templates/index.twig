@@ -1,0 +1,87 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}s-home{% endblock %}
+
+{% block content %}
+    {% set first_page = not pagination or pagination.current == 1 %}
+    {% if posts and first_page %}
+        {# The front page has only section h2s and the brand is a link: give it one (visually hidden) h1. #}
+        <h1 class="s-sr">{{ is_posts_page|default(false) and page ? page.title : site.title }}</h1>
+        <section class="s-ticker" aria-label="{{ __('theme.breaking') }}">
+            <div class="s-wrap s-ticker__inner">
+                <span class="s-ticker__label">{{ __('theme.breaking') }}</span>
+                <div class="s-ticker__track">
+                    <ul class="s-ticker__list">
+                        {% for round in [1, 2] %}{% for post in posts|slice(0, 6) %}<li{% if round == 2 %} aria-hidden="true"{% endif %}><a href="{{ post.url }}"{% if round == 2 %} tabindex="-1"{% endif %}>{{ post.title }}</a></li>{% endfor %}{% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        {% set lead = posts|first %}
+        <section class="s-wrap s-top">
+            <h2 class="s-heading"><span>{{ __('theme.top_stories') }}</span></h2>
+            <div class="s-top__grid">
+                <div class="s-top__lead">
+                    {% include 'partials/card.twig' with {post: lead, size: 'lg', excerpt: true, eager: true} only %}
+                </div>
+                <div class="s-top__side">
+                    {% for post in posts|slice(1, 4) %}
+                        {% include 'partials/card.twig' with {post: post, size: 'sm'} only %}
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        {% set rest = posts|slice(5) %}
+        {% if rest %}
+            {% set groups = {} %}
+            {% set order = [] %}
+            {# Keys are prefixed so a purely numeric category name is not renumbered by merge (its posts would vanish). #}
+            {% for post in rest %}
+                {% set cat = post.categories ? (post.categories|first) : null %}
+                {% set key = cat ? 'c' ~ cat.id : 'more' %}
+                {% if key not in order %}{% set order = order|merge([key]) %}{% endif %}
+                {% set groups = groups|merge({(key): {name: cat ? cat.name : __('theme.more_news'), url: cat ? cat.url : null, items: (groups[key].items|default([]))|merge([post])}}) %}
+            {% endfor %}
+            {% set singles = [] %}
+            {% for key in order %}{% if groups[key].items|length < 2 %}{% set singles = singles|merge(groups[key].items) %}{% endif %}{% endfor %}
+            <div class="s-wrap s-sections">
+                {% for key in order %}
+                    {% set group = groups[key] %}
+                    {% if group.items|length >= 2 %}
+                    <section class="s-section">
+                        <h2 class="s-heading">
+                            <span>{{ group.name }}</span>
+                            {% if group.url %}<a class="s-heading__more" href="{{ group.url }}">{{ __('theme.all_in', {name: group.name}) }}</a>{% endif %}
+                        </h2>
+                        <div class="s-section__grid s-section__grid--{{ group.items|length > 3 ? 'many' : group.items|length }}">
+                            {% for post in group.items %}
+                                {% include 'partials/card.twig' with {post: post, size: loop.first and group.items|length > 1 ? 'feature' : 'md', excerpt: loop.first} only %}
+                            {% endfor %}
+                        </div>
+                    </section>
+                    {% endif %}
+                {% endfor %}
+                {% if singles %}
+                    <section class="s-section">
+                        <h2 class="s-heading"><span>{{ __('theme.more_news') }}</span></h2>
+                        <div class="s-section__grid s-section__grid--cards">
+                            {% for post in singles %}
+                                {% include 'partials/card.twig' with {post: post, size: 'md'} only %}
+                            {% endfor %}
+                        </div>
+                    </section>
+                {% endif %}
+            </div>
+        {% endif %}
+        {% if pagination and pagination.next_url %}
+            <div class="s-wrap s-more"><a class="s-button" href="{{ pagination.next_url }}">{{ __('theme.more_news') }}</a></div>
+        {% endif %}
+    {% else %}
+        <section class="s-wrap s-wrap--wide s-listing">
+            <h1 class="s-heading s-heading--page"><span>{{ __('theme.latest') }}</span>{% if pagination and pagination.current > 1 %}<small>{{ __('theme.page', {number: pagination.current|digits}) }}</small>{% endif %}</h1>
+            {% include 'partials/list.twig' %}
+        </section>
+    {% endif %}
+{% endblock %}

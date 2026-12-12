@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "الإعلانات والعروض", "en": "Qalam Listings"},
+    "slug": "qalam-listings",
+    "version": "1.0.0",
+    "description": {
+        "ar": "اعرض العقارات أو السيارات أو أي عروض: سعر ومساحة ومدينة وحي وموقع على الخريطة، مع بحث وتصفية وصفحة لكل عرض وأزرار تواصل.",
+        "en": "List properties, cars or any offers: price, area, city, district and map location, with search, filters, a page per listing and contact buttons."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamListings\\Plugin",
+    "namespace": "QalamListings\\",
+    "permissions": ["db", "filesystem", "admin-pages"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

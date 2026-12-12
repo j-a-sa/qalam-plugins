@@ -1,0 +1,57 @@
+{
+    "name": "معرفة — Maarifa",
+    "slug": "qalam-maarifa",
+    "version": "1.0.0",
+    "requires": {"qalam": ">=1.0.0"},
+    "author": "Jumaat Alamal",
+    "description": "قالب للمعاهد ومراكز التدريب والدورات: واجهة مشرقة، بطاقات بشكل الدورات، تصنيفات ملونة، وصفحات دروس مريحة للقراءة.",
+    "parent": null,
+    "supports": [
+        "rtl",
+        "ltr",
+        "menus",
+        "featured-image",
+        "search", "dark-mode",
+        "pagination",
+        "full-width"
+    ],
+    "credit_badge": "light",
+    "tokens": {
+        "colors": {
+            "primary": "#5B3DF5",
+            "accent": "#FF8A3D",
+            "background": "#ffffff",
+            "surface": "#F5F3FF",
+            "text": "#17142B",
+            "muted": "#625D7A",
+            "border": "#E6E2F5",
+            "footer_bg": "#17142B",
+            "footer_text": "#CFCAE6"
+        },
+        "fonts": {
+            "body": "IBM Plex Sans Arabic",
+            "heading": "Readex Pro"
+        },
+        "layout": {
+            "content_width": "760px",
+            "wide_width": "1220px"
+        }
+    },
+    "customizer": {
+        "colors": [
+            "primary",
+            "accent",
+            "background",
+            "surface",
+            "text",
+            "muted",
+            "border",
+            "footer_bg",
+            "footer_text"
+        ],
+        "fonts": [
+            "body",
+            "heading"
+        ]
+    }
+}

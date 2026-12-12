@@ -1,0 +1,15 @@
+{% if pagination and pagination.last > 1 %}
+    <nav class="s-pagination" aria-label="{{ __('theme.pagination') }}">
+        {% if pagination.prev_url %}<a class="s-pagination__link" rel="prev" href="{{ pagination.prev_url }}">{{ __('theme.previous') }}</a>{% endif %}
+        <ul>
+            {% for page in pagination.pages %}
+                {% if page.number == 1 or page.number == pagination.last or (page.number >= pagination.current - 2 and page.number <= pagination.current + 2) %}
+                    <li>{% if page.current %}<span aria-current="page">{{ page.number|digits }}</span>{% else %}<a href="{{ page.url }}">{{ page.number|digits }}</a>{% endif %}</li>
+                {% elseif page.number == pagination.current - 3 or page.number == pagination.current + 3 %}
+                    <li class="s-pagination__gap">…</li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+        {% if pagination.next_url %}<a class="s-pagination__link" rel="next" href="{{ pagination.next_url }}">{{ __('theme.next') }}</a>{% endif %}
+    </nav>
+{% endif %}

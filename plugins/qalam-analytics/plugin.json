@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "التحليلات والبكسلات", "en": "Qalam Analytics"},
+    "slug": "qalam-analytics",
+    "version": "1.0.0",
+    "description": {
+        "ar": "ربط Google Analytics 4 و Tag Manager وبكسلات Meta و TikTok و Snapchat مع احترام موافقة الزائر، ولوحة إحصاءات جوجل داخل قلم لبيانات Search Console وAnalytics وسرعة الموقع.",
+        "en": "Google Analytics 4, Tag Manager and Meta, TikTok and Snapchat pixels respecting visitor consent, plus a Google Insights dashboard inside Qalam for Search Console, Analytics and site speed."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamAnalytics\\Plugin",
+    "namespace": "QalamAnalytics\\",
+    "permissions": ["http-outbound", "admin-pages"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

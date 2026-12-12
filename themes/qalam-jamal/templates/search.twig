@@ -1,0 +1,19 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}jm-search-page{% endblock %}
+
+{% block content %}
+    <section class="jm-pagehead">
+        <div class="jm-wrap jm-pagehead__inner">
+            <h1 class="jm-pagehead__title">{{ __('theme.results_for', {query: search.query}) }}</h1>
+            <p class="jm-pagehead__text">{{ __('theme.results_count', {count: search.total|digits}) }}</p>
+            <form class="jm-search jm-search--large" action="{{ url('search') }}" method="get" role="search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input type="search" name="q" value="{{ search.query }}" placeholder="{{ __('theme.search_placeholder') }}" aria-label="{{ __('theme.search') }}">
+            </form>
+        </div>
+    </section>
+    <section class="jm-wrap jm-section">
+        {% include 'partials/grid.twig' with {empty_message: __('theme.no_results')} %}
+    </section>
+{% endblock %}

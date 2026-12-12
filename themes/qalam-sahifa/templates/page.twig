@@ -1,0 +1,26 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}s-page{% endblock %}
+
+{% block content %}
+    <article class="s-article" lang="{{ page.locale }}" dir="{{ page.dir }}">
+        <header class="s-wrap s-article__header s-article__header--page">
+            <h1 class="s-article__title">{{ page.title }}</h1>
+        </header>
+        {% if page.featured_image %}
+            <figure class="s-wrap s-wrap--media s-article__media">
+                {{ image(page.featured_image, {sizes: '(max-width: 1024px) 100vw, 1024px', priority: true}) }}
+            </figure>
+        {% endif %}
+        {{ hook('before_content', {post: page}) }}
+        <div class="s-wrap s-prose">
+            {{ page.content|raw }}
+        </div>
+        {% if children %}
+            <nav class="s-wrap s-children">
+                <ul>{% for child in children %}<li><a href="{{ child.url }}">{{ child.title }}</a></li>{% endfor %}</ul>
+            </nav>
+        {% endif %}
+        {{ hook('after_content', {post: page}) }}
+    </article>
+{% endblock %}

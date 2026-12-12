@@ -1,0 +1,58 @@
+{
+    "name": "براعم — Baraem",
+    "slug": "qalam-baraem",
+    "version": "1.0.0",
+    "requires": {"qalam": ">=1.0.0"},
+    "author": "Jumaat Alamal",
+    "description": "قالب للمدارس ورياض الأطفال: ألوان مبهجة، الفصول والقبول والتسجيل، التقويم، وإعلانات أولياء الأمور.",
+    "parent": null,
+    "supports": [
+        "rtl",
+        "ltr",
+        "menus",
+        "featured-image",
+        "search",
+        "dark-mode",
+        "pagination",
+        "full-width"
+    ],
+    "credit_badge": "light",
+    "tokens": {
+        "colors": {
+            "primary": "#1877C9",
+            "accent": "#FFC83D",
+            "background": "#FFFFFF",
+            "surface": "#EEF7FF",
+            "text": "#1B2A4A",
+            "muted": "#566381",
+            "border": "#D5E6F7",
+            "footer_bg": "#12284C",
+            "footer_text": "#D6E4F8"
+        },
+        "fonts": {
+            "body": "Almarai",
+            "heading": "Readex Pro"
+        },
+        "layout": {
+            "content_width": "760px",
+            "wide_width": "1200px"
+        }
+    },
+    "customizer": {
+        "colors": [
+            "primary",
+            "accent",
+            "background",
+            "surface",
+            "text",
+            "muted",
+            "border",
+            "footer_bg",
+            "footer_text"
+        ],
+        "fonts": [
+            "body",
+            "heading"
+        ]
+    }
+}

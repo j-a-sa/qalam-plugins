@@ -1,0 +1,33 @@
+<footer class="w-footer">
+    <div class="w-wrap w-footer__grid">
+        <div class="w-footer__about">
+            <a class="w-footer__brand" href="{{ site.url }}">
+                {# The footer is dark (footer_bg): use a light logo when one is provided, otherwise render the
+                   regular logo white (footer_logo "auto"), keep it as is ("original") or show the title ("text"). #}
+                {% set footer_logo = theme.tokens.options.footer_logo ?? 'auto' %}
+                {% set light_logo = site.logo_light ?? null %}
+                {% if footer_logo != 'text' and (light_logo or site.logo) %}
+                    <img class="w-footer__logo{% if not light_logo and footer_logo != 'original' %} w-footer__logo--invert{% endif %}" src="{{ light_logo ?: site.logo }}" alt="{{ site.title }}">
+                {% else %}{{ site.title }}{% endif %}
+            </a>
+            {% if site.tagline %}<p>{{ site.tagline }}</p>{% endif %}
+        </div>
+        {% set items = menu('footer') %}
+        {% if items %}
+            <nav class="w-footer__col" aria-label="{{ __('theme.quick_links') }}">
+                <h2>{{ __('theme.quick_links') }}</h2>
+                <ul>
+                    {% for item in items %}
+                        <li><a href="{{ item.url }}"{% if item.target %} target="{{ item.target }}" rel="noopener"{% endif %}>{{ item.label }}</a></li>
+                    {% endfor %}
+                </ul>
+            </nav>
+        {% endif %}
+        <div class="w-footer__col w-footer__hook">{{ hook('footer') }}</div>
+    </div>
+    <div class="w-wrap w-footer__bottom">
+        <p>{% if site.footer %}{{ site.footer|nl2br }}{% else %}© {{ year|digits }} {{ site.title }}{% endif %}</p>
+        <a class="w-footer__top" href="#w-main">{{ __('theme.back_to_top') }}</a>
+        <div class="w-footer__credit">{{ qalam_credit() }}</div>
+    </div>
+</footer>

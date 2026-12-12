@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:excerpt="http://wordpress.org/export/1.2/excerpt/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:wfw="http://wellformedweb.org/CommentAPI/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:wp="http://wordpress.org/export/1.2/">
+<channel>
+    <title>مدونة تجريبية</title>
+    <link>https://old.example.com</link>
+    <wp:wxr_version>1.2</wp:wxr_version>
+    <wp:category><wp:term_id>2</wp:term_id><wp:category_nicename><![CDATA[news]]></wp:category_nicename><wp:category_parent><![CDATA[]]></wp:category_parent><wp:cat_name><![CDATA[أخبار]]></wp:cat_name></wp:category>
+    <wp:category><wp:term_id>3</wp:term_id><wp:category_nicename><![CDATA[local]]></wp:category_nicename><wp:category_parent><![CDATA[news]]></wp:category_parent><wp:cat_name><![CDATA[أخبار محلية]]></wp:cat_name></wp:category>
+    <item>
+        <title>مقال بالمكوّنات</title>
+        <link>https://old.example.com/blocks/</link>
+        <content:encoded><![CDATA[<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>أولاً</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>ثانياً</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:image {"id":5} -->
+<figure class="wp-block-image"><img src="https://old.example.com/wp-content/uploads/a.jpg" alt=""/><figcaption class="wp-element-caption">شرح الصورة</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=abcdefghijk"} -->
+<figure class="wp-block-embed is-type-video"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=abcdefghijk
+</div></figure>
+<!-- /wp:embed -->
+
+<!-- wp:shortcode -->
+[contact-form-7 id="12" title="نموذج"]
+<!-- /wp:shortcode -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>$row[my_key] = 1;</code></pre>
+<!-- /wp:code -->]]></content:encoded>
+        <wp:post_id>21</wp:post_id>
+        <wp:post_date_gmt><![CDATA[2024-02-01 09:00:00]]></wp:post_date_gmt>
+        <wp:post_name><![CDATA[blocks]]></wp:post_name>
+        <wp:status><![CDATA[publish]]></wp:status>
+        <wp:post_type><![CDATA[post]]></wp:post_type>
+        <wp:post_password><![CDATA[]]></wp:post_password>
+        <category domain="category" nicename="local"><![CDATA[أخبار محلية]]></category>
+    </item>
+    <item>
+        <title>مقال محمي</title>
+        <link>https://old.example.com/protected/</link>
+        <content:encoded><![CDATA[<p>للأعضاء فقط</p>]]></content:encoded>
+        <wp:post_id>22</wp:post_id>
+        <wp:post_date_gmt><![CDATA[2024-02-02 09:00:00]]></wp:post_date_gmt>
+        <wp:post_name><![CDATA[protected]]></wp:post_name>
+        <wp:status><![CDATA[publish]]></wp:status>
+        <wp:post_type><![CDATA[post]]></wp:post_type>
+        <wp:post_password><![CDATA[1234]]></wp:post_password>
+    </item>
+    <item>
+        <title>مقال محذوف</title>
+        <link>https://old.example.com/?p=23</link>
+        <content:encoded><![CDATA[<p>في المهملات</p>]]></content:encoded>
+        <wp:post_id>23</wp:post_id>
+        <wp:post_date_gmt><![CDATA[2024-02-03 09:00:00]]></wp:post_date_gmt>
+        <wp:post_name><![CDATA[deleted__trashed]]></wp:post_name>
+        <wp:status><![CDATA[trash]]></wp:status>
+        <wp:post_type><![CDATA[post]]></wp:post_type>
+        <wp:post_password><![CDATA[]]></wp:post_password>
+    </item>
+</channel>
+</rss>

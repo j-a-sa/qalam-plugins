@@ -1,0 +1,30 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}hb-blog{% endblock %}
+
+{% block content %}
+    {% set first_page = not pagination or pagination.current == 1 %}
+    {% set intro = first_page and not is_posts_page|default(false) %}
+    {% if intro %}
+        <section class="hb-hero">
+            <div class="hb-wrap hb-wrap--text hb-hero__inner">
+                <p class="hb-hero__kicker">{{ __('theme.hero_kicker') }}</p>
+                <h1 class="hb-hero__title">{{ site.title }}</h1>
+                <p class="hb-hero__text">{{ site.tagline ?: __('theme.hero_text') }}</p>
+                <svg class="hb-hero__stroke" viewBox="0 0 320 28" aria-hidden="true" focusable="false"><path pathLength="1" d="M4 19c26-15 50-15 76-5s50 13 78 3 50-13 74-5 46 9 78-5"/><circle cx="314" cy="9" r="3"/></svg>
+                <a class="hb-hero__link" href="#hb-news">{{ __('theme.hero_button') }}</a>
+            </div>
+        </section>
+    {% else %}
+        {% include 'partials/hero.twig' with {title: is_posts_page|default(false) and page ? page.title : __('theme.latest'), text: __('theme.latest_intro')} %}
+    {% endif %}
+    <section id="hb-news" class="hb-wrap hb-wrap--text hb-section">
+        {% if intro %}
+            <header class="hb-heading">
+                <h2>{{ __('theme.latest') }}</h2>
+                <p>{{ __('theme.latest_kicker') }}</p>
+            </header>
+        {% endif %}
+        {% include 'partials/grid.twig' %}
+    </section>
+{% endblock %}

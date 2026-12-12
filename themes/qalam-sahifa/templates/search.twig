@@ -1,0 +1,16 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}s-search-page{% endblock %}
+
+{% block content %}
+    <section class="s-wrap s-listing">
+        <header class="s-archive__header">
+            <h1 class="s-archive__title">{{ __('theme.results_for', {query: search.query}) }}</h1>
+            <p class="s-archive__desc">{{ __('theme.results_count', {count: search.total|digits}) }}</p>
+            <form class="s-search s-search--large" action="{{ url('search') }}" method="get" role="search">
+                <input type="search" name="q" value="{{ search.query }}" placeholder="{{ __('theme.search_placeholder') }}" aria-label="{{ __('theme.search') }}">
+            </form>
+        </header>
+        {% include 'partials/list.twig' with {empty_message: __('theme.no_results')} %}
+    </section>
+{% endblock %}

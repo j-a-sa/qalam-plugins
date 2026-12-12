@@ -1,0 +1,58 @@
+{
+    "name": "حبر — Hibr",
+    "slug": "qalam-hibr",
+    "version": "1.0.0",
+    "requires": {"qalam": ">=1.0.0"},
+    "author": "Jumaat Alamal",
+    "description": "قالب للكتّاب والمدونات الشخصية: عمود قراءة مريح، خط واضح للمقالات الطويلة، وقائمة مقالات هادئة بلا زخارف.",
+    "parent": null,
+    "supports": [
+        "rtl",
+        "ltr",
+        "menus",
+        "featured-image",
+        "search",
+        "dark-mode",
+        "pagination",
+        "full-width"
+    ],
+    "credit_badge": "dark",
+    "tokens": {
+        "colors": {
+            "primary": "#1E3A5F",
+            "accent": "#A6402F",
+            "background": "#FAF7F0",
+            "surface": "#F1ECDF",
+            "text": "#1F1B16",
+            "muted": "#5C5448",
+            "border": "#DDD5C3",
+            "footer_bg": "#F1ECDF",
+            "footer_text": "#4A4338"
+        },
+        "fonts": {
+            "body": "IBM Plex Sans Arabic",
+            "heading": "Noto Kufi Arabic"
+        },
+        "layout": {
+            "content_width": "680px",
+            "wide_width": "1080px"
+        }
+    },
+    "customizer": {
+        "colors": [
+            "primary",
+            "accent",
+            "background",
+            "surface",
+            "text",
+            "muted",
+            "border",
+            "footer_bg",
+            "footer_text"
+        ],
+        "fonts": [
+            "body",
+            "heading"
+        ]
+    }
+}

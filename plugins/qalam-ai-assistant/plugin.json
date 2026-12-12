@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "المساعد الذكي للكتابة", "en": "Qalam AI Assistant"},
+    "slug": "qalam-ai-assistant",
+    "version": "1.0.0",
+    "description": {
+        "ar": "Claude داخل لوحة التحكم: كتابة مسودات، وتدقيق لغوي، وعناوين ووصف لمحركات البحث، وملخصات، وترجمة المقالات، ونصوص بديلة للصور، ووكيل يغيّر إعدادات الموقع ويبني موقعاً كاملاً من وصف بعد موافقتك.",
+        "en": "Claude inside the dashboard: drafts, proofreading, SEO titles and descriptions, excerpts, post translation and image alt text, plus an agent that changes site settings and builds a whole site from a description once you approve."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamAiAssistant\\Plugin",
+    "namespace": "QalamAiAssistant\\",
+    "permissions": ["db", "http-outbound", "filesystem", "admin-pages"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

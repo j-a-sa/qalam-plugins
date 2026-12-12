@@ -1,0 +1,16 @@
+<article class="rs-card" lang="{{ post.locale }}" dir="{{ post.dir }}">
+    <div class="rs-card__body">
+        {% if post.published_at %}<time class="rs-card__date" datetime="{{ post.published_at }}">{{ post.published_at|qalam_date }}</time>{% endif %}
+        <h2 class="rs-card__title"><a href="{{ post.url }}">{{ post.title }}</a></h2>
+        {% if post.excerpt %}<p class="rs-card__excerpt">{{ post.excerpt }}</p>{% endif %}
+        <div class="rs-card__foot">
+            {% if post.categories %}<a class="rs-tag" href="{{ (post.categories|first).url }}">{{ (post.categories|first).name }}</a>{% endif %}
+            <a class="rs-card__more" href="{{ post.url }}" tabindex="-1" aria-hidden="true">{{ __('theme.read_more') }}</a>
+        </div>
+    </div>
+    {% if post.featured_image %}
+        <a class="rs-card__media" href="{{ post.url }}" tabindex="-1" aria-hidden="true">
+            {{ image(post.featured_image, {size: 'medium', sizes: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px', priority: lead|default(false)}) }}
+        </a>
+    {% endif %}
+</article>

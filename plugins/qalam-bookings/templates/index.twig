@@ -1,0 +1,37 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}q-bookings{% endblock %}
+
+{% block content %}
+<section class="q-wrap q-wrap--wide" style="padding-block:2rem 3rem">
+    {{ include('@qalam-bookings/_styles.twig') }}
+    <h1 class="q-article__title">{{ bookings.title }}</h1>
+    {% if bookings.services %}
+        <h2>{{ labels.services }}</h2>
+        <div class="qb-grid">
+            {% for service in bookings.services %}
+                <a class="qb-item" href="{{ service.url }}">
+                    <strong>{{ service.name }}</strong>
+                    <span class="qb-meta">{{ service.duration }} {{ labels.minutes }}{% if service.price %} · {{ service.price }}{% endif %}{% if service.location %} · {{ service.location }}{% endif %}</span>
+                    {% if service.summary %}<span>{{ service.summary }}</span>{% endif %}
+                    <span class="qb-btn" style="margin-top:auto;align-self:flex-start">{{ labels.book }}</span>
+                </a>
+            {% endfor %}
+        </div>
+    {% endif %}
+    {% if bookings.events %}
+        <h2 style="margin-top:2.5rem">{{ labels.events }}</h2>
+        <div class="qb-grid">
+            {% for event in bookings.events %}
+                <a class="qb-item" href="{{ event.url }}">
+                    {% if event.cover %}<img src="{{ event.cover }}" alt="" loading="lazy">{% endif %}
+                    <strong>{{ event.title }}</strong>
+                    <span class="qb-meta">{{ event.when }}{% if event.location %} · {{ event.location }}{% endif %}</span>
+                    {% if event.full %}<span class="qb-note qb-error">{{ labels.full }}</span>{% elseif event.seats_left is not null %}<span class="qb-meta">{{ labels.seats_left }}: {{ event.seats_left }}</span>{% endif %}
+                </a>
+            {% endfor %}
+        </div>
+    {% endif %}
+    {% if not bookings.services and not bookings.events %}<p class="qb-note">{{ labels.nothing }}</p>{% endif %}
+</section>
+{% endblock %}

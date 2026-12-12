@@ -1,0 +1,144 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}q-store-cart{% endblock %}
+
+{% block content %}
+<section class="q-wrap q-wrap--wide" style="padding-block:2rem 3rem">
+    {{ include('@qalam-store/_styles.twig') }}
+    <style>
+        .qs-cart{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:2rem;align-items:start}
+        @media (max-width:860px){.qs-cart{grid-template-columns:1fr}}
+        .qs-line{display:grid;grid-template-columns:64px 1fr auto;gap:.8rem;align-items:center;padding:.8rem 0;border-bottom:1px solid rgba(0,0,0,.08)}
+        .qs-line img,.qs-line__media{display:block;width:64px;height:64px;object-fit:cover;border-radius:.5rem;background:rgba(0,0,0,.04)}
+        .qs-line__qty{display:flex;gap:.4rem;align-items:center;margin-top:.3rem}
+        .qs-line__qty input{width:4.5rem;padding:.35rem .5rem}
+        .qs-remove{background:none;border:0;color:#b91c1c;cursor:pointer;font:inherit;font-size:.85rem}
+        .qs-totals{display:grid;grid-template-columns:1fr auto;gap:.4rem 1rem;margin:1rem 0}
+        .qs-totals .qs-grand{font-weight:800;font-size:1.15rem}
+        .qs-form{display:grid;gap:.8rem}
+        .qs-form .qs-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+        @media (max-width:560px){.qs-form .qs-row{grid-template-columns:1fr}}
+        .qs-form label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.25rem}
+        .qs-method{display:flex;gap:.6rem;align-items:flex-start;padding:.7rem .9rem;border:1px solid rgba(0,0,0,.12);border-radius:.6rem;cursor:pointer}
+        .qs-method small{display:block;opacity:.7;font-weight:400}
+        .qs-hp{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap}
+    </style>
+    <h1 class="q-article__title">{{ labels.cart }}</h1>
+    <div data-qs-empty class="qs-note" hidden>{{ labels.empty_cart }} <a href="{{ store.base_url }}">{{ labels.continue }}</a></div>
+    <div class="qs-cart" data-qs-cart hidden>
+        <div>
+            <div data-qs-errors class="qs-note qs-error" hidden></div>
+            <div data-qs-lines></div>
+            <div class="qs-totals" data-qs-totals></div>
+            <p data-qs-free class="qs-note" hidden></p>
+        </div>
+        <form class="qs-form" data-qs-checkout novalidate>
+            <h2 style="margin:0">{{ labels.checkout }}</h2>
+            <input type="hidden" name="_t" value="{{ store.token }}">
+            <div class="qs-hp" aria-hidden="true"><label>Website <input type="text" name="_website" tabindex="-1" autocomplete="off"></label></div>
+            <div><label for="qs-name">{{ labels.name }}</label><input id="qs-name" class="qs-input" name="name" required maxlength="120" autocomplete="name"></div>
+            <div class="qs-row">
+                <div><label for="qs-phone">{{ labels.phone }}</label><input id="qs-phone" class="qs-input" name="phone" required inputmode="tel" maxlength="20" autocomplete="tel" dir="ltr" placeholder="05xxxxxxxx"></div>
+                <div><label for="qs-email">{{ labels.email }} <small style="font-weight:400;opacity:.7">({{ labels.optional }})</small></label><input id="qs-email" class="qs-input" name="email" type="email" maxlength="160" autocomplete="email" dir="ltr"></div>
+            </div>
+            <div class="qs-row">
+                <div><label for="qs-city">{{ labels.city }}</label><input id="qs-city" class="qs-input" name="city" required maxlength="80" autocomplete="address-level2"></div>
+                <div><label for="qs-district">{{ labels.district }}</label><input id="qs-district" class="qs-input" name="district" maxlength="120"></div>
+            </div>
+            <div class="qs-row">
+                <div><label for="qs-street">{{ labels.street }}</label><input id="qs-street" class="qs-input" name="street" maxlength="120" autocomplete="address-line1"></div>
+                <div class="qs-row">
+                    <div><label for="qs-building">{{ labels.building }}</label><input id="qs-building" class="qs-input" name="building" maxlength="20" inputmode="numeric" dir="ltr"></div>
+                    <div><label for="qs-postal">{{ labels.postal_code }}</label><input id="qs-postal" class="qs-input" name="postal_code" maxlength="5" inputmode="numeric" dir="ltr" autocomplete="postal-code"></div>
+                </div>
+            </div>
+            <div><label for="qs-notes">{{ labels.notes }} <small style="font-weight:400;opacity:.7">({{ labels.optional }})</small></label><textarea id="qs-notes" class="qs-input" name="notes" rows="2" maxlength="500"></textarea></div>
+            <div class="qs-coupon" style="display:flex;gap:.5rem;align-items:flex-end;margin-bottom:1rem">
+                <label style="flex:1">{{ labels.coupon }}<input type="text" name="coupon" class="qs-input" autocomplete="off" dir="ltr" maxlength="40"></label>
+                <button type="button" class="qs-btn" data-qs-coupon style="width:auto;padding-inline:1rem">{{ labels.coupon_apply }}</button>
+            </div>
+            <fieldset style="border:0;padding:0;margin:0;display:grid;gap:.5rem">
+                <legend style="font-weight:700;margin-bottom:.4rem">{{ labels.payment }}</legend>
+                {% for method in store.methods %}
+                    <label class="qs-method"><input type="radio" name="method" value="{{ method.id }}"{% if loop.first %} checked{% endif %}><span>{{ method.label }}<small>{{ method.description }}</small></span></label>
+                {% endfor %}
+            </fieldset>
+            {% if store.terms_url %}
+                <label style="display:flex;gap:.5rem;align-items:center;font-weight:400"><input type="checkbox" name="agree" value="1" required> <span>{{ labels.agree }} <a href="{{ store.terms_url }}" target="_blank" rel="noopener">{{ labels.returns_policy }}</a></span></label>
+            {% endif %}
+            {{ store.captcha|raw }}
+            <div data-qs-message class="qs-note qs-error" hidden role="alert"></div>
+            <button type="submit" class="qs-btn">{{ labels.place_order }}</button>
+        </form>
+    </div>
+    <script nonce="{{ csp_nonce() }}">
+        (function () {
+            var quoteUrl = {{ store.quote_url|json_encode|raw }}, checkoutUrl = {{ store.checkout_url|json_encode|raw }};
+            var labels = {{ labels|json_encode|raw }};
+            var root = document.querySelector('[data-qs-cart]'), empty = document.querySelector('[data-qs-empty]');
+            var form = document.querySelector('[data-qs-checkout]'), message = form.querySelector('[data-qs-message]');
+            function read() { try { return JSON.parse(localStorage.getItem('qalam-store-cart') || '{}') || {}; } catch (e) { return {}; } }
+            function write(cart) { try { localStorage.setItem('qalam-store-cart', JSON.stringify(cart)); } catch (e) {} window.dispatchEvent(new Event('qalam-store:cart')); }
+            function method() { var m = form.querySelector('input[name=method]:checked'); return m ? m.value : ''; }
+            function el(tag, attrs, text) { var e = document.createElement(tag); Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); }); if (text !== undefined) e.textContent = text; return e; }
+            function render(q) {
+                var cart = read();
+                if (q.empty) { root.hidden = true; empty.hidden = false; return; }
+                root.hidden = false; empty.hidden = true;
+                var fixed = {};
+                q.lines.forEach(function (l) { if (!l.fixed) fixed[l.id] = l.quantity; });
+                if (JSON.stringify(fixed) !== JSON.stringify(cart)) write(fixed);
+                var errors = document.querySelector('[data-qs-errors]');
+                errors.hidden = !q.errors.length; errors.textContent = q.errors.join(' ');
+                var lines = document.querySelector('[data-qs-lines]'); lines.innerHTML = '';
+                q.lines.forEach(function (l) {
+                    var row = el('div', {'class': 'qs-line'});
+                    row.appendChild(l.image ? el('img', {src: l.image, alt: ''}) : el('span', {'class': 'qs-line__media'}));
+                    var mid = el('div'); var a = el('a', {href: l.url}, l.name); mid.appendChild(a);
+                    if (l.note) mid.appendChild(el('small', {style: 'display:block;opacity:.75'}, l.note));
+                    if (l.fixed) { row.appendChild(mid); row.appendChild(el('strong', {}, l.total)); lines.appendChild(row); return; }
+                    var qty = el('div', {'class': 'qs-line__qty'});
+                    var input = el('input', {type: 'number', min: '1', max: String(l.max), value: String(l.quantity), 'class': 'qs-input', 'aria-label': labels.quantity});
+                    input.addEventListener('change', function () { var c = read(); c[l.id] = Math.max(1, Math.min(l.max, parseInt(input.value, 10) || 1)); write(c); load(); });
+                    var rm = el('button', {type: 'button', 'class': 'qs-remove'}, labels.remove);
+                    rm.addEventListener('click', function () { var c = read(); delete c[l.id]; write(c); load(); });
+                    qty.appendChild(input); qty.appendChild(el('span', {}, '× ' + l.unit)); qty.appendChild(rm); mid.appendChild(qty); row.appendChild(mid);
+                    row.appendChild(el('strong', {}, l.total)); lines.appendChild(row);
+                });
+                var totals = document.querySelector('[data-qs-totals]'); totals.innerHTML = '';
+                [[labels.subtotal, q.subtotal], q.discount ? [labels.discount + (q.coupon ? ' (' + q.coupon + ')' : ''), q.discount] : null, [labels.shipping + (q.delivery ? ' (' + q.delivery + ')' : ''), q.shipping], q.fees ? [labels.cod_fee, q.fees] : null, q.vat ? [q.vat_label, q.vat] : null].forEach(function (p) { if (!p) return; totals.appendChild(el('span', {}, p[0])); totals.appendChild(el('span', {}, p[1])); });
+                totals.appendChild(el('span', {'class': 'qs-grand'}, labels.total)); totals.appendChild(el('span', {'class': 'qs-grand'}, q.total));
+                if (q.coupon_error) { message.textContent = q.coupon_error; message.hidden = false; } else if (!q.errors.length) { message.hidden = true; }
+                var free = document.querySelector('[data-qs-free]'); free.hidden = !q.free_hint; free.textContent = q.free_hint || '';
+            }
+            function load() {
+                var cart = read();
+                if (!Object.keys(cart).length) { render({empty: true}); return; }
+                fetch(quoteUrl, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify({items: cart, method: method(), coupon: (form.querySelector('[name=coupon]') || {}).value || '', city: (form.querySelector('[name=city]') || {}).value || ''})})
+                    .then(function (r) { return r.json(); }).then(render)
+                    .catch(function () { message.textContent = labels.network; message.hidden = false; root.hidden = false; });
+            }
+            form.querySelectorAll('input[name=method]').forEach(function (r) { r.addEventListener('change', load); });
+            form.querySelector('[name=city]').addEventListener('change', load);
+            var applyCoupon = form.querySelector('[data-qs-coupon]');
+            if (applyCoupon) applyCoupon.addEventListener('click', load);
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (!form.checkValidity()) { form.reportValidity(); return; }
+                var button = form.querySelector('button[type=submit]'), data = new FormData(form);
+                data.append('items', JSON.stringify(read()));
+                button.disabled = true; button.textContent = labels.placing; message.hidden = true;
+                fetch(checkoutUrl, {method: 'POST', body: data, headers: {'Accept': 'application/json'}})
+                    .then(function (r) { return r.json(); })
+                    .then(function (d) {
+                        if (d.ok) { write({}); location.href = d.redirect; return; }
+                        message.textContent = d.message; message.hidden = false; load();
+                    })
+                    .catch(function () { message.textContent = labels.network; message.hidden = false; })
+                    .finally(function () { button.disabled = false; button.textContent = labels.place_order; });
+            });
+            load();
+        })();
+    </script>
+</section>
+{% endblock %}

@@ -1,0 +1,44 @@
+<header class="lm-header">
+    <div class="lm-wrap lm-header__inner">
+        <a class="lm-brand" href="{{ site.url }}">
+            {% if site.logo %}
+                <img class="lm-brand__logo" src="{{ site.logo }}" alt="{{ site.title }}">
+            {% else %}
+                <span class="lm-brand__mark" aria-hidden="true">{{ site.title|slice(0, 1) }}</span>
+                <span class="lm-brand__name">{{ site.title }}</span>
+            {% endif %}
+        </a>
+
+        {% set items = menu('primary') %}
+        {# No-JS fallback: a visually hidden but focusable checkbox opens the menu. With JS, layout.twig swaps the
+           label for the real button (aria-expanded) and keeps the checkbox only as the CSS state. #}
+        <input type="checkbox" id="lm-nav-toggle" class="lm-nav-toggle" aria-label="{{ __('theme.menu') }}" autocomplete="off">
+        <label for="lm-nav-toggle" class="lm-nav-button" aria-hidden="true"><span></span></label>
+        <button type="button" id="lm-nav-open" class="lm-nav-button" aria-expanded="false" aria-controls="lm-nav" aria-label="{{ __('theme.menu') }}" hidden><span></span></button>
+        <nav class="lm-nav" id="lm-nav" aria-label="{{ __('theme.menu') }}">
+            {% if items %}
+                <ul class="lm-nav__list">
+                    {% for item in items %}
+                        <li class="lm-nav__item{% if item.children %} lm-nav__item--parent{% endif %}{% if loop.last and loop.length > 2 %} lm-nav__item--cta{% endif %}">
+                            <a href="{{ item.url }}"{% if item.target %} target="{{ item.target }}" rel="noopener"{% endif %}{% if item.active %} aria-current="page"{% endif %}>{{ item.label }}</a>
+                            {% if item.children %}
+                                <ul class="lm-nav__sub">
+                                    {% for child in item.children %}
+                                        <li><a href="{{ child.url }}"{% if child.target %} target="{{ child.target }}" rel="noopener"{% endif %}>{{ child.label }}</a></li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            <div class="lm-nav__extra">
+                <form class="lm-search" action="{{ url('search') }}" method="get" role="search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <input type="search" name="q" value="{{ request.query }}" placeholder="{{ __('theme.search_placeholder') }}" aria-label="{{ __('theme.search') }}">
+                </form>
+                {{ hook('header') }}
+            </div>
+        </nav>
+    </div>
+</header>

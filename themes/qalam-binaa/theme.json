@@ -1,0 +1,58 @@
+{
+    "name": "بناء — Binaa",
+    "slug": "qalam-binaa",
+    "version": "1.0.0",
+    "requires": {"qalam": ">=1.0.0"},
+    "author": "Jumaat Alamal",
+    "description": "قالب لشركات المقاولات والصيانة: شريط تواصل علوي، مشاريع منفذة، خطوات العمل وجداول الأسعار، وزر طلب عرض سعر.",
+    "parent": null,
+    "supports": [
+        "rtl",
+        "ltr",
+        "menus",
+        "featured-image",
+        "search",
+        "dark-mode",
+        "pagination",
+        "full-width"
+    ],
+    "credit_badge": "light",
+    "tokens": {
+        "colors": {
+            "primary": "#1E4D6B",
+            "accent": "#F5B301",
+            "background": "#F6F7F8",
+            "surface": "#E9ECEF",
+            "text": "#171C21",
+            "muted": "#525D67",
+            "border": "#CFD5DB",
+            "footer_bg": "#171C21",
+            "footer_text": "#C5CCD3"
+        },
+        "fonts": {
+            "body": "IBM Plex Sans Arabic",
+            "heading": "Readex Pro"
+        },
+        "layout": {
+            "content_width": "740px",
+            "wide_width": "1200px"
+        }
+    },
+    "customizer": {
+        "colors": [
+            "primary",
+            "accent",
+            "background",
+            "surface",
+            "text",
+            "muted",
+            "border",
+            "footer_bg",
+            "footer_text"
+        ],
+        "fonts": [
+            "body",
+            "heading"
+        ]
+    }
+}

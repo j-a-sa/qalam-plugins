@@ -1,0 +1,20 @@
+{% if posts %}
+    <div class="s-list">
+        {% for post in posts %}
+            <article class="s-row" lang="{{ post.locale }}" dir="{{ post.dir }}">
+                {% if post.featured_image %}
+                    <a class="s-row__media" href="{{ post.url }}" tabindex="-1" aria-hidden="true">{{ image(post.featured_image, {size: 'medium', sizes: '240px'}) }}</a>
+                {% endif %}
+                <div class="s-row__body">
+                    {% if post.categories %}<a class="s-kicker" href="{{ (post.categories|first).url }}">{{ (post.categories|first).name }}</a>{% endif %}
+                    <h2 class="s-row__title"><a href="{{ post.url }}">{{ post.title }}</a></h2>
+                    {% if post.excerpt %}<p class="s-row__excerpt">{{ post.excerpt }}</p>{% endif %}
+                    {% include 'partials/meta.twig' with {post: post} only %}
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+    {% include 'partials/pagination.twig' %}
+{% else %}
+    <p class="s-empty">{{ empty_message|default(__('theme.no_posts')) }}</p>
+{% endif %}

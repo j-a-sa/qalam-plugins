@@ -1,0 +1,96 @@
+{
+    "name": "صفحة — Safha",
+    "slug": "qalam-safha",
+    "version": "1.0.0",
+    "requires": {"qalam": ">=1.0.0"},
+    "author": "Jumaat Alamal",
+    "description": "قالب صفحة هبوط واحدة لمنتج أو حملة: ترويسة خفيفة، مقاطع متتابعة، وزر دعوة واضح يتكرر في الصفحة.",
+    "parent": null,
+    "supports": [
+        "rtl",
+        "ltr",
+        "menus",
+        "featured-image",
+        "search",
+        "dark-mode",
+        "pagination",
+        "full-width"
+    ],
+    "credit_badge": "light",
+    "tokens": {
+        "colors": {
+            "primary": "#5B3DF5",
+            "accent": "#FF6B4A",
+            "background": "#FFFFFF",
+            "surface": "#F5F3FF",
+            "text": "#17132B",
+            "muted": "#5C5870",
+            "border": "#E4E0F5",
+            "footer_bg": "#17132B",
+            "footer_text": "#CFCBE6"
+        },
+        "fonts": {
+            "body": "Readex Pro",
+            "heading": "Readex Pro"
+        },
+        "layout": {
+            "content_width": "720px",
+            "wide_width": "1120px"
+        },
+        "options": {
+            "header_cta": true,
+            "footer_logo": "auto"
+        }
+    },
+    "customizer": {
+        "colors": [
+            "primary",
+            "accent",
+            "background",
+            "surface",
+            "text",
+            "muted",
+            "border",
+            "footer_bg",
+            "footer_text"
+        ],
+        "fonts": [
+            "body",
+            "heading"
+        ],
+        "options": {
+            "header_cta": {
+                "type": "toggle",
+                "label": {
+                    "ar": "زر الدعوة في الهيدر (آخر عنصر في القائمة)",
+                    "en": "Header call-to-action (last menu item)"
+                }
+            },
+            "footer_logo": {
+                "type": "select",
+                "label": {
+                    "ar": "الشعار في التذييل",
+                    "en": "Footer logo"
+                },
+                "choices": {
+                    "auto": {
+                        "ar": "تلقائي: الشعار الفاتح أو نسخة بيضاء",
+                        "en": "Auto: light logo or a white version"
+                    },
+                    "original": {
+                        "ar": "الشعار كما هو",
+                        "en": "Logo as uploaded"
+                    },
+                    "text": {
+                        "ar": "اسم الموقع نصاً",
+                        "en": "Site title as text"
+                    }
+                }
+            }
+        }
+    },
+    "notes": {
+        "ar": "خيارات القالب تُغيَّر من «تخصيص القالب» أو من قالب فرعي عبر tokens.options: header_cta (true/false) لتشغيل زر الدعوة في الهيدر، وهو آخر عنصر في القائمة الرئيسية عندما تضم ثلاثة عناصر أو أكثر. footer_logo: auto (الشعار الفاتح إن وُجد، وإلا يُعرض الشعار باللون الأبيض)، أو original (الشعار كما هو)، أو text (اسم الموقع نصاً).",
+        "en": "Theme options are set in the theme customizer or from a child theme via tokens.options: header_cta (true/false) turns the header call-to-action on or off; when on, the last primary-menu item becomes the button if the menu has three or more items. footer_logo: auto (the light logo when available, otherwise the logo rendered white), original (the logo as uploaded) or text (the site title)."
+    }
+}

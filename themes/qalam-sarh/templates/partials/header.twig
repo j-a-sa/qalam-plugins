@@ -1,0 +1,56 @@
+{% set logo_mode = theme.tokens.options.footer_logo ?? 'auto' %}
+{% set light_logo = site.logo_light ?? null %}
+<header class="s-header">
+    <div class="s-wrap s-header__inner">
+        <a class="s-brand" href="{{ site.url }}">
+            {% if site.logo %}
+                <img class="s-brand__logo s-brand__logo--main" src="{{ site.logo }}" alt="{{ site.title }}">
+                {% if logo_mode != 'text' %}
+                    <img class="s-brand__logo s-brand__logo--light{% if not light_logo and logo_mode != 'original' %} s-invert{% endif %}" src="{{ light_logo ?: site.logo }}" alt="" aria-hidden="true">
+                {% else %}
+                    <span class="s-brand__name s-brand__logo--light" aria-hidden="true">{{ site.title }}</span>
+                {% endif %}
+            {% else %}
+                <span class="s-brand__mark" aria-hidden="true">{{ site.title|slice(0, 1) }}</span>
+                <span class="s-brand__name">{{ site.title }}</span>
+            {% endif %}
+        </a>
+
+        {% set items = menu('primary') %}
+        {% set cta = (theme.tokens.options.header_cta ?? true) and items|length > 2 %}
+        <input type="checkbox" id="s-nav-toggle" class="s-nav-toggle" aria-label="{{ __('theme.menu') }}" autocomplete="off">
+        <label for="s-nav-toggle" class="s-nav-button" aria-hidden="true"><span></span></label>
+        <button type="button" id="s-nav-open" class="s-nav-button" aria-expanded="false" aria-controls="s-nav" aria-label="{{ __('theme.menu') }}" hidden><span></span></button>
+        <nav class="s-nav" id="s-nav" aria-label="{{ __('theme.menu') }}">
+            {% if items %}
+                <ul class="s-nav__list">
+                    {% for item in items %}
+                        <li class="s-nav__item{% if item.children %} s-nav__item--parent{% endif %}{% if cta and loop.last %} s-nav__item--cta{% endif %}">
+                            <a href="{{ item.url }}"{% if item.target %} target="{{ item.target }}" rel="noopener"{% endif %}{% if item.active %} aria-current="page"{% endif %}>{{ item.label }}</a>
+                            {% if item.children %}
+                                <ul class="s-nav__sub">
+                                    {% for child in item.children %}
+                                        <li><a href="{{ child.url }}"{% if child.target %} target="{{ child.target }}" rel="noopener"{% endif %}{% if child.active %} aria-current="page"{% endif %}>{{ child.label }}</a></li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            <div class="s-nav__extra">
+                <div class="s-search">
+                    <button type="button" class="s-search__toggle" aria-expanded="false" aria-label="{{ __('theme.search') }}" hidden>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    </button>
+                    <form class="s-search__form" action="{{ url('search') }}" method="get" role="search">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                        <input type="search" name="q" value="{{ request.query }}" placeholder="{{ __('theme.search_placeholder') }}" aria-label="{{ __('theme.search') }}">
+                    </form>
+                </div>
+                {% if theme.tokens.options.dark_mode ?? true %}<button type="button" class="s-mode" data-qalam-mode aria-pressed="false" aria-label="{{ __('theme.dark') }}" title="{{ __('theme.dark') }}"><svg class="s-mode__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="s-mode__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>{% endif %}
+                {{ hook('header') }}
+            </div>
+        </nav>
+    </div>
+</header>

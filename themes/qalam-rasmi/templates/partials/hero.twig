@@ -1,0 +1,8 @@
+<section class="rs-pagehead">
+    <div class="rs-wrap rs-pagehead__inner">
+        <nav class="rs-crumb" aria-label="{{ __('theme.breadcrumb') }}"><a href="{{ site.url }}">{{ __('theme.home') }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ title }}</span></nav>
+        {% if kicker|default(false) %}<p class="rs-pagehead__kicker">{{ kicker }}</p>{% endif %}
+        <h1 class="rs-pagehead__title">{{ title }}</h1>
+        {% if text|default(false) %}<p class="rs-pagehead__text">{{ text }}</p>{% endif %}
+    </div>
+</section>

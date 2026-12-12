@@ -1,0 +1,15 @@
+{
+    "name": {"ar": "رسائل SMS وواتساب التلقائية", "en": "Qalam Notify"},
+    "slug": "qalam-notify",
+    "version": "1.0.0",
+    "description": {
+        "ar": "رسائل تلقائية عبر SMS (يونيفونك، تقنيات، مسجات، Twilio) وواتساب للأعمال والبريد عند الحجوزات والنماذج والعضويات وطلبات المتجر (جديد، مدفوع، مشحون، مكتمل، ملغى) والمقالات الجديدة، مع سجل الإرسال.",
+        "en": "Automatic SMS (Unifonic, Taqnyat, Msegat, Twilio), WhatsApp Business and email messages for bookings, forms, memberships, store orders (placed, paid, shipped, completed, cancelled) and new posts, with a send log."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamNotify\\Plugin",
+    "namespace": "QalamNotify\\",
+    "settings_page": "QalamNotify\\Filament\\NotifyPage",
+    "permissions": ["db", "http-outbound", "mail", "admin-pages", "cron"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

@@ -1,0 +1,41 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}q-store-wishlist{% endblock %}
+
+{% block content %}
+<section class="q-wrap q-wrap--wide" style="padding-block:2rem 3rem">
+    {{ include('@qalam-store/_styles.twig') }}
+    <h1 class="q-article__title">{{ labels.wishlist }}</h1>
+    <div data-qs-empty class="qs-note" hidden>{{ labels.empty_wishlist }} <a href="{{ store.base_url }}">{{ labels.continue }}</a></div>
+    <div class="qs-grid" data-qs-wishlist data-items="{{ store.items_url }}" data-from="{{ labels.from }}" data-out="{{ labels.out_of_stock_short }}" data-remove="{{ labels.remove }}"></div>
+    <script nonce="{{ csp_nonce() }}">
+        (function () {
+            var grid = document.querySelector('[data-qs-wishlist]'), empty = document.querySelector('[data-qs-empty]');
+            function read() { try { var l = JSON.parse(localStorage.getItem('qalam-store-wishlist') || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
+            function write(l) { try { localStorage.setItem('qalam-store-wishlist', JSON.stringify(l)); } catch (e) {} }
+            function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+            function render(items) {
+                grid.textContent = '';
+                empty.hidden = items.length > 0;
+                items.forEach(function (p) {
+                    var card = el('div', 'qs-card'), link = el('a'), media = el('span', 'qs-card__media'), body = el('span', 'qs-card__body'), price = el('span', 'qs-price', (p.from ? grid.getAttribute('data-from') + ' ' : '') + p.price);
+                    link.href = p.url; link.style.color = 'inherit'; link.style.textDecoration = 'none';
+                    if (p.cover) { var img = el('img'); img.src = p.cover; img.alt = p.name; img.loading = 'lazy'; media.appendChild(img); }
+                    body.appendChild(el('strong', '', p.name)); body.appendChild(price);
+                    if (!p.in_stock) body.appendChild(el('span', 'qs-badge', grid.getAttribute('data-out')));
+                    link.appendChild(media); link.appendChild(body); card.appendChild(link);
+                    var remove = el('button', 'qs-btn qs-btn--ghost', grid.getAttribute('data-remove')); remove.type = 'button'; remove.style.margin = '0 .9rem .9rem';
+                    remove.addEventListener('click', function () { var l = read().filter(function (id) { return id !== p.id; }); write(l); render(items.filter(function (i) { return i.id !== p.id; })); });
+                    card.appendChild(remove); grid.appendChild(card);
+                });
+            }
+            var ids = read();
+            if (!ids.length) { render([]); return; }
+            fetch(grid.getAttribute('data-items'), {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify({ids: ids})})
+                .then(function (r) { return r.json(); })
+                .then(function (data) { var items = data.items || []; write(items.map(function (i) { return i.id; })); render(items); })
+                .catch(function () { render([]); });
+        })();
+    </script>
+</section>
+{% endblock %}

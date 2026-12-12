@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "منشئ الصفحات", "en": "Qalam Page Sections"},
+    "slug": "qalam-sections",
+    "version": "1.0.0",
+    "description": {
+        "ar": "ابنِ صفحات هبوط احترافية من داخل المحرر: واجهة رئيسية، مزايا، بطاقات بالصور، أرقام، خطوات، صورة ونص، أسعار، دعوة لإجراء، شعارات العملاء، فيديو وأزرار وتبويبات وعد تنازلي وقائمة بأيقونات وخريطة وفواصل، وأكورديون وفريق العمل وآراء العملاء وأشرطة تقدم وخط زمني وقائمة أسعار وجدول مقارنة وأحدث المقالات وصورة قبل وبعد وعنوان وتنبيه وروابط التواصل، ومكتبة قوالب صفحات جاهزة، وأقسام محفوظة تعيد استخدامها في أي صفحة، وكتل تظهر حسب الجهاز أو اللغة أو التاريخ أو نوع الزائر.",
+        "en": "Build landing pages inside the editor: hero, features, image cards, stats, steps, image and text, pricing, call to action, client logos, video, buttons, tabs, countdown, icon list, map and spacers, accordion, team, testimonials, progress bars, timeline, price list, comparison table, latest posts, before and after image, heading, notice and social links, a library of ready-made page templates, saved sections you reuse on any page, plus blocks shown by device, language, date or audience."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamSections\\Plugin",
+    "namespace": "QalamSections\\",
+    "permissions": ["db", "filesystem", "admin-pages"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

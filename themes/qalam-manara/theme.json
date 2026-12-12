@@ -1,0 +1,58 @@
+{
+    "name": "منارة — Manara",
+    "slug": "qalam-manara",
+    "version": "1.0.0",
+    "requires": {"qalam": ">=1.0.0"},
+    "author": "Jumaat Alamal",
+    "description": "قالب للمساجد وحلقات تحفيظ القرآن: شريط إعلانات علوي، دروس وحلقات بتاريخ بارز، جداول للمواعيد، وتنسيق جاهز لمواقيت الصلاة.",
+    "parent": null,
+    "supports": [
+        "rtl",
+        "ltr",
+        "menus",
+        "featured-image",
+        "search",
+        "dark-mode",
+        "pagination",
+        "full-width"
+    ],
+    "credit_badge": "light",
+    "tokens": {
+        "colors": {
+            "primary": "#0F5E59",
+            "accent": "#C9A24B",
+            "background": "#FAF7F0",
+            "surface": "#F1ECDF",
+            "text": "#1B2A28",
+            "muted": "#566462",
+            "border": "#E2DACA",
+            "footer_bg": "#0B3F3C",
+            "footer_text": "#D5E3DF"
+        },
+        "fonts": {
+            "body": "IBM Plex Sans Arabic",
+            "heading": "Noto Kufi Arabic"
+        },
+        "layout": {
+            "content_width": "740px",
+            "wide_width": "1200px"
+        }
+    },
+    "customizer": {
+        "colors": [
+            "primary",
+            "accent",
+            "background",
+            "surface",
+            "text",
+            "muted",
+            "border",
+            "footer_bg",
+            "footer_text"
+        ],
+        "fonts": [
+            "body",
+            "heading"
+        ]
+    }
+}

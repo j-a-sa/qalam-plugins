@@ -1,0 +1,7 @@
+{
+    "fields": [
+        {"key": "in_content_after", "type": "number", "label": {"ar": "موضع الإعلان داخل المقال (بعد الفقرة رقم)", "en": "In-article ad after paragraph number"}, "default": 3},
+        {"key": "label", "type": "toggle", "label": {"ar": "إظهار كلمة «إعلان» فوق البنرات", "en": "Show an “Ad” label above banners"}, "default": true},
+        {"key": "count_impressions", "type": "toggle", "label": {"ar": "احتساب مرات الظهور", "en": "Count impressions"}, "default": true}
+    ]
+}

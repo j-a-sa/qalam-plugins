@@ -1,0 +1,17 @@
+<?php
+
+namespace QalamNotify\Filament\Resources\Automations\Pages;
+
+use Filament\Actions\CreateAction;
+use Filament\Resources\Pages\ListRecords;
+use QalamNotify\Filament\Resources\Automations\AutomationResource;
+
+class ListAutomations extends ListRecords
+{
+    protected static string $resource = AutomationResource::class;
+
+    protected function getHeaderActions(): array
+    {
+        return [CreateAction::make()];
+    }
+}

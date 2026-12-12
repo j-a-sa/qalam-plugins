@@ -1,0 +1,55 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}q-bookings-service{% endblock %}
+
+{% block content %}
+<section class="q-wrap" style="padding-block:2rem 3rem">
+    {{ include('@qalam-bookings/_styles.twig') }}
+    <h1 class="q-article__title">{{ service.name }}</h1>
+    <p class="qb-meta">{{ service.duration }} {{ labels.minutes }}{% if service.price %} · {{ service.price }}{% endif %}{% if service.location %} · {{ service.location }}{% endif %}</p>
+    {% if service.description %}<div class="q-prose">{{ service.description|raw }}</div>{% endif %}
+    <form class="qb-form" method="post" action="{{ form.action }}" data-qb-form data-needs-slot="1" novalidate style="margin-top:1.5rem">
+        <h2 style="margin:0">{{ labels.choose_day }}</h2>
+        {% if days %}
+            <div class="qb-chips" data-qb-days>
+                {% for day in days %}
+                    <button type="button" class="qb-chip" data-date="{{ day.date }}" aria-pressed="false">{{ day.weekday }}<small>{{ day.label }}</small></button>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="qb-note">{{ labels.no_slots }}</p>
+        {% endif %}
+        <div data-qb-times-wrap hidden>
+            <h2 style="margin:.5rem 0">{{ labels.choose_time }}</h2>
+            <div class="qb-chips" data-qb-times></div>
+            <p class="qb-note" data-qb-none hidden>{{ labels.no_slots }}</p>
+        </div>
+        <input type="hidden" name="starts_at" value="">
+        <h2 style="margin:.5rem 0 0">{{ labels.details }}</h2>
+        {{ include('@qalam-bookings/_form.twig') }}
+        <button type="submit" class="qb-btn">{{ labels.confirm }}</button>
+    </form>
+    <script nonce="{{ csp_nonce() }}">
+        (function () {
+            var form = document.querySelector('[data-qb-form]'), slotsUrl = {{ form.slots|json_encode|raw }}, current = null;
+            var wrap = form.querySelector('[data-qb-times-wrap]'), times = form.querySelector('[data-qb-times]'), none = form.querySelector('[data-qb-none]'), input = form.querySelector('input[name=starts_at]');
+            function load(date) {
+                current = date; input.value = ''; times.innerHTML = ''; wrap.hidden = false; none.hidden = true;
+                fetch(slotsUrl + '?date=' + encodeURIComponent(date), {headers: {'Accept': 'application/json'}}).then(function (r) { return r.json(); }).then(function (d) {
+                    none.hidden = d.slots.length > 0;
+                    d.slots.forEach(function (s) {
+                        var b = document.createElement('button'); b.type = 'button'; b.className = 'qb-chip'; b.textContent = s.label; b.setAttribute('aria-pressed', 'false');
+                        b.addEventListener('click', function () { times.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); input.value = s.starts_at; });
+                        times.appendChild(b);
+                    });
+                });
+            }
+            window.qbReloadSlots = function () { if (current) load(current); };
+            form.querySelectorAll('[data-qb-days] button').forEach(function (b) {
+                b.addEventListener('click', function () { form.querySelectorAll('[data-qb-days] button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); load(b.getAttribute('data-date')); });
+            });
+        })();
+    </script>
+    {{ include('@qalam-bookings/_submit.twig') }}
+</section>
+{% endblock %}

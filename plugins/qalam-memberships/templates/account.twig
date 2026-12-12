@@ -1,0 +1,47 @@
+{% extends 'layout.twig' %}
+{% block body_class %}q-members{% endblock %}
+{% block content %}
+{{ include('@qalam-memberships/_styles.twig') }}
+<section class="qm-box qm-box--wide" style="display:grid;gap:1.5rem">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+        <h1 style="margin:0">{{ labels.account }}</h1>
+        <form method="post" action="{{ members.base }}/logout"><input type="hidden" name="_token" value="{{ members.csrf }}"><button type="submit" class="qm-btn qm-btn--ghost">{{ labels.logout }}</button></form>
+    </div>
+    {{ include('@qalam-memberships/_messages.twig') }}
+    <div class="qm-note" style="display:grid;gap:.3rem">
+        <div>{{ labels.plan }}: <strong>{{ member.plan }}</strong></div>
+        <div>{{ labels.status }}: <strong>{{ member.status }}</strong></div>
+        <div>{{ labels.expires }}: {{ member.expires ?: labels.never }}</div>
+        {% if member.requested_plan %}<div>{{ labels.pending_request }}: <strong>{{ member.requested_plan }}</strong></div>{% endif %}
+    </div>
+    {% if member.paid_pending %}
+        <div class="qm-note"><strong>{{ labels.pending_note }}</strong>{% if member.instructions %}<div style="margin-top:.4rem">{{ member.instructions|nl2br }}</div>{% endif %}</div>
+    {% endif %}
+    {% if plans|length > 1 or member.status_key in ['expired', 'pending'] %}
+        <form method="post" action="{{ members.base }}/account/plan" class="qm-form">
+            <input type="hidden" name="_token" value="{{ members.csrf }}">
+            <h2 style="margin:0">{{ member.status_key == 'expired' ? labels.renew : labels.plans }}</h2>
+            <div class="qm-plans">
+                {% for plan in plans %}
+                    <button type="submit" name="plan" value="{{ plan.id }}" class="qm-plan{% if plan.featured %} qm-plan--featured{% endif %}" style="background:none;font:inherit;color:inherit;text-align:start">
+                        <strong>{{ plan.name }}</strong>
+                        <span>{{ plan.price }} · {{ plan.period }}</span>
+                    </button>
+                {% endfor %}
+            </div>
+        </form>
+    {% endif %}
+    <form class="qm-form" method="post" action="{{ members.base }}/account">
+        <input type="hidden" name="_token" value="{{ members.csrf }}">
+        <h2 style="margin:0">{{ labels.profile }}</h2>
+        <div><label for="qm-name">{{ labels.name }}</label><input id="qm-name" class="qm-input" name="name" value="{{ member.name }}" required maxlength="120"></div>
+        <div><label>{{ labels.email }}</label><input class="qm-input" value="{{ member.email }}" disabled dir="ltr"></div>
+        <div><label for="qm-phone">{{ labels.phone }}</label><input id="qm-phone" class="qm-input" name="phone" value="{{ member.phone }}" maxlength="20" dir="ltr"></div>
+        <h3 style="margin:.5rem 0 0">{{ labels.change_password }}</h3>
+        <div><label for="qm-current">{{ labels.current_password }}</label><input id="qm-current" class="qm-input" type="password" name="current_password" autocomplete="current-password" dir="ltr"></div>
+        <div><label for="qm-new">{{ labels.new_password }}</label><input id="qm-new" class="qm-input" type="password" name="password" minlength="8" autocomplete="new-password" dir="ltr"></div>
+        <div><label for="qm-new2">{{ labels.password_confirmation }}</label><input id="qm-new2" class="qm-input" type="password" name="password_confirmation" minlength="8" autocomplete="new-password" dir="ltr"></div>
+        <button type="submit" class="qm-btn">{{ labels.save }}</button>
+    </form>
+</section>
+{% endblock %}

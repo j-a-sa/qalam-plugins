@@ -1,0 +1,14 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}k-archive k-archive--{{ archive.type }}{% endblock %}
+
+{% block content %}
+    <section class="k-wrap k-section">
+        <header class="k-section__head">
+            <p class="k-eyebrow">{{ archive.label ?? (archive.type == 'tag' ? __('theme.tag') : __('theme.category')) }}</p>
+            <h1 class="k-title">{{ archive.name }}</h1>
+            {% if archive.description %}<p class="k-subtitle">{{ archive.description }}</p>{% endif %}
+        </header>
+        {% include 'partials/grid.twig' %}
+    </section>
+{% endblock %}

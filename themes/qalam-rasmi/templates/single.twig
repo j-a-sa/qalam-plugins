@@ -1,0 +1,32 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}rs-single{% endblock %}
+
+{% block content %}
+    {% set is_article = post.type is empty or post.type == 'post' %}
+    <article class="rs-article" lang="{{ post.locale }}" dir="{{ post.dir }}">
+        <header class="rs-pagehead rs-pagehead--article">
+            <div class="rs-wrap rs-pagehead__inner">
+                <nav class="rs-crumb" aria-label="{{ __('theme.breadcrumb') }}"><a href="{{ site.url }}">{{ __('theme.home') }}</a>{% if post.categories %}<span aria-hidden="true">/</span><a href="{{ (post.categories|first).url }}">{{ (post.categories|first).name }}</a>{% endif %}</nav>
+                <h1 class="rs-pagehead__title">{{ post.title }}</h1>
+                {% include 'partials/meta.twig' with {post: post, show_author: is_article, show_reading: is_article} only %}
+            </div>
+        </header>
+        {% if post.featured_image %}
+            <figure class="rs-wrap rs-article__media">
+                {{ image(post.featured_image, {sizes: '(max-width: 1024px) 100vw, 1024px', priority: true}) }}
+            </figure>
+        {% endif %}
+        {{ hook('before_content', {post: post}) }}
+        <div class="rs-wrap rs-wrap--text rs-prose">
+            {{ post.content|raw }}
+        </div>
+        {{ hook('after_content', {post: post}) }}
+        {% if post.tags %}
+            <footer class="rs-wrap rs-wrap--text rs-article__tags">
+                <span>{{ __('theme.tags') }}</span>
+                {% for tag in post.tags %}<a href="{{ tag.url }}">#{{ tag.name }}</a>{% endfor %}
+            </footer>
+        {% endif %}
+    </article>
+{% endblock %}

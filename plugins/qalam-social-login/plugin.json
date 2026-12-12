@@ -1,0 +1,20 @@
+{
+    "name": {
+        "ar": "الدخول بالحسابات الاجتماعية",
+        "en": "Qalam Social Login"
+    },
+    "slug": "qalam-social-login",
+    "version": "1.0.0",
+    "description": {
+        "ar": "أزرار «الدخول بحساب Google» و«Microsoft» و«Apple» في صفحات دخول الأعضاء وتسجيلهم، وفي دخول لوحة التحكم للمديرين الذين يطابق بريدهم حساباً موجوداً. يحل محل إضافة الدخول بحساب Google ويحتفظ بإعداداتها.",
+        "en": "Sign in with Google, Microsoft or Apple on the member sign-in and sign-up pages, and on the dashboard sign-in for admins whose email matches an existing account. Replaces Qalam Google Sign-in and keeps its settings."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamSocialLogin\\Plugin",
+    "namespace": "QalamSocialLogin\\",
+    "permissions": ["db", "http-outbound"],
+    "requires": {
+        "php": ">=8.3",
+        "qalam": ">=1.0.0"
+    }
+}

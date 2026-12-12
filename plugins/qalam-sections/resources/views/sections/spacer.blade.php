@@ -1,0 +1,1 @@
+<div {!! \QalamSections\Section::idAttribute($c) !!}class="qs qs-spacer qs-spacer-{{ in_array($c['size'] ?? 'md', ['sm', 'md', 'lg'], true) ? ($c['size'] ?? 'md') : 'md' }}{{ ($extra = \QalamSections\Section::visibilityClasses($c)) !== '' ? ' '.$extra : '' }}" {{ \QalamSections\Section::MARKER }}="spacer" aria-hidden="true">@if (! empty($c['divider']))<hr>@endif</div>

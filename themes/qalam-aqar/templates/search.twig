@@ -1,0 +1,19 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}aq-search-page{% endblock %}
+
+{% block content %}
+    <section class="aq-pagehead">
+        <div class="aq-wrap aq-pagehead__inner">
+            <h1 class="aq-pagehead__title">{{ __('theme.results_for', {query: search.query}) }}</h1>
+            <p class="aq-pagehead__text">{{ __('theme.results_count', {count: search.total|digits}) }}</p>
+            <form class="aq-search aq-search--large" action="{{ url('search') }}" method="get" role="search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input type="search" name="q" value="{{ search.query }}" placeholder="{{ __('theme.search_placeholder') }}" aria-label="{{ __('theme.search') }}">
+            </form>
+        </div>
+    </section>
+    <section class="aq-wrap aq-section">
+        {% include 'partials/grid.twig' with {empty_message: __('theme.no_results')} %}
+    </section>
+{% endblock %}

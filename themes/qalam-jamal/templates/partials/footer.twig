@@ -1,0 +1,27 @@
+<footer class="jm-footer">
+    <div class="jm-wrap jm-footer__grid">
+        <div class="jm-footer__about">
+            <a class="jm-footer__brand" href="{{ site.url }}">
+                {% if site.logo %}<img src="{{ site.logo }}" alt="{{ site.title }}">{% else %}{{ site.title }}{% endif %}
+            </a>
+            {% if site.tagline %}<p>{{ site.tagline }}</p>{% endif %}
+        </div>
+        {% set items = menu('footer') %}
+        {% if items %}
+            <nav class="jm-footer__col" aria-label="{{ __('theme.quick_links') }}">
+                <h2>{{ __('theme.quick_links') }}</h2>
+                <ul>
+                    {% for item in items %}
+                        <li><a href="{{ item.url }}"{% if item.target %} target="{{ item.target }}" rel="noopener"{% endif %}>{{ item.label }}</a></li>
+                    {% endfor %}
+                </ul>
+            </nav>
+        {% endif %}
+        <div class="jm-footer__col jm-footer__hook">{{ hook('footer') }}</div>
+    </div>
+    <div class="jm-wrap jm-footer__bottom">
+        <p>{% if site.footer %}{{ site.footer|nl2br }}{% else %}© {{ year|digits }} {{ site.title }}{% endif %}</p>
+        <a class="jm-footer__top" href="#jm-main">{{ __('theme.back_to_top') }}</a>
+        <div class="jm-footer__credit">{{ qalam_credit() }}</div>
+    </div>
+</footer>

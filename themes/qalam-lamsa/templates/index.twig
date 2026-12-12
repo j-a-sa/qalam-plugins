@@ -1,0 +1,26 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}lm-blog{% endblock %}
+
+{% block content %}
+    {% set first_page = not pagination or pagination.current == 1 %}
+    {% set intro = first_page and not is_posts_page|default(false) %}
+    {% if intro %}
+        <section class="lm-intro">
+            <div class="lm-wrap">
+                <p class="lm-intro__kicker"><span></span>{{ site.title }}</p>
+                <h1 class="lm-intro__title">{{ site.tagline ?: __('theme.intro_title') }}</h1>
+                <div class="lm-intro__foot">
+                    <p>{{ __('theme.intro_text') }}</p>
+                    <a class="lm-intro__link" href="#lm-work">{{ __('theme.see_work') }}<span aria-hidden="true">↓</span></a>
+                </div>
+            </div>
+        </section>
+    {% else %}
+        {% include 'partials/hero.twig' with {title: is_posts_page|default(false) and page ? page.title : __('theme.latest'), text: __('theme.latest_intro')} %}
+    {% endif %}
+    <section id="lm-work" class="lm-wrap lm-section">
+        {% if intro %}<h2 class="lm-label">{{ __('theme.selected_work') }}</h2>{% endif %}
+        {% include 'partials/grid.twig' %}
+    </section>
+{% endblock %}

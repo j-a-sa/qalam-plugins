@@ -1,0 +1,14 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}s-archive s-archive--{{ archive.type }}{% endblock %}
+
+{% block content %}
+    <section class="s-wrap s-listing">
+        <header class="s-archive__header">
+            <p class="s-kicker">{{ archive.label ?? (archive.type == 'tag' ? __('theme.tag') : __('theme.category')) }}</p>
+            <h1 class="s-archive__title">{{ archive.name }}</h1>
+            {% if archive.description %}<p class="s-archive__desc">{{ archive.description }}</p>{% endif %}
+        </header>
+        {% include 'partials/list.twig' %}
+    </section>
+{% endblock %}

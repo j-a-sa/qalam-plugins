@@ -1,0 +1,60 @@
+{
+    "sections": {
+        "method": {"label": {"ar": "طريقة التحقق", "en": "Verification method"}},
+        "protect": {"label": {"ar": "النماذج المحمية", "en": "Protected forms"}},
+        "spam": {"label": {"ar": "فلتر الرسائل المزعجة", "en": "Content spam filter"}},
+        "qalam": {"label": {"ar": "طرق قلم", "en": "Qalam methods"}},
+        "services": {"label": {"ar": "الخدمات الخارجية", "en": "Outside services"}}
+    },
+    "fields": [
+        {"key": "provider", "section": "method", "type": "select", "label": {"ar": "طريقة التحقق", "en": "Verification method"}, "default": "pow", "options": {
+            "pow": {"ar": "قلم: تحقق خفي بإثبات العمل (بدون خدمة خارجية)", "en": "Qalam: invisible proof of work (no outside service)"},
+            "image": {"ar": "قلم: رمز داخل صورة", "en": "Qalam: code in an image"},
+            "math": {"ar": "قلم: مسألة حسابية", "en": "Qalam: simple sum"},
+            "turnstile": {"ar": "Cloudflare Turnstile", "en": "Cloudflare Turnstile"},
+            "recaptcha_v2": {"ar": "Google reCAPTCHA v2 (مربع «لست روبوتاً»)", "en": "Google reCAPTCHA v2 (\"I'm not a robot\" box)"},
+            "recaptcha_v3": {"ar": "Google reCAPTCHA v3 (خفي، بالدرجات)", "en": "Google reCAPTCHA v3 (invisible, score based)"},
+            "hcaptcha": {"ar": "hCaptcha", "en": "hCaptcha"}
+        }, "help": {"ar": "طرق قلم تعمل فوراً دون مفاتيح ولا ترسل بيانات الزوار لأي جهة. الخدمات الخارجية تحتاج مفتاحي الموقع والسري أدناه، ولا تُفعَّل الحماية حتى يُدخلا.", "en": "Qalam's methods work right away with no keys and send no visitor data anywhere. Outside services need their site and secret keys below; protection stays off until both are entered."}},
+
+        {"key": "protect_forms", "section": "protect", "type": "toggle", "label": {"ar": "حماية نماذج التواصل (نماذج قلم)", "en": "Protect contact forms (Qalam Forms)"}, "default": true},
+        {"key": "protect_comments", "section": "protect", "type": "toggle", "label": {"ar": "حماية التعليقات", "en": "Protect comments"}, "default": true},
+        {"key": "protect_newsletter", "section": "protect", "type": "toggle", "label": {"ar": "حماية الاشتراك في النشرة البريدية", "en": "Protect newsletter sign-up"}, "default": false, "help": {"ar": "نموذج النشرة يظهر غالباً في تذييل كل صفحة، فتفعيله يحمّل التحقق في كل الصفحات.", "en": "The newsletter form usually sits in every page's footer, so this loads the check on every page."}},
+        {"key": "protect_members_login", "section": "protect", "type": "toggle", "label": {"ar": "حماية تسجيل دخول الأعضاء", "en": "Protect member sign-in"}, "default": false},
+        {"key": "protect_members_join", "section": "protect", "type": "toggle", "label": {"ar": "حماية تسجيل عضو جديد", "en": "Protect member registration"}, "default": true},
+        {"key": "protect_members_forgot", "section": "protect", "type": "toggle", "label": {"ar": "حماية «نسيت كلمة المرور» للأعضاء", "en": "Protect member \"forgot password\""}, "default": true},
+        {"key": "protect_bookings", "section": "protect", "type": "toggle", "label": {"ar": "حماية الحجوزات والتسجيل في الفعاليات", "en": "Protect bookings and event registration"}, "default": true},
+        {"key": "protect_store_checkout", "section": "protect", "type": "toggle", "label": {"ar": "حماية إتمام الطلب في المتجر", "en": "Protect store checkout"}, "default": true},
+        {"key": "protect_other", "section": "protect", "type": "toggle", "label": {"ar": "حماية نماذج الإضافات الأخرى التي تدعم التحقق", "en": "Protect other plugins' forms that support captcha"}, "default": true},
+
+        {"key": "theme", "section": "method", "type": "select", "label": {"ar": "مظهر أداة التحقق", "en": "Widget theme"}, "default": "auto", "options": {"auto": {"ar": "تلقائي", "en": "Auto"}, "light": {"ar": "فاتح", "en": "Light"}, "dark": {"ar": "داكن", "en": "Dark"}}},
+        {"key": "fail_open", "section": "method", "type": "toggle", "label": {"ar": "السماح بالإرسال إذا تعذّر الوصول لخدمة التحقق", "en": "Allow submissions when the verification service cannot be reached"}, "default": false, "help": {"ar": "الوضع الآمن (مطفأ): يُرفض الإرسال حتى تعود الخدمة. شغّله إذا كانت استضافتك تحجب الاتصالات الخارجية أحياناً.", "en": "Off is safer: submissions are refused until the service is back. Turn it on if your host sometimes blocks outgoing connections."}},
+
+        {"key": "spam_filter", "section": "spam", "type": "toggle", "label": {"ar": "فلتر الرسائل المزعجة حسب المحتوى", "en": "Content spam filter"}, "default": true, "help": {"ar": "يفحص نص التعليقات والنماذج على هذا الموقع نفسه دون أي خدمة خارجية. عدد ما حُجب في آخر 30 يوماً: {site_url}/admin/qalam-captcha-spam", "en": "Checks the text of comments and forms on this site itself, with no outside service. Blocked counts for the last 30 days: {site_url}/admin/qalam-captcha-spam"}},
+        {"key": "spam_action", "section": "spam", "type": "select", "label": {"ar": "عند اكتشاف رسالة مزعجة", "en": "When a message looks like spam"}, "default": "hold", "options": {"hold": {"ar": "احفظها للمراجعة حيث يمكن (كالتعليقات)، وارفضها في غير ذلك", "en": "Hold it for review where possible (such as comments), otherwise refuse it"}, "reject": {"ar": "ارفضها برسالة عامة", "en": "Refuse it with a general message"}}},
+        {"key": "spam_strictness", "section": "spam", "type": "select", "label": {"ar": "درجة الصرامة", "en": "Strictness"}, "default": "normal", "options": {"normal": {"ar": "عادية", "en": "Normal"}, "strict": {"ar": "صارمة (الروابط المختصرة وحدها تكفي)", "en": "Strict (a short link alone is enough)"}}},
+        {"key": "spam_max_links", "section": "spam", "type": "number", "label": {"ar": "أقصى عدد روابط في الرسالة", "en": "Most links allowed in a message"}, "default": 3, "help": {"ar": "0 يوقف هذا الفحص.", "en": "0 turns this check off."}},
+        {"key": "spam_links_in_name", "section": "spam", "type": "toggle", "label": {"ar": "اعتبار الرابط في حقل الاسم رسالة مزعجة", "en": "Treat a link in the name field as spam"}, "default": true},
+        {"key": "spam_shorteners", "section": "spam", "type": "toggle", "label": {"ar": "رصد الروابط المختصرة (bit.ly وأمثالها)", "en": "Spot short links (bit.ly and similar)"}, "default": true},
+        {"key": "spam_bbcode", "section": "spam", "type": "toggle", "label": {"ar": "اعتبار وسوم الروابط [url=] و<a href> رسالة مزعجة", "en": "Treat [url=] and <a href> link markup as spam"}, "default": true},
+        {"key": "spam_blocked_words", "section": "spam", "type": "textarea", "label": {"ar": "كلمات وعبارات محظورة (واحدة في كل سطر)", "en": "Blocked words and phrases (one per line)"}, "default": "", "help": {"ar": "لا يفرّق بين الحروف الكبيرة والصغيرة ولا بين أشكال الألف والتشكيل، ويُطابق الاسم والبريد والرابط أيضاً.", "en": "Ignores letter case, Arabic diacritics and alef forms, and also matches the name, email and link."}},
+        {"key": "spam_blocked_domains", "section": "spam", "type": "textarea", "dir": "ltr", "label": {"ar": "نطاقات بريد محظورة (واحد في كل سطر)", "en": "Blocked email domains (one per line)"}, "default": "", "help": {"ar": "مثل example.com، ويشمل نطاقاته الفرعية.", "en": "Such as example.com; its subdomains are included."}},
+        {"key": "spam_disposable", "section": "spam", "type": "toggle", "label": {"ar": "رفض عناوين البريد المؤقت المعروفة", "en": "Refuse known disposable email addresses"}, "default": true},
+        {"key": "spam_duplicates", "section": "spam", "type": "number", "label": {"ar": "أقصى تكرار للرسالة نفسها في 24 ساعة", "en": "Times the same message may be sent in 24 hours"}, "default": 3, "help": {"ar": "على مستوى الموقع كله، للرسائل التي تزيد على 20 حرفاً. 0 يوقف هذا الفحص.", "en": "Across the whole site, for messages longer than 20 characters. 0 turns this check off."}},
+        {"key": "spam_rate", "section": "spam", "type": "number", "label": {"ar": "أقصى عدد رسائل من العنوان نفسه كل 10 دقائق", "en": "Messages allowed from one address every 10 minutes"}, "default": 5, "help": {"ar": "لكل نموذج على حدة. ما يتجاوزه يُرفض دائماً. 0 يوقف هذا الفحص.", "en": "Counted per form. Anything over it is always refused. 0 turns this check off."}},
+        {"key": "spam_script_mismatch", "section": "spam", "type": "toggle", "label": {"ar": "اعتبار النص المكتوب غالباً بأبجدية غير العربية واللاتينية رسالة مزعجة", "en": "Treat text written mostly in an alphabet other than Arabic or Latin as spam"}, "default": false},
+
+        {"key": "pow_difficulty", "section": "qalam", "type": "select", "label": {"ar": "قلم — صعوبة إثبات العمل", "en": "Qalam — proof-of-work difficulty"}, "default": "medium", "options": {"low": {"ar": "منخفضة (أسرع)", "en": "Low (fastest)"}, "medium": {"ar": "متوسطة", "en": "Medium"}, "high": {"ar": "عالية (أبطأ على الهواتف القديمة)", "en": "High (slower on old phones)"}}},
+        {"key": "image_charset", "section": "qalam", "type": "select", "label": {"ar": "قلم — محتوى رمز الصورة", "en": "Qalam — image code characters"}, "default": "digits", "options": {"digits": {"ar": "أرقام فقط (الأسهل للوحات المفاتيح العربية)", "en": "Digits only (easiest on Arabic keyboards)"}, "letters": {"ar": "حروف إنجليزية وأرقام", "en": "English letters and digits"}}},
+        {"key": "image_length", "section": "qalam", "type": "number", "label": {"ar": "قلم — طول رمز الصورة", "en": "Qalam — image code length"}, "default": 5, "help": {"ar": "من 4 إلى 7.", "en": "From 4 to 7."}},
+        {"key": "math_level", "section": "qalam", "type": "select", "label": {"ar": "قلم — المسائل الحسابية", "en": "Qalam — sums"}, "default": "easy", "options": {"easy": {"ar": "جمع وطرح", "en": "Addition and subtraction"}, "hard": {"ar": "جمع وطرح وضرب", "en": "Addition, subtraction and multiplication"}}},
+
+        {"key": "turnstile_site_key", "section": "services", "type": "text", "dir": "ltr", "label": {"ar": "Cloudflare Turnstile — مفتاح الموقع", "en": "Cloudflare Turnstile site key"}, "default": "", "help": {"ar": "من لوحة Cloudflare ← Turnstile ← Add site.", "en": "From the Cloudflare dashboard → Turnstile → Add site."}},
+        {"key": "turnstile_secret", "section": "services", "type": "password", "label": {"ar": "Cloudflare Turnstile — المفتاح السري", "en": "Cloudflare Turnstile secret key"}, "default": ""},
+        {"key": "recaptcha_site_key", "section": "services", "type": "text", "dir": "ltr", "label": {"ar": "Google reCAPTCHA — مفتاح الموقع", "en": "Google reCAPTCHA site key"}, "default": "", "help": {"ar": "من google.com/recaptcha/admin. أنشئ مفاتيح من نفس النوع المختار (v2 مربع الاختيار أو v3).", "en": "From google.com/recaptcha/admin. Create keys of the type you chose (v2 checkbox or v3)."}},
+        {"key": "recaptcha_secret", "section": "services", "type": "password", "label": {"ar": "Google reCAPTCHA — المفتاح السري", "en": "Google reCAPTCHA secret key"}, "default": ""},
+        {"key": "recaptcha_score", "section": "services", "type": "number", "label": {"ar": "reCAPTCHA v3 — أقل درجة مقبولة", "en": "reCAPTCHA v3 — minimum score"}, "default": 0.5, "help": {"ar": "من 0.1 (متساهل) إلى 0.9 (صارم).", "en": "From 0.1 (lenient) to 0.9 (strict)."}},
+        {"key": "hcaptcha_site_key", "section": "services", "type": "text", "dir": "ltr", "label": {"ar": "hCaptcha — مفتاح الموقع", "en": "hCaptcha site key"}, "default": "", "help": {"ar": "من dashboard.hcaptcha.com.", "en": "From dashboard.hcaptcha.com."}},
+        {"key": "hcaptcha_secret", "section": "services", "type": "password", "label": {"ar": "hCaptcha — المفتاح السري", "en": "hCaptcha secret key"}, "default": ""}
+    ]
+}

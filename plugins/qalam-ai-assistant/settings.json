@@ -1,0 +1,7 @@
+{
+    "fields": [
+        {"key": "model", "type": "text", "label": {"ar": "النموذج", "en": "Model"}, "default": "claude-sonnet-5-5"},
+        {"key": "daily_calls", "type": "number", "label": {"ar": "حد الطلبات اليومي لكل مستخدم", "en": "Daily requests per user"}, "help": {"ar": "عدد طلبات Claude التي يرسلها كل مستخدم في اليوم، بما فيها خطوات الوكيل وبناء الموقع. 0 بلا حد.", "en": "Claude requests each user may send a day, agent steps and site builds included. 0 means no limit."}, "default": 200},
+        {"key": "voice", "type": "textarea", "label": {"ar": "أسلوب الكتابة", "en": "Writing voice"}, "help": {"ar": "مثل: فصحى مبسطة، جمل قصيرة، بدون مبالغة، خاطب القارئ بصيغة الجمع.", "en": "E.g. plain Modern Standard Arabic, short sentences, no hype."}, "default": "عربية فصحى واضحة ومبسطة، جمل قصيرة، بلا مبالغة أو حشو."}
+    ]
+}

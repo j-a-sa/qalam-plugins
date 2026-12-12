@@ -1,0 +1,7 @@
+<section class="br-pagehead">
+    <div class="br-wrap br-pagehead__inner">
+        {% if kicker|default(false) %}<p class="br-pagehead__kicker">{{ kicker }}</p>{% endif %}
+        <h1 class="br-pagehead__title">{{ title }}</h1>
+        {% if text|default(false) %}<p class="br-pagehead__text">{{ text }}</p>{% endif %}
+    </div>
+</section>

@@ -1,0 +1,38 @@
+{% set logo_mode = theme.tokens.options.footer_logo ?? 'auto' %}
+{% set light_logo = site.logo_light ?? null %}
+<footer class="s-footer">
+    <div class="s-wrap s-footer__grid">
+        <div class="s-footer__about">
+            <a class="s-footer__brand" href="{{ site.url }}">
+                {% if logo_mode != 'text' and (light_logo or site.logo) %}
+                    <img class="s-footer__logo{% if not light_logo and logo_mode != 'original' %} s-invert{% endif %}" src="{{ light_logo ?: site.logo }}" alt="{{ site.title }}">
+                {% else %}{{ site.title }}{% endif %}
+            </a>
+            {% if site.tagline %}<p>{{ site.tagline }}</p>{% endif %}
+        </div>
+        {% set items = menu('footer') %}
+        {% if items %}
+            <nav class="s-footer__links" aria-label="{{ __('theme.quick_links') }}">
+                <h2>{{ __('theme.quick_links') }}</h2>
+                <div class="s-footer__cols">
+                    {% set per = items|length > 6 ? (items|length / 2)|round(0, 'ceil') : 6 %}
+                    {% for column in items|batch(per) %}
+                        <ul>
+                            {% for item in column %}
+                                <li><a href="{{ item.url }}"{% if item.target %} target="{{ item.target }}" rel="noopener"{% endif %}{% if item.active %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    {% endfor %}
+                </div>
+            </nav>
+        {% endif %}
+        <div class="s-footer__hook">{{ hook('footer') }}</div>
+    </div>
+    <div class="s-wrap s-footer__bottom">
+        <p>{% if site.footer %}{{ site.footer|nl2br }}{% else %}© {{ year|digits }} {{ site.title }}{% endif %}</p>
+        <div class="s-footer__credit">{{ qalam_credit() }}</div>
+        <a class="s-footer__top" href="#s-main" aria-label="{{ __('theme.back_to_top') }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </a>
+    </div>
+</footer>

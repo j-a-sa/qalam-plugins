@@ -1,0 +1,58 @@
+{
+    "name": "رسمي — Rasmi",
+    "slug": "qalam-rasmi",
+    "version": "1.0.0",
+    "requires": {"qalam": ">=1.0.0"},
+    "author": "Jumaat Alamal",
+    "description": "قالب للجهات الحكومية والجمعيات: تخطيط رسمي، أخبار وإعلانات بالتاريخ، جداول للأنظمة والرسوم، تباين عالٍ وخط واضح لسهولة الوصول.",
+    "parent": null,
+    "supports": [
+        "rtl",
+        "ltr",
+        "menus",
+        "featured-image",
+        "search",
+        "dark-mode",
+        "pagination",
+        "full-width"
+    ],
+    "credit_badge": "light",
+    "tokens": {
+        "colors": {
+            "primary": "#0D5C3A",
+            "accent": "#8A6D1F",
+            "background": "#ffffff",
+            "surface": "#F2F6F3",
+            "text": "#10201A",
+            "muted": "#44534C",
+            "border": "#C3CEC8",
+            "footer_bg": "#0B3B28",
+            "footer_text": "#E6EFEA"
+        },
+        "fonts": {
+            "body": "IBM Plex Sans Arabic",
+            "heading": "IBM Plex Sans Arabic"
+        },
+        "layout": {
+            "content_width": "760px",
+            "wide_width": "1240px"
+        }
+    },
+    "customizer": {
+        "colors": [
+            "primary",
+            "accent",
+            "background",
+            "surface",
+            "text",
+            "muted",
+            "border",
+            "footer_bg",
+            "footer_text"
+        ],
+        "fonts": [
+            "body",
+            "heading"
+        ]
+    }
+}

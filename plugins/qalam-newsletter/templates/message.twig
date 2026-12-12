@@ -1,0 +1,18 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}q-newsletter-message{% endblock %}
+
+{% block content %}
+<article class="q-article">
+    <div class="q-wrap" style="max-width:640px;padding-block:3rem;text-align:center">
+        <h1 class="q-article__title">{{ message.title }}</h1>
+        <p style="font-size:1.1rem;line-height:1.8">{{ message.text }}</p>
+        {% if message.form %}
+            <form method="post" action="{{ message.form }}" style="margin-top:1.5rem">
+                <button type="submit" style="padding:.7rem 1.5rem;border:0;border-radius:.6rem;background:var(--q-primary,#0f3d3e);color:#fff;font:inherit;font-weight:600;cursor:pointer">{{ message.button }}</button>
+            </form>
+        {% endif %}
+        <p style="margin-top:2rem"><a href="{{ url('/') }}">{{ message.home }}</a></p>
+    </div>
+</article>
+{% endblock %}

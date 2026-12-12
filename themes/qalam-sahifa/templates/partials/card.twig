@@ -1,0 +1,13 @@
+<article class="s-card s-card--{{ size|default('md') }}" lang="{{ post.locale }}" dir="{{ post.dir }}">
+    {% if post.featured_image and size|default('md') != 'text' %}
+        <a class="s-card__media" href="{{ post.url }}" tabindex="-1" aria-hidden="true">
+            {{ image(post.featured_image, {size: size|default('md') == 'lg' ? 'large' : 'medium', sizes: size|default('md') == 'lg' ? '(max-width: 1024px) 100vw, 1024px' : '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px', priority: eager|default(false)}) }}
+        </a>
+    {% endif %}
+    <div class="s-card__body">
+        {% if post.categories %}<a class="s-kicker" href="{{ (post.categories|first).url }}">{{ (post.categories|first).name }}</a>{% endif %}
+        <h3 class="s-card__title"><a href="{{ post.url }}">{{ post.title }}</a></h3>
+        {% if excerpt|default(false) and post.excerpt %}<p class="s-card__excerpt">{{ post.excerpt }}</p>{% endif %}
+        {% include 'partials/meta.twig' with {post: post, show_reading: size|default('md') == 'lg'} only %}
+    </div>
+</article>

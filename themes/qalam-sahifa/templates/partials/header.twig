@@ -1,0 +1,60 @@
+<div class="s-topbar">
+    <div class="s-wrap s-topbar__inner">
+        <span class="s-topbar__date">{{ 'now'|qalam_date }}</span>
+        <div class="s-topbar__tools">
+            <form class="s-search" action="{{ url('search') }}" method="get" role="search">
+                <input type="search" name="q" value="{{ request.query }}" placeholder="{{ __('theme.search_placeholder') }}" aria-label="{{ __('theme.search') }}">
+            </form>
+            {% if theme.tokens.options.dark_mode ?? true %}
+            <button type="button" class="s-mode" data-s-mode aria-label="{{ __('theme.dark') }}" title="{{ __('theme.dark') }}">
+                <svg class="s-mode__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                <svg class="s-mode__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+            </button>
+            {% endif %}
+        </div>
+    </div>
+</div>
+<header class="s-masthead">
+    <div class="s-wrap s-masthead__inner">
+        <a class="s-brand" href="{{ site.url }}">
+            {% if site.logo %}
+                <img class="s-brand__logo" src="{{ site.logo }}" alt="{{ site.title }}">
+            {% else %}
+                <span class="s-brand__name">{{ site.title }}</span>
+            {% endif %}
+        </a>
+        {% if site.tagline %}<p class="s-brand__tagline">{{ site.tagline }}</p>{% endif %}
+    </div>
+</header>
+<div class="s-navbar">
+    <div class="s-wrap s-navbar__inner">
+        {% set items = menu('primary') %}
+        {# No-JS fallback: a visually hidden but focusable checkbox opens the menu. With JS, layout.twig swaps the
+           label for the real button (aria-expanded) and keeps the checkbox only as the CSS state. #}
+        <input type="checkbox" id="s-nav-toggle" class="s-nav-toggle" aria-label="{{ __('theme.menu') }}" autocomplete="off">
+        <label for="s-nav-toggle" class="s-nav-button" aria-hidden="true"><span></span></label>
+        <button type="button" id="s-nav-open" class="s-nav-button" aria-expanded="false" aria-controls="s-nav" aria-label="{{ __('theme.menu') }}" hidden><span></span></button>
+        <a class="s-navbar__home" href="{{ site.url }}" aria-label="{{ site.title }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        </a>
+        <nav class="s-nav" id="s-nav" aria-label="{{ __('theme.menu') }}">
+            {% if items %}
+                <ul class="s-nav__list">
+                    {% for item in items %}
+                        <li class="s-nav__item{% if item.children %} s-nav__item--parent{% endif %}">
+                            <a href="{{ item.url }}"{% if item.target %} target="{{ item.target }}" rel="noopener"{% endif %}{% if item.active %} aria-current="page"{% endif %}>{{ item.label }}</a>
+                            {% if item.children %}
+                                <ul class="s-nav__sub">
+                                    {% for child in item.children %}
+                                        <li><a href="{{ child.url }}"{% if child.target %} target="{{ child.target }}" rel="noopener"{% endif %}>{{ child.label }}</a></li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </nav>
+        <div class="s-navbar__extra">{{ hook('header') }}</div>
+    </div>
+</div>

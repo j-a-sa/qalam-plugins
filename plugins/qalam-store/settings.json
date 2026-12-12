@@ -1,0 +1,225 @@
+{
+    "sections": {
+        "general": {"label": {"ar": "المتجر", "en": "Store"}},
+        "shipping": {"label": {"ar": "الشحن", "en": "Shipping"}},
+        "payment": {"label": {"ar": "طرق الدفع", "en": "Payment methods"}},
+        "orders": {"label": {"ar": "الطلبات والاشتراكات", "en": "Orders and subscriptions"}},
+        "reviews": {"label": {"ar": "التقييمات وقائمة الأمنيات", "en": "Reviews and wishlist"}}
+    },
+    "fields": [
+        {
+            "key": "base",
+            "section": "general",
+            "type": "text",
+            "label": {
+                "ar": "رابط المتجر",
+                "en": "Store path"
+            },
+            "help": {
+                "ar": "مثل store لتصبح الصفحة ‎/store",
+                "en": "e.g. store for /store"
+            },
+            "default": "store"
+        },
+        {
+            "key": "title_ar",
+            "section": "general",
+            "type": "text",
+            "label": {
+                "ar": "اسم المتجر (عربي)",
+                "en": "Store title (Arabic)"
+            },
+            "default": "المتجر"
+        },
+        {
+            "key": "title_en",
+            "section": "general",
+            "type": "text",
+            "label": {
+                "ar": "اسم المتجر (إنجليزي)",
+                "en": "Store title (English)"
+            },
+            "default": "Shop"
+        },
+        {
+            "key": "shipping_fee",
+            "section": "shipping",
+            "type": "number",
+            "label": {
+                "ar": "رسوم الشحن (ريال)",
+                "en": "Shipping fee (SAR)"
+            },
+            "default": 25
+        },
+        {
+            "key": "free_shipping_over",
+            "section": "shipping",
+            "type": "number",
+            "label": {
+                "ar": "شحن مجاني للطلبات من (ريال، 0 = معطل)",
+                "en": "Free shipping from (SAR, 0 = off)"
+            },
+            "default": 300
+        },
+        {
+            "key": "bank_enabled",
+            "section": "payment",
+            "type": "toggle",
+            "label": {
+                "ar": "الدفع بالتحويل البنكي",
+                "en": "Bank transfer"
+            },
+            "default": true
+        },
+        {
+            "key": "bank_name",
+            "section": "payment",
+            "type": "text",
+            "label": {
+                "ar": "اسم البنك",
+                "en": "Bank name"
+            },
+            "default": ""
+        },
+        {
+            "key": "bank_holder",
+            "section": "payment",
+            "type": "text",
+            "label": {
+                "ar": "اسم صاحب الحساب",
+                "en": "Account holder"
+            },
+            "default": ""
+        },
+        {
+            "key": "bank_iban",
+            "section": "payment",
+            "type": "text",
+            "label": {
+                "ar": "رقم الآيبان",
+                "en": "IBAN"
+            },
+            "default": ""
+        },
+        {
+            "key": "cod_enabled",
+            "section": "payment",
+            "type": "toggle",
+            "label": {
+                "ar": "الدفع عند الاستلام",
+                "en": "Cash on delivery"
+            },
+            "default": true
+        },
+        {
+            "key": "cod_fee",
+            "section": "payment",
+            "type": "number",
+            "label": {
+                "ar": "رسوم الدفع عند الاستلام (ريال)",
+                "en": "Cash on delivery fee (SAR)"
+            },
+            "default": 0
+        },
+        {
+            "key": "unpaid_expiry_hours",
+            "section": "orders",
+            "type": "number",
+            "label": {
+                "ar": "إلغاء الطلبات غير المدفوعة بعد (ساعات)",
+                "en": "Cancel unpaid orders after (hours)"
+            },
+            "help": {
+                "ar": "الطلبات المعلّقة غير المدفوعة تُلغى بعد هذه المدة وتعود كمياتها إلى المخزون. 0 = أبداً.",
+                "en": "Pending unpaid orders are cancelled after this time and their stock is returned. 0 = never."
+            },
+            "default": 72
+        },
+        {
+            "key": "cod_expiry_hours",
+            "section": "orders",
+            "type": "number",
+            "label": {
+                "ar": "إلغاء طلبات الدفع عند الاستلام غير المؤكدة بعد (ساعات)",
+                "en": "Cancel unconfirmed cash on delivery orders after (hours)"
+            },
+            "help": {
+                "ar": "طلب الدفع عند الاستلام الذي بقي معلّقاً دون تأكيد يُلغى بعد هذه المدة وتعود كمياتها إلى المخزون. 0 = أبداً.",
+                "en": "A cash on delivery order still pending (not confirmed by staff) is cancelled after this time and its stock is returned. 0 = never."
+            },
+            "default": 72
+        },
+        {
+            "key": "subscription_grace_days",
+            "section": "orders",
+            "type": "number",
+            "label": {
+                "ar": "مهلة دفع تجديد الاشتراك (أيام)",
+                "en": "Subscription renewal grace period (days)"
+            },
+            "help": {
+                "ar": "إذا لم يُدفع طلب التجديد خلال هذه المدة من موعده صار الاشتراك متأخراً في الدفع، وبعد ضعفها ينتهي الاشتراك ويُلغى طلب التجديد.",
+                "en": "A renewal order not paid this many days after its due date makes the subscription past due; after twice as long the subscription expires and the renewal order is cancelled."
+            },
+            "default": 7
+        },
+        {
+            "key": "notify_email",
+            "section": "general",
+            "type": "email",
+            "label": {
+                "ar": "بريد تنبيهات الطلبات",
+                "en": "Order alert email"
+            },
+            "default": ""
+        },
+        {
+            "key": "terms_url",
+            "section": "general",
+            "type": "text",
+            "label": {
+                "ar": "رابط سياسة الاستبدال والاسترجاع",
+                "en": "Returns policy link"
+            },
+            "default": ""
+        },
+        {
+            "key": "reviews_enabled",
+            "section": "reviews",
+            "type": "toggle",
+            "label": {
+                "ar": "تقييمات العملاء",
+                "en": "Customer reviews"
+            },
+            "default": true,
+            "help": {
+                "ar": "يقيّم العميل المنتجات من صفحة طلبه بعد الدفع، وتظهر التقييمات في صفحة المنتج.",
+                "en": "Customers rate products from their order page once paid, and reviews show on the product page."
+            }
+        },
+        {
+            "key": "reviews_moderation",
+            "section": "reviews",
+            "type": "toggle",
+            "label": {
+                "ar": "مراجعة التقييمات قبل نشرها",
+                "en": "Check reviews before they are published"
+            },
+            "default": true
+        },
+        {
+            "key": "wishlist_enabled",
+            "section": "reviews",
+            "type": "toggle",
+            "label": {
+                "ar": "قائمة الأمنيات",
+                "en": "Wishlist"
+            },
+            "default": true,
+            "help": {
+                "ar": "زر في صفحة المنتج يحفظ المنتجات في قائمة الأمنيات، وتبقى القائمة في متصفح الزائر مثل السلة.",
+                "en": "A button on the product page saves products to a wishlist, kept in the visitor's browser like the cart."
+            }
+        }
+    ]
+}

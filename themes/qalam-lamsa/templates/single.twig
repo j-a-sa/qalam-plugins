@@ -1,0 +1,34 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}lm-single{% endblock %}
+
+{% block content %}
+    {% set is_article = post.type is empty or post.type == 'post' %}
+    <article class="lm-article" lang="{{ post.locale }}" dir="{{ post.dir }}">
+        <header class="lm-pagehead lm-pagehead--article">
+            <div class="lm-wrap lm-pagehead__inner">
+                {% if post.categories %}
+                    <div class="lm-tags">{% for category in post.categories|slice(0, 3) %}<a class="lm-tag" href="{{ category.url }}">{{ category.name }}</a>{% endfor %}</div>
+                {% endif %}
+                <h1 class="lm-pagehead__title">{{ post.title }}</h1>
+                {% include 'partials/meta.twig' with {post: post, show_author: is_article, show_reading: is_article} only %}
+            </div>
+        </header>
+        {% if post.featured_image %}
+            <figure class="lm-wrap lm-article__media">
+                {{ image(post.featured_image, {sizes: '(max-width: 1024px) 100vw, 1024px', priority: true}) }}
+            </figure>
+        {% endif %}
+        {{ hook('before_content', {post: post}) }}
+        <div class="lm-wrap lm-wrap--text lm-prose">
+            {{ post.content|raw }}
+        </div>
+        {{ hook('after_content', {post: post}) }}
+        {% if post.tags %}
+            <footer class="lm-wrap lm-wrap--text lm-article__tags">
+                <span>{{ __('theme.tags') }}</span>
+                {% for tag in post.tags %}<a href="{{ tag.url }}">#{{ tag.name }}</a>{% endfor %}
+            </footer>
+        {% endif %}
+    </article>
+{% endblock %}

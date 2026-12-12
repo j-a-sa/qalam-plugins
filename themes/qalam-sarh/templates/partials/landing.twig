@@ -1,0 +1,7 @@
+<article class="s-landing" lang="{{ page.locale }}" dir="{{ page.dir }}">
+    {{ hook('before_content', {post: page}) }}
+    <div class="s-prose s-prose--full">
+        {{ page.content|raw }}
+    </div>
+    {{ hook('after_content', {post: page}) }}
+</article>

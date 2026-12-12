@@ -1,0 +1,8 @@
+{
+    "fields": [
+        {"key": "notify_email", "type": "email", "label": {"ar": "البريد الافتراضي للتنبيهات", "en": "Default alert email"}, "help": {"ar": "يُستخدم إذا لم يحدد النموذج بريداً خاصاً.", "en": "Used when a form has no email of its own."}, "default": ""},
+        {"key": "min_seconds", "type": "number", "label": {"ar": "أقل مدة لملء النموذج (ثوانٍ)", "en": "Minimum seconds to fill a form"}, "help": {"ar": "الإرسال الأسرع من ذلك يُعامل كرسالة آلية.", "en": "Faster submissions are treated as bots."}, "default": 3},
+        {"key": "per_minute", "type": "number", "label": {"ar": "الحد الأقصى للإرسال في الدقيقة لكل زائر", "en": "Maximum submissions per minute per visitor"}, "default": 5},
+        {"key": "keep_days", "type": "number", "label": {"ar": "حذف الردود الأقدم من (أيام، 0 = أبداً)", "en": "Delete submissions older than (days, 0 = never)"}, "default": 0}
+    ]
+}

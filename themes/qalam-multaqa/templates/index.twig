@@ -1,0 +1,50 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}mq-blog{% endblock %}
+
+{% block content %}
+    {% set first_page = not pagination or pagination.current == 1 %}
+    {% set intro = first_page and not is_posts_page|default(false) %}
+    {% if intro %}
+        {% set mq_menu = menu('primary') %}
+        {% set mq_cta = mq_menu and mq_menu|length > 2 ? mq_menu|last : null %}
+        <section class="mq-hero">
+            <svg class="mq-hero__rings" viewBox="0 0 600 600" aria-hidden="true" focusable="false"><circle cx="300" cy="300" r="92"/><circle cx="300" cy="300" r="152"/><circle class="mq-hero__dash" cx="300" cy="300" r="212"/><circle cx="300" cy="300" r="272"/><circle class="mq-hero__spot" cx="300" cy="88" r="6"/><circle class="mq-hero__spot mq-hero__spot--b" cx="536" cy="436" r="5"/></svg>
+            <div class="mq-wrap mq-hero__inner">
+                <p class="mq-hero__kicker"><span aria-hidden="true"></span>{{ __('theme.hero_kicker') }}</p>
+                <h1 class="mq-hero__title">{{ site.title }}</h1>
+                <p class="mq-hero__tagline">{{ site.tagline ?: __('theme.intro_title') }}</p>
+                <p class="mq-hero__text">{{ __('theme.intro_text') }}</p>
+                <div class="mq-ticket">
+                    <div class="mq-ticket__cell">
+                        <span>{{ __('theme.event_date_label') }}</span>
+                        <strong>{{ __('theme.event_date')|digits }}</strong>
+                    </div>
+                    <div class="mq-ticket__cell">
+                        <span>{{ __('theme.event_place_label') }}</span>
+                        <strong>{{ __('theme.event_place') }}</strong>
+                    </div>
+                    <div class="mq-ticket__cell mq-ticket__cell--cta">
+                        {% if mq_cta %}
+                            <a class="mq-button" href="{{ mq_cta.url }}"{% if mq_cta.target %} target="{{ mq_cta.target }}" rel="noopener"{% endif %}>{{ mq_cta.label }}</a>
+                        {% else %}
+                            <a class="mq-button" href="#mq-sessions">{{ __('theme.see_work') }}</a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% if mq_cta %}<a class="mq-hero__more" href="#mq-sessions">{{ __('theme.see_work') }}<span aria-hidden="true"></span></a>{% endif %}
+            </div>
+        </section>
+    {% else %}
+        {% include 'partials/hero.twig' with {title: is_posts_page|default(false) and page ? page.title : __('theme.latest'), text: __('theme.latest_intro')} %}
+    {% endif %}
+    <section id="mq-sessions" class="mq-wrap mq-section">
+        {% if intro %}
+            <header class="mq-heading">
+                <h2>{{ __('theme.selected_work') }}</h2>
+                <p>{{ __('theme.latest_intro') }}</p>
+            </header>
+        {% endif %}
+        {% include 'partials/grid.twig' %}
+    </section>
+{% endblock %}

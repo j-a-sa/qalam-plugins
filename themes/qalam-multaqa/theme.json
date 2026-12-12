@@ -1,0 +1,57 @@
+{
+    "name": "ملتقى — Multaqa",
+    "slug": "qalam-multaqa",
+    "version": "1.0.0",
+    "requires": {"qalam": ">=1.0.0"},
+    "author": "Jumaat Alamal",
+    "description": "قالب للمؤتمرات والفعاليات: واجهة داكنة بعنوان كبير، تاريخ ومكان الفعالية، جدول الجلسات، المتحدثون، وزر تسجيل.",
+    "parent": null,
+    "supports": [
+        "rtl",
+        "ltr",
+        "menus",
+        "featured-image",
+        "search",
+        "pagination",
+        "full-width"
+    ],
+    "credit_badge": "light",
+    "tokens": {
+        "colors": {
+            "primary": "#FF7A66",
+            "accent": "#5CE1E6",
+            "background": "#120E2A",
+            "surface": "#1C1740",
+            "text": "#F5F3FF",
+            "muted": "#B0A9D6",
+            "border": "#342B66",
+            "footer_bg": "#0B081C",
+            "footer_text": "#C4BEE6"
+        },
+        "fonts": {
+            "body": "IBM Plex Sans Arabic",
+            "heading": "Noto Kufi Arabic"
+        },
+        "layout": {
+            "content_width": "760px",
+            "wide_width": "1240px"
+        }
+    },
+    "customizer": {
+        "colors": [
+            "primary",
+            "accent",
+            "background",
+            "surface",
+            "text",
+            "muted",
+            "border",
+            "footer_bg",
+            "footer_text"
+        ],
+        "fonts": [
+            "body",
+            "heading"
+        ]
+    }
+}

@@ -1,0 +1,28 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}mw-page{% if 'data-qalam-section' in page.content %} mw-page--full{% endif %}{% endblock %}
+
+{% block content %}
+{% if 'data-qalam-section' in page.content %}
+    {% include 'partials/landing.twig' %}
+{% else %}
+    <article class="mw-article" lang="{{ page.locale }}" dir="{{ page.dir }}">
+        {% include 'partials/hero.twig' with {title: page.title, text: page.summary|default(false)} %}
+        {% if page.featured_image %}
+            <figure class="mw-wrap mw-article__media">
+                {{ image(page.featured_image, {sizes: '(max-width: 1024px) 100vw, 1024px', priority: true}) }}
+            </figure>
+        {% endif %}
+        {{ hook('before_content', {post: page}) }}
+        <div class="mw-wrap mw-wrap--text mw-prose">
+            {{ page.content|raw }}
+        </div>
+        {% if children %}
+            <nav class="mw-wrap mw-wrap--text mw-children">
+                <ul>{% for child in children %}<li><a href="{{ child.url }}">{{ child.title }}</a></li>{% endfor %}</ul>
+            </nav>
+        {% endif %}
+        {{ hook('after_content', {post: page}) }}
+    </article>
+{% endif %}
+{% endblock %}

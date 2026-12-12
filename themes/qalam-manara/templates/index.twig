@@ -1,0 +1,47 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}mn-blog{% endblock %}
+
+{% block content %}
+    {% set first_page = not pagination or pagination.current == 1 %}
+    {% set intro = first_page and not is_posts_page|default(false) %}
+    {% if intro %}
+        <section class="mn-hero">
+            <div class="mn-wrap mn-hero__inner">
+                <div class="mn-hero__copy">
+                    <p class="mn-hero__kicker">{{ __('theme.hero_kicker') }}</p>
+                    <h1 class="mn-hero__title">{{ site.title }}</h1>
+                    <p class="mn-hero__text">{{ site.tagline ?: __('theme.hero_text') }}</p>
+                    <a class="mn-button" href="#mn-news">{{ __('theme.hero_button') }}</a>
+                </div>
+                <svg class="mn-hero__art" viewBox="0 0 420 340" aria-hidden="true" focusable="false">
+                    <path class="mn-hero__soft" d="M30 330V180C30 80 210 50 210 14 210 50 390 80 390 180V330"/>
+                    <path class="mn-hero__fill" d="M140 250C140 195 200 180 210 130 220 180 280 195 280 250Z"/>
+                    <path d="M140 250C140 195 200 180 210 130 220 180 280 195 280 250"/>
+                    <path d="M210 130V114M204 106a8 8 0 1 0 12 0"/>
+                    <path d="M120 330V250H300V330"/>
+                    <path d="M188 330V292C188 274 210 262 210 262 210 262 232 274 232 292V330"/>
+                    <path d="M142 308V286a10 10 0 0 1 20 0V308ZM258 308V286a10 10 0 0 1 20 0V308Z"/>
+                    <path d="M308 330V190H332V330M302 190H338M304 182H336M312 182V150H328V182M310 150 320 126 330 150ZM320 126V116M316 110a5 5 0 1 0 8 0"/>
+                    <path class="mn-hero__soft" d="M10 330H410"/>
+                    <circle class="mn-hero__dot" cx="92" cy="170" r="2.5"/>
+                    <circle class="mn-hero__dot" cx="122" cy="118" r="1.8"/>
+                    <circle class="mn-hero__dot" cx="268" cy="96" r="1.8"/>
+                    <circle class="mn-hero__dot" cx="356" cy="214" r="2.5"/>
+                </svg>
+            </div>
+        </section>
+    {% else %}
+        {% include 'partials/hero.twig' with {title: is_posts_page|default(false) and page ? page.title : __('theme.latest'), text: __('theme.latest_intro')} %}
+    {% endif %}
+    <section id="mn-news" class="mn-wrap mn-section">
+        {% if intro %}
+            <header class="mn-heading">
+                <span class="mn-heading__mark" aria-hidden="true"></span>
+                <h2>{{ __('theme.latest') }}</h2>
+                <p>{{ __('theme.latest_intro') }}</p>
+            </header>
+        {% endif %}
+        {% include 'partials/grid.twig' %}
+    </section>
+{% endblock %}

@@ -1,0 +1,10 @@
+<article class="k-card" lang="{{ post.locale }}" dir="{{ post.dir }}">
+    <a class="k-card__media" href="{{ post.url }}" tabindex="-1" aria-hidden="true">
+        {% if post.featured_image %}{{ image(post.featured_image, {size: 'medium', sizes: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px', priority: lead|default(false)}) }}{% endif %}
+    </a>
+    <div class="k-card__body">
+        {% if post.categories %}<a class="k-eyebrow" href="{{ (post.categories|first).url }}">{{ (post.categories|first).name }}</a>{% endif %}
+        <h2 class="k-card__title"><a href="{{ post.url }}">{{ post.title }}</a></h2>
+        {% if post.published_at %}<time class="k-date" datetime="{{ post.published_at }}">{{ post.published_at|qalam_date }}</time>{% endif %}
+    </div>
+</article>

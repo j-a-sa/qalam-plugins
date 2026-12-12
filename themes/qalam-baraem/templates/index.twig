@@ -1,0 +1,70 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}br-blog{% endblock %}
+
+{% block content %}
+    {% set first_page = not pagination or pagination.current == 1 %}
+    {% set intro = first_page and not is_posts_page|default(false) %}
+    {% if intro %}
+        {% set topics = [] %}
+        {% set seen = [] %}
+        {% for post in posts %}{% for category in post.categories %}{% if category.name not in seen and seen|length < 6 %}{% set seen = seen|merge([category.name]) %}{% set topics = topics|merge([category]) %}{% endif %}{% endfor %}{% endfor %}
+        {% set br_menu = menu('primary') %}
+        {% set br_cta = br_menu and br_menu|length > 2 ? br_menu|last : null %}
+        <section class="br-hero">
+            <div class="br-wrap br-hero__inner">
+                <div class="br-hero__copy">
+                    <p class="br-hero__kicker">{{ site.title }}</p>
+                    <h1 class="br-hero__title">{{ site.tagline ?: __('theme.hero_title') }}</h1>
+                    <p class="br-hero__text">{{ __('theme.hero_text') }}</p>
+                    <div class="br-hero__actions">
+                        {% if br_cta %}<a class="br-button" href="{{ br_cta.url }}"{% if br_cta.target %} target="{{ br_cta.target }}" rel="noopener"{% endif %}>{{ br_cta.label }}</a>{% endif %}
+                        <a class="br-button br-button--sun" href="#br-news">{{ __('theme.hero_news') }}</a>
+                    </div>
+                    {% if topics %}
+                        <p class="br-topics__label">{{ __('theme.topics_label') }}</p>
+                        <ul class="br-topics">
+                            {% for category in topics %}<li><a href="{{ category.url }}">{{ category.name }}</a></li>{% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+                <div class="br-hero__art" aria-hidden="true">
+                    <svg class="br-art" viewBox="0 0 480 420" focusable="false">
+                        <ellipse class="br-art__ground" cx="240" cy="378" rx="206" ry="16"/>
+                        <g class="br-art__rays"><path d="M372 24v20M372 148v20M300 96h20M424 96h20M321 45l14 14M409 133l14 14M321 147l14-14M409 59l14-14"/></g>
+                        <circle class="br-art__sun" cx="372" cy="96" r="42"/>
+                        <g class="br-art__cloud"><circle cx="112" cy="124" r="32"/><circle cx="160" cy="106" r="44"/><circle cx="208" cy="130" r="30"/><rect x="80" y="122" width="158" height="42" rx="21"/></g>
+                        <g class="br-art__cloud br-art__cloud--b"><circle cx="396" cy="232" r="18"/><circle cx="422" cy="222" r="24"/><circle cx="446" cy="236" r="16"/><rect x="378" y="230" width="86" height="24" rx="12"/></g>
+                        <rect class="br-art__blue" x="96" y="272" width="98" height="98" rx="20"/>
+                        <circle class="br-art__mark" cx="145" cy="321" r="24"/>
+                        <rect class="br-art__coral" x="202" y="272" width="98" height="98" rx="20"/>
+                        <path class="br-art__mark" d="M251 296l27 46h-54z"/>
+                        <rect class="br-art__green" x="149" y="166" width="98" height="98" rx="20"/>
+                        <rect class="br-art__mark" x="178" y="195" width="40" height="40" rx="9"/>
+                        <g transform="rotate(20 364 300)">
+                            <rect class="br-art__coral" x="344" y="196" width="40" height="30" rx="9"/>
+                            <rect class="br-art__band" x="344" y="218" width="40" height="14"/>
+                            <rect class="br-art__sun" x="344" y="232" width="40" height="112"/>
+                            <path class="br-art__wood" d="M344 344h40l-20 38z"/>
+                            <path class="br-art__lead" d="M357 369h14l-7 13z"/>
+                        </g>
+                        <circle class="br-art__coral" cx="52" cy="238" r="9"/>
+                        <circle class="br-art__green" cx="300" cy="150" r="7"/>
+                        <path class="br-art__plus" d="M60 312v20M50 322h20"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+    {% else %}
+        {% include 'partials/hero.twig' with {title: is_posts_page|default(false) and page ? page.title : __('theme.latest'), text: __('theme.latest_intro')} %}
+    {% endif %}
+    <section id="br-news" class="br-wrap br-section">
+        {% if intro %}
+            <header class="br-heading">
+                <h2>{{ __('theme.latest') }}</h2>
+                <p>{{ __('theme.latest_intro') }}</p>
+            </header>
+        {% endif %}
+        {% include 'partials/grid.twig' %}
+    </section>
+{% endblock %}

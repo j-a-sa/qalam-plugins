@@ -1,0 +1,12 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}mn-404{% endblock %}
+
+{% block content %}
+    <section class="mn-wrap mn-404">
+        <p class="mn-404__code">{{ '404'|digits }}</p>
+        <h1 class="mn-pagehead__title">{{ __('theme.not_found_title') }}</h1>
+        <p class="mn-pagehead__text">{{ __('theme.not_found_text') }}</p>
+        <a class="mn-button" href="{{ site.url }}">{{ __('theme.back_home') }}</a>
+    </section>
+{% endblock %}

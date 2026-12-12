@@ -1,0 +1,52 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}bn-blog{% endblock %}
+
+{% block content %}
+    {% set first_page = not pagination or pagination.current == 1 %}
+    {% set intro = first_page and not is_posts_page|default(false) %}
+    {% if intro %}
+        {% set links = menu('primary') %}
+        {% set quote = links and links|length > 2 ? links|last : null %}
+        <section class="bn-hero">
+            <div class="bn-wrap bn-hero__inner">
+                <div class="bn-hero__copy">
+                    <p class="bn-hero__kicker">{{ site.title }}</p>
+                    <h1 class="bn-hero__title">{{ site.tagline ?: __('theme.hero_title') }}</h1>
+                    <p class="bn-hero__text">{{ __('theme.hero_text') }}</p>
+                    <div class="bn-hero__actions">
+                        {% if quote %}<a class="bn-button" href="{{ quote.url }}"{% if quote.target %} target="{{ quote.target }}" rel="noopener"{% endif %}>{{ quote.label }}</a>{% endif %}
+                        <a class="bn-button{% if quote %} bn-button--line{% endif %}" href="#bn-news">{{ __('theme.hero_button') }}</a>
+                    </div>
+                </div>
+                <svg class="bn-hero__art" viewBox="0 0 460 380" aria-hidden="true" focusable="false">
+                    <path class="bn-hero__dim" d="M150 360 180 330 150 300 180 270 150 240 180 210 150 180 180 150 150 120 180 90"/>
+                    <path d="M150 360V90M180 360V90"/>
+                    <path d="M150 90 165 40 180 90"/>
+                    <path class="bn-hero__dim" d="M165 40 420 90M165 40 60 90"/>
+                    <path d="M60 90H420"/>
+                    <path class="bn-hero__dim" d="M180 90 204 74 228 90 252 74 276 90 300 74 324 90 348 74 372 90 396 74 420 90M204 74H396"/>
+                    <path class="bn-hero__load" d="M64 90H104V118H64Z"/>
+                    <path class="bn-hero__hi" d="M184 98H214V126H184Z"/>
+                    <path d="M340 90V202"/>
+                    <path class="bn-hero__hi" d="M330 202H350V214H330ZM340 214V226M340 226 308 242M340 226 372 242"/>
+                    <path class="bn-hero__load" d="M300 242H380V256H300Z"/>
+                    <path d="M270 360V290H410V360M270 325H410M317 290V360M363 290V360"/>
+                    <path class="bn-hero__dash" d="M270 276H410M270 270V282M410 270V282"/>
+                    <path d="M30 360H440"/>
+                </svg>
+            </div>
+        </section>
+    {% else %}
+        {% include 'partials/hero.twig' with {title: is_posts_page|default(false) and page ? page.title : __('theme.latest'), text: __('theme.latest_intro')} %}
+    {% endif %}
+    <section id="bn-news" class="bn-wrap bn-section">
+        {% if intro %}
+            <header class="bn-heading">
+                <h2>{{ __('theme.latest') }}</h2>
+                <p>{{ __('theme.latest_intro') }}</p>
+            </header>
+        {% endif %}
+        {% include 'partials/grid.twig' %}
+    </section>
+{% endblock %}

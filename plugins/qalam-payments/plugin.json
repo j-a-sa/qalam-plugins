@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "الدفع الإلكتروني", "en": "Qalam Payments"},
+    "slug": "qalam-payments",
+    "version": "1.0.0",
+    "description": {
+        "ar": "الدفع بالبطاقة (مدى وفيزا وماستركارد) في متجر قلم عبر ميسر أو هايبر باي أو تاب أو جيديا. يُؤكَّد كل دفع من بوابة الدفع نفسها قبل أن يُعلَّم الطلب مدفوعاً.",
+        "en": "Card payments (mada, Visa, Mastercard) for Qalam Store through Moyasar, HyperPay, Tap or Geidea. Every payment is confirmed with the gateway itself before the order is marked paid."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamPayments\\Plugin",
+    "namespace": "QalamPayments\\",
+    "permissions": ["db", "http-outbound", "cron"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0", "plugins": ["qalam-store:>=1.0.0"]}
+}

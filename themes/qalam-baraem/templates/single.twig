@@ -1,0 +1,34 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}br-single{% endblock %}
+
+{% block content %}
+    {% set is_article = post.type is empty or post.type == 'post' %}
+    <article class="br-article" lang="{{ post.locale }}" dir="{{ post.dir }}">
+        <header class="br-pagehead br-pagehead--article">
+            <div class="br-wrap br-pagehead__inner">
+                {% if post.categories %}
+                    <div class="br-tags">{% for category in post.categories|slice(0, 3) %}<a class="br-tag" href="{{ category.url }}">{{ category.name }}</a>{% endfor %}</div>
+                {% endif %}
+                <h1 class="br-pagehead__title">{{ post.title }}</h1>
+                {% include 'partials/meta.twig' with {post: post, show_author: is_article, show_reading: is_article} only %}
+            </div>
+        </header>
+        {% if post.featured_image %}
+            <figure class="br-wrap br-article__media">
+                {{ image(post.featured_image, {sizes: '(max-width: 1024px) 100vw, 1024px', priority: true}) }}
+            </figure>
+        {% endif %}
+        {{ hook('before_content', {post: post}) }}
+        <div class="br-wrap br-wrap--text br-prose">
+            {{ post.content|raw }}
+        </div>
+        {{ hook('after_content', {post: post}) }}
+        {% if post.tags %}
+            <footer class="br-wrap br-wrap--text br-article__tags">
+                <span>{{ __('theme.tags') }}</span>
+                {% for tag in post.tags %}<a href="{{ tag.url }}">#{{ tag.name }}</a>{% endfor %}
+            </footer>
+        {% endif %}
+    </article>
+{% endblock %}

@@ -1,0 +1,21 @@
+<footer class="s-footer">
+    <div class="s-wrap s-footer__top">
+        <div class="s-footer__brand">
+            <a class="s-footer__name" href="{{ site.url }}">{{ site.title }}</a>
+            {% if site.tagline %}<p>{{ site.tagline }}</p>{% endif %}
+        </div>
+        {% set items = menu('footer') %}
+        {% if items %}
+            <ul class="s-footer__menu">
+                {% for item in items %}
+                    <li><a href="{{ item.url }}"{% if item.target %} target="{{ item.target }}" rel="noopener"{% endif %}>{{ item.label }}</a></li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    <div class="s-wrap s-footer__hook">{{ hook('footer') }}</div>
+    <div class="s-wrap s-footer__bottom">
+        <p class="s-footer__copy">{% if site.footer %}{{ site.footer|nl2br }}{% else %}© {{ year|digits }} {{ site.title }}{% endif %}</p>
+        <div class="s-footer__credit">{{ qalam_credit() }}</div>
+    </div>
+</footer>

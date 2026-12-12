@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "المعارض والوسائط", "en": "Qalam Gallery"},
+    "slug": "qalam-gallery",
+    "version": "1.0.0",
+    "description": {
+        "ar": "معارض صور مع عارض مكبّر، وشرائح متحركة، ومقارنة قبل وبعد، وفيديو يوتيوب وفيميو خفيف التحميل.",
+        "en": "Image galleries with a lightbox, sliders, before/after comparisons and lightweight YouTube and Vimeo video."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamGallery\\Plugin",
+    "namespace": "QalamGallery\\",
+    "permissions": ["db", "filesystem", "admin-pages"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

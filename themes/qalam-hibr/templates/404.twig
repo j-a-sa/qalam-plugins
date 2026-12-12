@@ -1,0 +1,12 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}hb-404{% endblock %}
+
+{% block content %}
+    <section class="hb-wrap hb-wrap--text hb-404__inner">
+        <p class="hb-404__code">{{ '404'|digits }}</p>
+        <h1 class="hb-pagehead__title">{{ __('theme.not_found_title') }}</h1>
+        <p class="hb-pagehead__text">{{ __('theme.not_found_text') }}</p>
+        <a class="hb-button" href="{{ site.url }}">{{ __('theme.back_home') }}</a>
+    </section>
+{% endblock %}

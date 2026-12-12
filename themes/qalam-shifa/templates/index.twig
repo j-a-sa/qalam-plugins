@@ -1,0 +1,44 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}sf-blog{% endblock %}
+
+{% block content %}
+    {% set first_page = not pagination or pagination.current == 1 %}
+    {% set intro = first_page and not is_posts_page|default(false) %}
+    {% if intro %}
+        <section class="sf-hero">
+            <div class="sf-wrap sf-hero__inner">
+                <div class="sf-hero__copy">
+                    <p class="sf-hero__kicker"><span aria-hidden="true"></span>{{ site.title }}</p>
+                    <h1 class="sf-hero__title">{{ site.tagline ?: __('theme.hero_title') }}</h1>
+                    <p class="sf-hero__text">{{ __('theme.hero_text') }}</p>
+                    <div class="sf-hero__actions">
+                        <a class="sf-button" href="#sf-news">{{ __('theme.hero_button') }}</a>
+                        <form class="sf-search" action="{{ url('search') }}" method="get" role="search">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                            <input type="search" name="q" placeholder="{{ __('theme.search_placeholder') }}" aria-label="{{ __('theme.search') }}">
+                        </form>
+                    </div>
+                </div>
+                <div class="sf-hero__art" aria-hidden="true">
+                    <span class="sf-hero__ring"></span>
+                    <span class="sf-hero__cross"></span>
+                    <svg class="sf-hero__pulse" viewBox="0 0 300 80"><path d="M0 40h90l14-26 20 52 18-40 12 14h146"/></svg>
+                    <span class="sf-hero__bubble sf-hero__bubble--a"></span>
+                    <span class="sf-hero__bubble sf-hero__bubble--b"></span>
+                </div>
+            </div>
+        </section>
+    {% else %}
+        {% include 'partials/hero.twig' with {title: is_posts_page|default(false) and page ? page.title : __('theme.latest'), text: __('theme.latest_intro')} %}
+    {% endif %}
+    <section id="sf-news" class="sf-wrap sf-section">
+        {% if intro %}
+            <header class="sf-heading">
+                <h2>{{ __('theme.latest') }}</h2>
+                <p>{{ __('theme.latest_intro') }}</p>
+            </header>
+        {% endif %}
+        {% include 'partials/grid.twig' %}
+    </section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{
+    "fields": [
+        {"key": "city", "type": "select", "label": {"ar": "المدينة الافتراضية", "en": "Default city"}, "options": {"riyadh": "الرياض", "jeddah": "جدة", "makkah": "مكة المكرمة", "madinah": "المدينة المنورة", "dammam": "الدمام", "khobar": "الخبر", "ahsa": "الأحساء", "taif": "الطائف", "abha": "أبها", "khamis": "خميس مشيط", "tabuk": "تبوك", "buraidah": "بريدة", "hail": "حائل", "jazan": "جازان", "najran": "نجران", "yanbu": "ينبع", "jubail": "الجبيل", "arar": "عرعر", "sakaka": "سكاكا", "baha": "الباحة"}, "default": "riyadh"},
+        {"key": "footer_bar", "type": "toggle", "label": {"ar": "شريط مواقيت في تذييل كل الصفحات", "en": "Prayer times bar in every page footer"}, "default": false},
+        {"key": "numerals", "type": "select", "label": {"ar": "الأرقام", "en": "Numerals"}, "options": {"site": "حسب إعدادات الموقع / Site setting", "arabic": "عربية ١٢٣ / Arabic", "western": "لاتينية 123 / Western"}, "default": "site"},
+        {"key": "offset_fajr", "type": "number", "label": {"ar": "تعديل الفجر (دقائق)", "en": "Fajr adjustment (minutes)"}, "default": 0},
+        {"key": "offset_dhuhr", "type": "number", "label": {"ar": "تعديل الظهر (دقائق)", "en": "Dhuhr adjustment (minutes)"}, "default": 0},
+        {"key": "offset_asr", "type": "number", "label": {"ar": "تعديل العصر (دقائق)", "en": "Asr adjustment (minutes)"}, "default": 0},
+        {"key": "offset_maghrib", "type": "number", "label": {"ar": "تعديل المغرب (دقائق)", "en": "Maghrib adjustment (minutes)"}, "default": 0},
+        {"key": "offset_isha", "type": "number", "label": {"ar": "تعديل العشاء (دقائق)", "en": "Isha adjustment (minutes)"}, "default": 0}
+    ]
+}

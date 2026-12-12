@@ -1,0 +1,10 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}w-blog{% endblock %}
+
+{% block content %}
+    {% include 'partials/hero.twig' with {title: is_posts_page|default(false) and page ? page.title : __('theme.latest'), text: __('theme.latest_intro')} %}
+    <section class="w-wrap w-section">
+        {% include 'partials/grid.twig' %}
+    </section>
+{% endblock %}

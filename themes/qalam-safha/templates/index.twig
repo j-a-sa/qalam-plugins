@@ -1,0 +1,56 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}sh-blog{% endblock %}
+
+{% block content %}
+    {% set first_page = not pagination or pagination.current == 1 %}
+    {% set intro = first_page and not is_posts_page|default(false) %}
+    {% if intro %}
+        {% set sh_items = menu('primary') %}
+        <section class="sh-hero">
+            <svg class="sh-hero__shapes" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                <g class="sh-hero__float">
+                    <circle class="sh-hero__shape--a" cx="130" cy="130" r="74"/>
+                    <path class="sh-hero__shape--d" d="M318 66v40M298 86h40"/>
+                    <rect class="sh-hero__shape--a" x="985" y="405" width="124" height="124" rx="30" transform="rotate(18 1047 467)"/>
+                    <path class="sh-hero__shape--e" d="M238 420l46 78h-92z"/>
+                </g>
+                <g class="sh-hero__float sh-hero__float--slow">
+                    <circle class="sh-hero__shape--b" cx="1070" cy="130" r="86"/>
+                    <path class="sh-hero__shape--c" d="M70 520q28-38 56 0t56 0 56 0 56 0"/>
+                    <path class="sh-hero__shape--d" d="M900 520v34M883 537h34"/>
+                    <circle class="sh-hero__shape--e" cx="880" cy="76" r="12"/>
+                    <circle class="sh-hero__shape--a" cx="60" cy="330" r="16"/>
+                </g>
+            </svg>
+            <div class="sh-wrap sh-hero__inner">
+                <p class="sh-hero__kicker">{{ site.title }}</p>
+                <h1 class="sh-hero__title">{{ __('theme.hero_title') }}</h1>
+                <p class="sh-hero__text">{{ site.tagline ?: __('theme.hero_text') }}</p>
+                <div class="sh-hero__actions">
+                    {% if sh_items|length > 0 %}
+                        {% set sh_cta = sh_items|last %}
+                        <a class="sh-button" href="{{ sh_cta.url }}"{% if sh_cta.target %} target="{{ sh_cta.target }}" rel="noopener"{% endif %}>{{ sh_cta.label }}</a>
+                    {% endif %}
+                    <a class="sh-button{% if sh_items|length > 0 %} sh-button--ghost{% endif %}" href="#sh-news">{{ __('theme.hero_button') }}</a>
+                </div>
+                <ul class="sh-hero__points">
+                    <li>{{ __('theme.hero_point_1') }}</li>
+                    <li>{{ __('theme.hero_point_2') }}</li>
+                    <li>{{ __('theme.hero_point_3') }}</li>
+                </ul>
+            </div>
+        </section>
+    {% else %}
+        {% include 'partials/hero.twig' with {title: is_posts_page|default(false) and page ? page.title : __('theme.latest'), text: __('theme.latest_intro')} %}
+    {% endif %}
+    <section id="sh-news" class="sh-wrap sh-section">
+        {% if intro %}
+            <header class="sh-heading">
+                <h2>{{ __('theme.latest') }}</h2>
+                <p>{{ __('theme.latest_intro') }}</p>
+            </header>
+        {% endif %}
+        {% include 'partials/grid.twig' %}
+    </section>
+{% endblock %}

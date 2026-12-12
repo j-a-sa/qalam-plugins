@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "نماذج قلم", "en": "Qalam Forms"},
+    "slug": "qalam-forms",
+    "version": "1.0.0",
+    "description": {
+        "ar": "منشئ نماذج تواصل مع حفظ الردود وتنبيهات البريد والحماية من الرسائل المزعجة.",
+        "en": "Form builder with saved submissions, email alerts and spam protection."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamForms\\Plugin",
+    "namespace": "QalamForms\\",
+    "permissions": ["db", "http-outbound", "filesystem", "mail", "admin-pages", "cron"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

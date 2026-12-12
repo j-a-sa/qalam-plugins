@@ -1,0 +1,36 @@
+{
+    "name": "سوق — Souq",
+    "slug": "qalam-souq",
+    "version": "1.0.0",
+    "requires": {"qalam": ">=1.0.0"},
+    "author": "Jumaat Alamal",
+    "description": "قالب متاجر وعلامات تجارية: هيدر بالشعار في المنتصف، شريط إعلان، صور كبيرة، وتصميم أنيق لصفحات المتجر والمنتجات.",
+    "parent": null,
+    "supports": ["rtl", "ltr", "menus", "featured-image", "search", "dark-mode", "pagination", "full-width", "store"],
+    "credit_badge": "dark",
+    "tokens": {
+        "colors": {
+            "primary": "#121212",
+            "accent": "#B4532A",
+            "background": "#ffffff",
+            "surface": "#F5F3EF",
+            "text": "#121212",
+            "muted": "#6E6A64",
+            "border": "#E7E3DC",
+            "footer_bg": "#F5F3EF",
+            "footer_text": "#121212"
+        },
+        "fonts": {
+            "body": "Almarai",
+            "heading": "Almarai"
+        },
+        "layout": {
+            "content_width": "720px",
+            "wide_width": "1320px"
+        }
+    },
+    "customizer": {
+        "colors": ["primary", "accent", "background", "surface", "text", "muted", "border", "footer_bg", "footer_text"],
+        "fonts": ["body", "heading"]
+    }
+}

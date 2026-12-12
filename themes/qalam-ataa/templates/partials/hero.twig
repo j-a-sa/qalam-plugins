@@ -1,0 +1,7 @@
+<section class="at-pagehead">
+    <div class="at-wrap at-pagehead__inner">
+        {% if kicker|default(false) %}<p class="at-pagehead__kicker">{{ kicker }}</p>{% endif %}
+        <h1 class="at-pagehead__title">{{ title }}</h1>
+        {% if text|default(false) %}<p class="at-pagehead__text">{{ text }}</p>{% endif %}
+    </div>
+</section>

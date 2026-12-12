@@ -1,0 +1,8 @@
+<input type="hidden" name="_t" value="{{ form.token }}">
+<div class="qb-hp" aria-hidden="true"><label>Website <input type="text" name="_website" tabindex="-1" autocomplete="off"></label></div>
+<div><label for="qb-name">{{ labels.name }}</label><input id="qb-name" class="qb-input" name="name" required maxlength="120" autocomplete="name"></div>
+<div><label for="qb-phone">{{ labels.phone }}</label><input id="qb-phone" class="qb-input" name="phone" required inputmode="tel" maxlength="20" autocomplete="tel" dir="ltr" placeholder="05xxxxxxxx"></div>
+<div><label for="qb-email">{{ labels.email }}{% if not form.require_email %} <small style="font-weight:400;opacity:.7">({{ labels.optional }})</small>{% endif %}</label><input id="qb-email" class="qb-input" name="email" type="email" maxlength="160" autocomplete="email" dir="ltr"{% if form.require_email %} required{% endif %}></div>
+<div><label for="qb-notes">{{ labels.notes }} <small style="font-weight:400;opacity:.7">({{ labels.optional }})</small></label><textarea id="qb-notes" class="qb-input" name="notes" rows="2" maxlength="1000"></textarea></div>
+{{ form.captcha|raw }}
+<div class="qb-note qb-error" data-qb-error hidden role="alert"></div>

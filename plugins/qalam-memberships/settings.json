@@ -1,0 +1,11 @@
+{
+    "fields": [
+        {"key": "base", "type": "text", "label": {"ar": "رابط صفحات الأعضاء", "en": "Members path"}, "default": "members"},
+        {"key": "registration", "type": "toggle", "label": {"ar": "السماح بالتسجيل", "en": "Allow sign-ups"}, "default": true},
+        {"key": "verify_email", "type": "toggle", "label": {"ar": "تأكيد البريد قبل الدخول", "en": "Confirm the email before signing in"}, "help": {"ar": "يصل العضو الجديد رابط تأكيد صالح 48 ساعة، ولا يدخل حتى يضغطه. هذا يمنع أن يسجّل أحد ببريد غيره. من يدخل بحساب Google أو Microsoft أو Apple لا يحتاجه. يبدأ العمل فقط بعد أن يستطيع الموقع إرسال البريد: رسالة تجربة من «صحة الموقع» أو إعداد SMTP.", "en": "New members get a confirmation link valid for 48 hours and cannot sign in until they use it, so nobody can sign up with someone else's email. Sign-ins with Google, Microsoft or Apple skip it. It starts only once the site can send email: a test email sent from Site health, or SMTP set up."}, "default": true},
+        {"key": "payment_instructions", "type": "textarea", "label": {"ar": "تعليمات الدفع للخطط المدفوعة", "en": "Payment instructions for paid plans"}, "help": {"ar": "تظهر للعضو بعد اختيار خطة مدفوعة، مثل بيانات التحويل البنكي. تُفعّل العضوية يدوياً بعد الدفع.", "en": "Shown after choosing a paid plan, e.g. bank transfer details. Activate the membership manually once paid."}, "default": ""},
+        {"key": "teaser_words", "type": "number", "label": {"ar": "عدد كلمات المعاينة للمحتوى الخاص", "en": "Preview words for members-only posts"}, "default": 60},
+        {"key": "header_link", "type": "toggle", "label": {"ar": "رابط الدخول في رأس الموقع", "en": "Sign-in link in the header"}, "default": true},
+        {"key": "notify_email", "type": "email", "label": {"ar": "بريد تنبيهات الأعضاء الجدد", "en": "New member alert email"}, "default": ""}
+    ]
+}

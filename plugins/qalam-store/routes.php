@@ -1,0 +1,30 @@
+<?php
+
+use App\Plugins\PluginManager;
+use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
+use Illuminate\Support\Facades\Route;
+use QalamStore\Http\StoreController;
+
+$base = app(PluginManager::class)->instance('qalam-store')?->base() ?? 'store';
+
+Route::withoutMiddleware('web')->middleware('frontend')->prefix($base)->group(function () {
+    Route::get('/', [StoreController::class, 'index'])->name('qalam-store.index');
+    Route::get('/cart', [StoreController::class, 'cart'])->name('qalam-store.cart');
+    Route::get('/wishlist', [StoreController::class, 'wishlist'])->name('qalam-store.wishlist');
+    Route::get('/order/{number}', [StoreController::class, 'order'])->where('number', 'QS-\d{4}-\d+')->name('qalam-store.order');
+    Route::get('/order/{number}/download/{item}', [\QalamStore\Http\CustomerController::class, 'download'])->where('number', 'QS-\d{4}-\d+')->whereNumber('item')->name('qalam-store.download');
+    Route::get('/subscription/{id}', [\QalamStore\Http\CustomerController::class, 'subscription'])->whereNumber('id')->name('qalam-store.subscription');
+    Route::get('/{slug}', [StoreController::class, 'product'])->where('slug', '[^/]+')->name('qalam-store.product');
+});
+
+Route::withoutMiddleware(['web', ValidateCsrfToken::class])->prefix($base)->group(function () {
+    Route::post('/quote', [StoreController::class, 'quote'])->middleware('throttle:60,1,qalam-store-quote')->name('qalam-store.quote');
+    Route::post('/wishlist/items', [StoreController::class, 'wishlistItems'])->middleware('throttle:60,1,qalam-store-wishlist')->name('qalam-store.wishlist-items');
+    Route::post('/checkout', [StoreController::class, 'checkout'])->name('qalam-store.checkout');
+    Route::post('/review', [\QalamStore\Http\CustomerController::class, 'review'])->middleware('throttle:10,1,qalam-store-review')->name('qalam-store.review');
+    Route::post('/subscription/cancel', [\QalamStore\Http\CustomerController::class, 'cancelSubscription'])->middleware('throttle:10,1,qalam-store-subscription')->name('qalam-store.subscription-cancel');
+    Route::post('/subscription/card', [\QalamStore\Http\CustomerController::class, 'removeCard'])->middleware('throttle:10,1,qalam-store-subscription')->name('qalam-store.subscription-card');
+    Route::post('/subscription/pay', [\QalamStore\Http\CustomerController::class, 'payRenewal'])->middleware('throttle:10,1,qalam-store-subscription')->name('qalam-store.subscription-pay');
+});
+
+Route::get('/qalam-store/shipments/{order}/label', \QalamStore\Shipping\LabelController::class)->whereNumber('order')->middleware('throttle:30,1,qalam-store-label')->name('qalam-store.shipment-label');

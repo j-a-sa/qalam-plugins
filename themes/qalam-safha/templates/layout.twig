@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="{{ locale }}" dir="{{ dir }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% if theme.tokens.options.dark_mode ?? true %}<script nonce="{{ csp_nonce() }}">try{var m=localStorage.getItem('qalam-mode');if(m==='dark'||(!m&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-mode','dark')}catch(e){}</script>{% endif %}
+{{ qalam_head() }}
+{{ stylesheet('style.css') }}
+{{ hook('head') }}
+</head>
+<body class="sh-body {% block body_class %}{% endblock %}">
+<a class="sh-skip" href="#sh-main">{{ __('theme.skip') }}</a>
+{% apply region('header') %}{% include 'partials/header.twig' %}{% endapply %}
+<main id="sh-main" class="sh-main">
+{{ hook('before_main') }}
+{% block content %}{% endblock %}
+{{ hook('after_main') }}
+</main>
+{% apply region('footer') %}{% include 'partials/footer.twig' %}{% endapply %}
+<script nonce="{{ csp_nonce() }}">
+(function () {
+    var header = document.querySelector('.sh-header');
+    if (header) {
+        var tick = function () { header.classList.toggle('is-scrolled', scrollY > 8); };
+        addEventListener('scroll', tick, { passive: true }); tick();
+    }
+    // Mobile menu: a real button (aria-expanded) drives the no-JS checkbox, which stays the CSS state.
+    var toggle = document.getElementById('sh-nav-toggle'), button = document.getElementById('sh-nav-open'), nav = document.getElementById('sh-nav');
+    if (toggle && button && nav) {
+        var root = document.documentElement, body = document.body, label = document.querySelector('label[for="sh-nav-toggle"]'), y = 0, locked = false;
+        button.hidden = false;
+        if (label) label.hidden = true;
+        toggle.tabIndex = -1;
+        toggle.setAttribute('aria-hidden', 'true');
+        // Lock the page behind the open panel (position:fixed also stops iOS Safari scrolling it) and restore the scroll on close.
+        var lock = function (on) {
+            if (on === locked) return;
+            locked = on;
+            if (on) { y = scrollY; body.style.top = -y + 'px'; body.classList.add('sh-locked'); return; }
+            body.classList.remove('sh-locked'); body.style.top = '';
+            var smooth = root.style.scrollBehavior; root.style.scrollBehavior = 'auto'; scrollTo(0, y); root.style.scrollBehavior = smooth;
+        };
+        var set = function (open) { toggle.checked = open; button.setAttribute('aria-expanded', open ? 'true' : 'false'); lock(open); };
+        var close = function () { set(false); };
+        button.addEventListener('click', function () { set(!toggle.checked); });
+        toggle.addEventListener('change', function () { set(toggle.checked); });
+        addEventListener('keydown', function (e) { if (e.key === 'Escape' && toggle.checked) { close(); button.focus(); } });
+        nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+        nav.querySelectorAll('form').forEach(function (f) { f.addEventListener('submit', close); });
+        // Back/forward and reload can restore the menu open (a white panel over the page): always start closed.
+        addEventListener('pageshow', close);
+        addEventListener('pagehide', close);
+        var wide = matchMedia('(min-width:1081px)');
+        if (wide.addEventListener) wide.addEventListener('change', function (e) { if (e.matches) close(); });
+    }
+})();
+</script>
+{{ hook('body_end') }}
+<script nonce="{{ csp_nonce() }}">
+(function () {
+    var root = document.documentElement;
+    document.querySelectorAll('[data-qalam-mode]').forEach(function (btn) {
+        var sync = function () { btn.setAttribute('aria-pressed', root.getAttribute('data-mode') === 'dark' ? 'true' : 'false'); };
+        sync();
+        btn.addEventListener('click', function () {
+            var dark = root.getAttribute('data-mode') !== 'dark';
+            if (dark) root.setAttribute('data-mode', 'dark'); else root.removeAttribute('data-mode');
+            try { localStorage.setItem('qalam-mode', dark ? 'dark' : 'light'); } catch (e) {}
+            sync();
+        });
+    });
+})();
+</script>
+</body>
+</html>

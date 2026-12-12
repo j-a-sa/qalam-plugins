@@ -1,0 +1,10 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}mn-archive mn-archive--{{ archive.type }}{% endblock %}
+
+{% block content %}
+    {% include 'partials/hero.twig' with {kicker: archive.label ?? (archive.type == 'tag' ? __('theme.tag') : __('theme.category')), title: archive.name, text: archive.description} %}
+    <section class="mn-wrap mn-section">
+        {% include 'partials/grid.twig' %}
+    </section>
+{% endblock %}

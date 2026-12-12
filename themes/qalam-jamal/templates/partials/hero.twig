@@ -1,0 +1,7 @@
+<section class="jm-pagehead">
+    <div class="jm-wrap jm-pagehead__inner">
+        {% if kicker|default(false) %}<p class="jm-pagehead__kicker">{{ kicker }}</p>{% endif %}
+        <h1 class="jm-pagehead__title">{{ title }}</h1>
+        {% if text|default(false) %}<p class="jm-pagehead__text">{{ text }}</p>{% endif %}
+    </div>
+</section>

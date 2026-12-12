@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "الإعلانات المباشرة", "en": "Qalam Ads"},
+    "slug": "qalam-ads",
+    "version": "1.0.0",
+    "description": {
+        "ar": "بنرات إعلانية مباشرة في أماكن محددة مع التدوير والجدولة وإحصاءات الظهور والنقرات، وجوجل أدسنس (إعلانات تلقائية ووحدات وملف ads.txt) في إضافة واحدة، وتعمل مع التخزين المؤقت.",
+        "en": "Direct banner ads in chosen spots with rotation, scheduling and impression and click stats, plus Google AdSense (Auto ads, units, ads.txt) in one plugin, compatible with page caching."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamAds\\Plugin",
+    "namespace": "QalamAds\\",
+    "permissions": ["db", "filesystem", "admin-pages"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

@@ -1,0 +1,36 @@
+{
+    "name": "صحيفة — Sahifa",
+    "slug": "qalam-sahifa",
+    "version": "1.0.0",
+    "requires": {"qalam": ">=1.0.0"},
+    "author": "Jumaat Alamal",
+    "description": "قالب أخبار ومجلات: شريط عاجل، واجهة رئيسية بأبرز الأخبار، أقسام حسب التصنيف، ووضع ليلي.",
+    "parent": null,
+    "supports": ["rtl", "ltr", "menus", "featured-image", "search", "pagination", "dark-mode"],
+    "credit_badge": "light",
+    "tokens": {
+        "colors": {
+            "primary": "#C8102E",
+            "accent": "#0B1F3A",
+            "background": "#ffffff",
+            "surface": "#ffffff",
+            "text": "#111317",
+            "muted": "#5f6470",
+            "border": "#e7e8ec",
+            "footer_bg": "#0B1F3A",
+            "footer_text": "#d6dbe4"
+        },
+        "fonts": {
+            "body": "IBM Plex Sans Arabic",
+            "heading": "Noto Kufi Arabic"
+        },
+        "layout": {
+            "content_width": "760px",
+            "wide_width": "1280px"
+        }
+    },
+    "customizer": {
+        "colors": ["primary", "accent", "background", "surface", "text", "muted", "border", "footer_bg", "footer_text"],
+        "fonts": ["body", "heading"]
+    }
+}

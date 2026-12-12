@@ -1,0 +1,15 @@
+{
+    "name": {"ar": "عروض الأسعار", "en": "Qalam Quotations"},
+    "slug": "qalam-quotations",
+    "version": "1.0.0",
+    "description": {
+        "ar": "إنشاء عروض أسعار ثنائية اللغة (عربي وإنجليزي) في صفحة واحدة، قابلة للطباعة والتنزيل PDF والإرسال بالبريد، مع كتالوج منتجات وضريبة القيمة المضافة والمبلغ كتابةً. لمن لديه صلاحية المبيعات (المدير افتراضياً). عرض السعر ليس فاتورة ضريبية.",
+        "en": "Bilingual Arabic and English price quotations on one page, printable, downloadable as PDF and sent by email, with a product catalogue, VAT and the amount in words. For people with the sales permission (admins by default). A quotation is not a tax invoice."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamQuotations\\Plugin",
+    "namespace": "QalamQuotations\\",
+    "settings_page": "QalamQuotations\\Filament\\SettingsPage",
+    "permissions": ["db", "filesystem", "mail", "admin-pages", "cron"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0", "plugins": ["qalam-saudi-business:>=1.0.0"]}
+}

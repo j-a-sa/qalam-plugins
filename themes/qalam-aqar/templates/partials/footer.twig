@@ -1,0 +1,33 @@
+<footer class="aq-footer">
+    <div class="aq-wrap aq-footer__grid">
+        <div class="aq-footer__about">
+            <a class="aq-footer__brand" href="{{ site.url }}">
+                {# The footer is dark (footer_bg): use a light logo when one is provided, otherwise render the
+                   regular logo white (footer_logo "auto"), keep it as is ("original") or show the title ("text"). #}
+                {% set footer_logo = theme.tokens.options.footer_logo ?? 'auto' %}
+                {% set light_logo = site.logo_light ?? null %}
+                {% if footer_logo != 'text' and (light_logo or site.logo) %}
+                    <img class="aq-footer__logo{% if not light_logo and footer_logo != 'original' %} aq-footer__logo--invert{% endif %}" src="{{ light_logo ?: site.logo }}" alt="{{ site.title }}">
+                {% else %}{{ site.title }}{% endif %}
+            </a>
+            {% if site.tagline %}<p>{{ site.tagline }}</p>{% endif %}
+        </div>
+        {% set items = menu('footer') %}
+        {% if items %}
+            <nav class="aq-footer__col" aria-label="{{ __('theme.quick_links') }}">
+                <h2>{{ __('theme.quick_links') }}</h2>
+                <ul>
+                    {% for item in items %}
+                        <li><a href="{{ item.url }}"{% if item.target %} target="{{ item.target }}" rel="noopener"{% endif %}>{{ item.label }}</a></li>
+                    {% endfor %}
+                </ul>
+            </nav>
+        {% endif %}
+        <div class="aq-footer__col aq-footer__hook">{{ hook('footer') }}</div>
+    </div>
+    <div class="aq-wrap aq-footer__bottom">
+        <p>{% if site.footer %}{{ site.footer|nl2br }}{% else %}© {{ year|digits }} {{ site.title }}{% endif %}</p>
+        <a class="aq-footer__top" href="#aq-main">{{ __('theme.back_to_top') }}</a>
+        <div class="aq-footer__credit">{{ qalam_credit() }}</div>
+    </div>
+</footer>

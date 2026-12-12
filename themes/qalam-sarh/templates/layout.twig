@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="{{ locale }}" dir="{{ dir }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% if theme.tokens.options.dark_mode ?? true %}<script nonce="{{ csp_nonce() }}">try{var m=localStorage.getItem('qalam-mode');if(m==='dark'||(!m&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-mode','dark')}catch(e){}</script>{% endif %}
+{{ qalam_head() }}
+{{ stylesheet('style.css') }}
+{{ hook('head') }}
+</head>
+{% set overlay_flag %}{% block overlay %}{% endblock %}{% endset %}
+{% set overlay = (theme.tokens.options.header_style ?? 'overlay') == 'overlay' and overlay_flag|trim == '1' %}
+<body class="s-body{% if overlay %} s-overlay{% endif %} {% block body_class %}{% endblock %}">
+<a class="s-skip" href="#s-main">{{ __('theme.skip') }}</a>
+{% apply region('header') %}{% include 'partials/header.twig' %}{% endapply %}
+<main id="s-main" class="s-main">
+{{ hook('before_main') }}
+{% block content %}{% endblock %}
+{{ hook('after_main') }}
+</main>
+{% apply region('footer') %}{% include 'partials/footer.twig' %}{% endapply %}
+<script nonce="{{ csp_nonce() }}">
+(function () {
+    var root = document.documentElement, body = document.body;
+    root.classList.add('s-js');
+    var header = document.querySelector('.s-header');
+    if (header) {
+        var tick = function () { header.classList.toggle('is-scrolled', scrollY > 8); };
+        addEventListener('scroll', tick, { passive: true }); tick();
+    }
+    var search = document.querySelector('.s-search'), searchButton = document.querySelector('.s-search__toggle');
+    if (search && searchButton) {
+        var input = search.querySelector('input');
+        searchButton.hidden = false;
+        var openSearch = function (on) {
+            search.classList.toggle('is-open', on);
+            searchButton.setAttribute('aria-expanded', on ? 'true' : 'false');
+            if (on && input) setTimeout(function () { input.focus(); }, 30);
+        };
+        searchButton.addEventListener('click', function () { openSearch(!search.classList.contains('is-open')); });
+        addEventListener('keydown', function (e) { if (e.key === 'Escape' && search.classList.contains('is-open')) { openSearch(false); searchButton.focus(); } });
+        document.addEventListener('click', function (e) { if (!search.contains(e.target)) openSearch(false); });
+    }
+    var toggle = document.getElementById('s-nav-toggle'), button = document.getElementById('s-nav-open'), nav = document.getElementById('s-nav');
+    if (toggle && button && nav) {
+        var label = document.querySelector('label[for="s-nav-toggle"]'), y = 0, locked = false;
+        button.hidden = false;
+        if (label) label.hidden = true;
+        toggle.tabIndex = -1;
+        toggle.setAttribute('aria-hidden', 'true');
+        var lock = function (on) {
+            if (on === locked) return;
+            locked = on;
+            if (on) { y = scrollY; body.style.top = -y + 'px'; body.classList.add('s-locked'); return; }
+            body.classList.remove('s-locked'); body.style.top = '';
+            var smooth = root.style.scrollBehavior; root.style.scrollBehavior = 'auto'; scrollTo(0, y); root.style.scrollBehavior = smooth;
+        };
+        var set = function (open) {
+            toggle.checked = open;
+            button.setAttribute('aria-expanded', open ? 'true' : 'false');
+            if (header) header.classList.toggle('is-open', open);
+            lock(open);
+        };
+        var close = function () { set(false); };
+        button.addEventListener('click', function () { set(!toggle.checked); });
+        toggle.addEventListener('change', function () { set(toggle.checked); });
+        addEventListener('keydown', function (e) { if (e.key === 'Escape' && toggle.checked) { close(); button.focus(); } });
+        nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+        nav.querySelectorAll('form').forEach(function (f) { f.addEventListener('submit', close); });
+        addEventListener('pageshow', close);
+        addEventListener('pagehide', close);
+        var wide = matchMedia('(min-width:1081px)');
+        if (wide.addEventListener) wide.addEventListener('change', function (e) { if (e.matches) close(); });
+    }
+})();
+</script>
+{{ hook('body_end') }}
+<script nonce="{{ csp_nonce() }}">
+(function () {
+    var root = document.documentElement;
+    document.querySelectorAll('[data-qalam-mode]').forEach(function (btn) {
+        var sync = function () { btn.setAttribute('aria-pressed', root.getAttribute('data-mode') === 'dark' ? 'true' : 'false'); };
+        sync();
+        btn.addEventListener('click', function () {
+            var dark = root.getAttribute('data-mode') !== 'dark';
+            if (dark) root.setAttribute('data-mode', 'dark'); else root.removeAttribute('data-mode');
+            try { localStorage.setItem('qalam-mode', dark ? 'dark' : 'light'); } catch (e) {}
+            sync();
+        });
+    });
+})();
+</script>
+</body>
+</html>

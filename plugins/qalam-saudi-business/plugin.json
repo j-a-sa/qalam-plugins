@@ -1,0 +1,15 @@
+{
+    "name": {"ar": "بيانات المنشأة", "en": "Qalam Business"},
+    "slug": "qalam-saudi-business",
+    "version": "1.0.0",
+    "description": {
+        "ar": "بيانات منشأتك في مكان واحد: الاسم النظامي، والسجل والرقم الضريبي، والعنوان، في تذييل الموقع وبطاقة قابلة للإدراج والفواتير. للمنشآت السعودية الصيغ السعودية والعنوان الوطني وشارات التوثيق، ولغيرها بيانات عامة لأي دولة.",
+        "en": "Your business details in one place: legal name, registration and tax numbers and address, in the site footer, an embeddable card and on invoices. Saudi businesses get Saudi formats, the national address and trust badges; others enter general details for any country."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamSaudiBusiness\\Plugin",
+    "namespace": "QalamSaudiBusiness\\",
+    "settings_page": "QalamSaudiBusiness\\Filament\\BusinessPage",
+    "permissions": ["admin-pages"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

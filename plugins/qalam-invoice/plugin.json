@@ -1,0 +1,15 @@
+{
+    "name": {"ar": "الفواتير", "en": "Qalam Invoice"},
+    "slug": "qalam-invoice",
+    "version": "1.0.0",
+    "description": {
+        "ar": "فواتير ثنائية اللغة بثلاثة أوضاع: فاتورة غير ضريبية، والفوترة الإلكترونية المرحلة الأولى (الإصدار) مع رمز QR، والمرحلة الثانية (الربط مع منصة فاتورة) مع التوقيع والاعتماد والإبلاغ، وإشعارات دائنة ومدينة وطباعة وPDF. لمن لديه صلاحية المبيعات (المدير افتراضياً). تنبيه: الإضافة أداة لإصدار الفواتير وفق متطلبات هيئة الزكاة والضريبة والجمارك المنشورة، والمنشأة مسؤولة عن صحة بياناتها وتسجيلها في منصة فاتورة والتزامها بالأنظمة؛ راجع محاسبك أو الهيئة عند الشك.",
+        "en": "Bilingual invoices in three modes: non-tax invoices, ZATCA e-invoicing Phase 1 (generation) with QR code, and Phase 2 (Fatoora integration) with signing, clearance and reporting, plus credit and debit notes, print and PDF. For people with the sales permission (admins by default). Notice: this plugin is a tool for issuing invoices to ZATCA's published requirements; the business remains responsible for its data, its Fatoora registration and its own compliance. Check with your accountant or ZATCA when in doubt."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamInvoice\\Plugin",
+    "namespace": "QalamInvoice\\",
+    "settings_page": "QalamInvoice\\Filament\\SettingsPage",
+    "permissions": ["db", "http-outbound", "filesystem", "mail", "admin-pages", "cron"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0", "plugins": ["qalam-saudi-business:>=1.0.0"]}
+}

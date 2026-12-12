@@ -1,0 +1,18 @@
+<article class="mf-card" lang="{{ post.locale }}" dir="{{ post.dir }}">
+    <a class="mf-card__media{% if not post.featured_image %} mf-card__media--empty{% endif %}" href="{{ post.url }}" tabindex="-1" aria-hidden="true">
+        {% if post.featured_image %}
+            {{ image(post.featured_image, {size: 'medium', sizes: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px', priority: lead|default(false)}) }}
+        {% else %}
+            <span>{{ post.title|slice(0, 1) }}</span>
+        {% endif %}
+    </a>
+    <div class="mf-card__body">
+        {% if post.categories %}<a class="mf-tag" href="{{ (post.categories|first).url }}">{{ (post.categories|first).name }}</a>{% endif %}
+        <h2 class="mf-card__title"><a href="{{ post.url }}">{{ post.title }}</a></h2>
+        {% if post.excerpt %}<p class="mf-card__excerpt">{{ post.excerpt }}</p>{% endif %}
+        <div class="mf-card__foot">
+            {% include 'partials/meta.twig' with {post: post} only %}
+            <a class="mf-card__go" href="{{ post.url }}" aria-label="{{ __('theme.read_more') }}: {{ post.title }}">{{ __('theme.start') }}</a>
+        </div>
+    </div>
+</article>

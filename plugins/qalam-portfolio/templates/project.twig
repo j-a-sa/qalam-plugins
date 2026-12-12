@@ -1,0 +1,40 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}q-portfolio-project{% endblock %}
+
+{% block content %}
+<article class="q-article qpp" lang="{{ project.locale }}" dir="{{ project.dir }}">
+    <style>
+        .qpp-meta{display:flex;gap:1.5rem;flex-wrap:wrap;margin:1rem 0 1.5rem;font-size:.92rem}
+        .qpp-meta span{opacity:.6;display:block;font-size:.8rem}
+        .qpp-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.6rem;margin-top:2rem}
+        .qpp-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:.6rem}
+        .qpp-actions{display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap}
+    </style>
+    <header class="q-wrap q-article__header">
+        <h1 class="q-article__title">{{ project.title }}</h1>
+        {% if project.summary %}<p>{{ project.summary }}</p>{% endif %}
+        <div class="qpp-meta">
+            {% if project.client %}<div><span>{{ labels.client }}</span>{{ project.client }}</div>{% endif %}
+            {% if project.year %}<div><span>{{ labels.year }}</span>{{ project.year }}</div>{% endif %}
+            {% if project.category %}<div><span>{{ labels.category }}</span>{{ project.category }}</div>{% endif %}
+        </div>
+    </header>
+    {% if project.cover %}
+        <figure class="q-wrap q-wrap--wide q-article__media"><img src="{{ project.cover }}" alt="{{ project.title }}"></figure>
+    {% endif %}
+    <div class="q-wrap q-prose">
+        {{ project.body|raw }}
+        {% if project.images %}
+            <div class="qpp-gallery">
+                {% for image in project.images %}<a href="{{ image }}"{% if lightbox %} data-qalam-lightbox="project"{% endif %}><img src="{{ image }}" alt="{{ project.title }}" loading="lazy"></a>{% endfor %}
+            </div>
+        {% endif %}
+        <div class="qpp-actions">
+            {% if project.link %}<a href="{{ project.link }}" target="_blank" rel="noopener">{{ labels.visit }}</a>{% endif %}
+            <a href="{{ labels.back_url }}">{{ labels.back }}</a>
+        </div>
+    </div>
+    {% if lightbox %}{{ lightbox|raw }}{% endif %}
+</article>
+{% endblock %}

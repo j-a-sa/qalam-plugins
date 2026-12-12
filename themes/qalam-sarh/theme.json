@@ -1,0 +1,59 @@
+{
+    "name": "صرح — Sarh",
+    "slug": "qalam-sarh",
+    "version": "1.0.0",
+    "requires": {"qalam": ">=1.0.0"},
+    "author": "Jumaat Alamal",
+    "description": "قالب للشركات والاستشارات بطابع مؤسسي فاخر: واجهة رئيسية زرقاء بانحناءة سفلية وهيدر شفاف فوقها، أزرار دائرية، بطاقات خدمات بالصور، باقات أسعار، شريط دعوة متدرّج، وتذييل داكن بأشكال زخرفية. يعيد تصميم كل أقسام منشئ الصفحات تلقائياً.",
+    "parent": null,
+    "supports": ["rtl", "ltr", "menus", "featured-image", "search", "dark-mode", "pagination", "full-width"],
+    "credit_badge": "light",
+    "tokens": {
+        "colors": {
+            "primary": "#0F2385",
+            "accent": "#3269FF",
+            "highlight": "#B8A9D8",
+            "warm": "#FFE9B3",
+            "background": "#FFFFFF",
+            "surface": "#F4F6FD",
+            "text": "#040922",
+            "muted": "#565D78",
+            "border": "#E3E6F2",
+            "footer_bg": "#040922",
+            "footer_text": "#BCC3DC"
+        },
+        "fonts": {
+            "body": "IBM Plex Sans Arabic",
+            "heading": "Readex Pro"
+        },
+        "layout": {
+            "content_width": "760px",
+            "wide_width": "1200px"
+        },
+        "options": {
+            "header_style": "overlay",
+            "header_cta": true,
+            "footer_logo": "auto"
+        }
+    },
+    "customizer": {
+        "colors": ["primary", "accent", "highlight", "warm", "background", "surface", "text", "muted", "border", "footer_bg", "footer_text"],
+        "fonts": ["body", "heading"],
+        "options": {
+            "header_style": {"type": "select", "label": {"ar": "الهيدر", "en": "Header"}, "choices": {
+                "overlay": {"ar": "شفاف فوق الواجهة الزرقاء ثم أبيض عند التمرير", "en": "Transparent over the blue hero, white on scroll"},
+                "solid": {"ar": "أبيض دائماً", "en": "Always white"}
+            }},
+            "header_cta": {"type": "toggle", "label": {"ar": "زر الدعوة في الهيدر (آخر عنصر في القائمة)", "en": "Header call-to-action (last menu item)"}},
+            "footer_logo": {"type": "select", "label": {"ar": "الشعار على الخلفيات الداكنة", "en": "Logo on dark backgrounds"}, "choices": {
+                "auto": {"ar": "تلقائي: الشعار الفاتح أو نسخة بيضاء", "en": "Auto: light logo or a white version"},
+                "original": {"ar": "الشعار كما هو", "en": "Logo as uploaded"},
+                "text": {"ar": "اسم الموقع نصاً", "en": "Site title as text"}
+            }}
+        }
+    },
+    "notes": {
+        "ar": "ابدأ الصفحة الرئيسية بقسم «واجهة رئيسية» من منشئ الصفحات (بلا لون خلفية) ليظهر بالطابع الأزرق والهيدر الشفاف فوقه؛ تخطيط «غلاف» مع صورة يعطي اللوحة الزرقاء المنحنية فوق الصورة. قسم «دعوة لإجراء» بلا لون خلفية يأخذ التدرج الكريمي البنفسجي. الشعار الفاتح (الإعدادات العامة) يُستخدم في الهيدر الشفاف والتذييل، وإلا يُعرض الشعار باللون الأبيض.",
+        "en": "Start the front page with a Page Sections hero (no background colour) to get the blue treatment with the transparent header over it; the cover layout with an image gives the curved blue panel over the photo. A call-to-action section with no background colour gets the cream-to-lavender gradient. The light logo (General settings) is used in the transparent header and the footer; otherwise the logo is rendered white."
+    }
+}

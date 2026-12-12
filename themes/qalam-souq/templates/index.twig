@@ -1,0 +1,33 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}k-journal{% endblock %}
+
+{% block content %}
+    {% set first_page = not pagination or pagination.current == 1 %}
+    {% set featured = posts and first_page and (posts|first).featured_image %}
+    {% if featured %}
+        {% set lead = posts|first %}
+        <section class="k-feature" lang="{{ lead.locale }}" dir="{{ lead.dir }}">
+            <a class="k-feature__media" href="{{ lead.url }}" tabindex="-1" aria-hidden="true">{{ image(lead.featured_image, {sizes: '(max-width: 1024px) 100vw, 1024px', priority: true}) }}</a>
+            <div class="k-feature__body">
+                <p class="k-eyebrow">{{ __('theme.featured') }}</p>
+                <h1 class="k-feature__title"><a href="{{ lead.url }}">{{ lead.title }}</a></h1>
+                {% if lead.excerpt %}<p class="k-feature__text">{{ lead.excerpt }}</p>{% endif %}
+                <a class="k-btn" href="{{ lead.url }}">{{ __('theme.view') }}</a>
+            </div>
+        </section>
+        {% set posts = posts|slice(1) %}
+    {% endif %}
+    {# With only the featured post there is nothing left for the grid: skip it instead of saying "no posts". #}
+    {% if posts or not featured %}
+        {# The featured title is the page h1; without it the section title takes that role (one h1 per page). #}
+        {% set heading = featured ? 'h2' : 'h1' %}
+        <section class="k-wrap k-section">
+            <header class="k-section__head">
+                <{{ heading }} class="k-title">{{ is_posts_page|default(false) and page ? page.title : __('theme.latest') }}</{{ heading }}>
+                <p class="k-subtitle">{{ __('theme.latest_intro') }}</p>
+            </header>
+            {% include 'partials/grid.twig' %}
+        </section>
+    {% endif %}
+{% endblock %}

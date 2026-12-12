@@ -1,0 +1,23 @@
+{% extends 'layout.twig' %}
+{% block body_class %}q-members{% endblock %}
+{% block content %}
+{{ include('@qalam-memberships/_styles.twig') }}
+<section class="qm-box">
+    <h1 style="margin-top:0">{{ labels.login }}</h1>
+    <form class="qm-form" method="post" action="{{ members.base }}/login">
+        {{ include('@qalam-memberships/_messages.twig') }}
+        <input type="hidden" name="_token" value="{{ members.csrf }}">
+        <input type="hidden" name="return" value="{{ return }}">
+        <div><label for="qm-email">{{ labels.email }}</label><input id="qm-email" class="qm-input" type="email" name="email" value="{{ members.old.email|default('') }}" required autocomplete="email" dir="ltr"></div>
+        <div><label for="qm-password">{{ labels.password }}</label><input id="qm-password" class="qm-input" type="password" name="password" required autocomplete="current-password" dir="ltr"></div>
+        <label style="display:flex;gap:.5rem;align-items:center;font-weight:400"><input type="checkbox" name="remember" value="1"> {{ labels.remember }}</label>
+        {{ members.captcha|raw }}
+        <button type="submit" class="qm-btn">{{ labels.login }}</button>
+        <div class="qm-links">
+            <a href="{{ members.base }}/forgot">{{ labels.forgot }}</a>
+            {% if members.registration %}<a href="{{ members.base }}/join">{{ labels.no_account }}</a>{% endif %}
+        </div>
+    </form>
+    {{ members.social|raw }}
+</section>
+{% endblock %}

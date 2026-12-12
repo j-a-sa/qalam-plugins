@@ -1,0 +1,51 @@
+{% if site.tagline %}<div class="k-announce"><div class="k-wrap">{{ site.tagline }}</div></div>{% endif %}
+<header class="k-header">
+    <div class="k-wrap k-header__inner">
+        {% set items = menu('primary') %}
+        {# No-JS fallback: a visually hidden but focusable checkbox opens the menu. With JS, layout.twig swaps the
+           label for the real button (aria-expanded) and keeps the checkbox only as the CSS state. #}
+        <input type="checkbox" id="k-nav-toggle" class="k-nav-toggle" aria-label="{{ __('theme.menu') }}" autocomplete="off">
+        <label for="k-nav-toggle" class="k-icon k-nav-button" aria-hidden="true"><span></span></label>
+        <button type="button" id="k-nav-open" class="k-icon k-nav-button" aria-expanded="false" aria-controls="k-nav" aria-label="{{ __('theme.menu') }}" hidden><span></span></button>
+        <nav class="k-nav" id="k-nav" aria-label="{{ __('theme.menu') }}">
+            {% if items %}
+                <ul class="k-nav__list">
+                    {% for item in items %}
+                        <li class="k-nav__item{% if item.children %} k-nav__item--parent{% endif %}">
+                            <a href="{{ item.url }}"{% if item.target %} target="{{ item.target }}" rel="noopener"{% endif %}{% if item.active %} aria-current="page"{% endif %}>{{ item.label }}</a>
+                            {% if item.children %}
+                                <ul class="k-nav__sub">
+                                    {% for child in item.children %}
+                                        <li><a href="{{ child.url }}"{% if child.target %} target="{{ child.target }}" rel="noopener"{% endif %}>{{ child.label }}</a></li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            {# Filled by layout.twig on small screens with the header hook items (except the cart link). #}
+            <div class="k-hook k-hook--drawer" data-k-drawer></div>
+        </nav>
+        <a class="k-brand" href="{{ site.url }}">
+            {% if site.logo %}
+                <img class="k-brand__logo" src="{{ site.logo }}" alt="{{ site.title }}">
+            {% else %}
+                <span class="k-brand__name">{{ site.title }}</span>
+            {% endif %}
+        </a>
+        <div class="k-tools">
+            <button type="button" class="k-icon" data-k-search-open aria-label="{{ __('theme.search') }}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            </button>
+            {% if theme.tokens.options.dark_mode ?? true %}<button type="button" class="k-icon k-mode" data-qalam-mode aria-pressed="false" aria-label="{{ __('theme.dark') }}" title="{{ __('theme.dark') }}"><svg class="k-mode__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="k-mode__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>{% endif %}
+            <div class="k-hook k-hook--bar" data-k-bar>{{ hook('header') }}</div>
+        </div>
+    </div>
+    <div class="k-searchbar" data-k-search hidden>
+        <form class="k-wrap k-search" action="{{ url('search') }}" method="get" role="search">
+            <input type="search" name="q" value="{{ request.query }}" placeholder="{{ __('theme.search_placeholder') }}" aria-label="{{ __('theme.search') }}">
+            <button type="submit" class="k-btn">{{ __('theme.search') }}</button>
+        </form>
+    </div>
+</header>

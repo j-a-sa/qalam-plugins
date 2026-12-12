@@ -1,0 +1,28 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}br-page{% if 'data-qalam-section' in page.content %} br-page--full{% endif %}{% endblock %}
+
+{% block content %}
+{% if 'data-qalam-section' in page.content %}
+    {% include 'partials/landing.twig' %}
+{% else %}
+    <article class="br-article" lang="{{ page.locale }}" dir="{{ page.dir }}">
+        {% include 'partials/hero.twig' with {title: page.title, text: page.summary|default(false)} %}
+        {% if page.featured_image %}
+            <figure class="br-wrap br-article__media">
+                {{ image(page.featured_image, {sizes: '(max-width: 1024px) 100vw, 1024px', priority: true}) }}
+            </figure>
+        {% endif %}
+        {{ hook('before_content', {post: page}) }}
+        <div class="br-wrap br-wrap--text br-prose">
+            {{ page.content|raw }}
+        </div>
+        {% if children %}
+            <nav class="br-wrap br-wrap--text br-children">
+                <ul>{% for child in children %}<li><a href="{{ child.url }}">{{ child.title }}</a></li>{% endfor %}</ul>
+            </nav>
+        {% endif %}
+        {{ hook('after_content', {post: page}) }}
+    </article>
+{% endif %}
+{% endblock %}

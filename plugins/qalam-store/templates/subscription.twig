@@ -1,0 +1,73 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}q-store-subscription{% endblock %}
+
+{% block content %}
+<section class="q-wrap" style="padding-block:2rem 3rem;max-width:820px">
+    {{ include('@qalam-store/_styles.twig') }}
+    <style>
+        .qs-sub{border:1px solid rgba(0,0,0,.1);border-radius:1rem;padding:1.4rem;margin-top:1.2rem;background:var(--q-surface,#fff)}
+        .qs-sub table{width:100%;border-collapse:collapse}
+        .qs-sub th,.qs-sub td{padding:.5rem .3rem;border-bottom:1px solid rgba(0,0,0,.07);text-align:start}
+        .qs-sub dl{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1rem;margin:0}
+        .qs-sub dt{opacity:.7}
+        .qs-sub dd{margin:0}
+        .qs-method{display:flex;gap:.6rem;align-items:flex-start;padding:.7rem .9rem;border:1px solid rgba(0,0,0,.12);border-radius:.6rem;cursor:pointer;margin-bottom:.5rem}
+        .qs-method small{display:block;opacity:.7;font-weight:400}
+    </style>
+    <h1 class="q-article__title">{{ labels.subscription }} <bdi dir="ltr">{{ subscription.number }}</bdi></h1>
+    {% if subscription.done %}<p class="qs-note" role="status">{{ subscription.done }}</p>{% endif %}
+    <div class="qs-sub">
+        <h2 style="margin:0 0 .6rem;font-size:1.2rem">{{ subscription.name }}</h2>
+        <dl>
+            <dt>{{ labels.status }}</dt><dd data-qs-sub-status>{{ subscription.status }}</dd>
+            <dt>{{ labels.subscription }}</dt><dd>{{ subscription.terms }}</dd>
+            {% if subscription.next %}<dt>{{ labels.next_payment }}</dt><dd data-qs-sub-next>{{ subscription.next }}</dd>{% endif %}
+            <dt>{{ labels.renewals_done }}</dt><dd>{{ subscription.renewals }}</dd>
+            <dt>{{ labels.payment_method }}</dt><dd>{{ subscription.card ? labels.card_saved : labels.no_card }}</dd>
+        </dl>
+    </div>
+    {% if subscription.open %}
+        <form class="qs-sub" method="post" action="{{ subscription.pay_url }}" data-qs-sub-pay>
+            <h2 style="margin:0 0 .6rem;font-size:1.2rem">{{ labels.pay_renewal }} — {{ subscription.open.total }}</h2>
+            <p style="margin:0 0 .8rem"><a href="{{ subscription.open.url }}">{{ labels.order_number }}: <bdi dir="ltr">{{ subscription.open.number }}</bdi></a></p>
+            <input type="hidden" name="id" value="{{ subscription.id }}">
+            <input type="hidden" name="t" value="{{ subscription.token }}">
+            {% for method in subscription.open.methods %}
+                <label class="qs-method"><input type="radio" name="method" value="{{ method.id }}"{% if method.checked %} checked{% endif %}><span>{{ method.label }}<small>{{ method.description }}</small></span></label>
+            {% endfor %}
+            <button type="submit" class="qs-btn">{{ labels.pay_now }}</button>
+        </form>
+    {% endif %}
+    {% if subscription.orders %}
+        <div class="qs-sub">
+            <h2 style="margin:0 0 .6rem;font-size:1.2rem">{{ labels.renewal_orders }}</h2>
+            <table>
+                <thead><tr><th>{{ labels.order_number }}</th><th>{{ labels.invoice_date }}</th><th>{{ labels.total }}</th><th>{{ labels.payment_status }}</th></tr></thead>
+                <tbody>
+                    {% for o in subscription.orders %}
+                        <tr><td><a href="{{ o.url }}"><bdi dir="ltr">{{ o.number }}</bdi></a></td><td>{{ o.date }}</td><td>{{ o.total }}</td><td>{{ o.payment }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+    <div style="display:flex;gap:.8rem;margin-top:1.2rem;flex-wrap:wrap">
+        {% if subscription.card %}
+            <form method="post" action="{{ subscription.card_url }}" onsubmit="return confirm({{ labels.remove_card_confirm|json_encode }})">
+                <input type="hidden" name="id" value="{{ subscription.id }}">
+                <input type="hidden" name="t" value="{{ subscription.token }}">
+                <button type="submit" class="qs-btn qs-btn--ghost">{{ labels.remove_card }}</button>
+            </form>
+        {% endif %}
+        {% if subscription.can_cancel %}
+            <form method="post" action="{{ subscription.cancel_url }}" onsubmit="return confirm({{ labels.cancel_confirm|json_encode }})">
+                <input type="hidden" name="id" value="{{ subscription.id }}">
+                <input type="hidden" name="t" value="{{ subscription.token }}">
+                <button type="submit" class="qs-btn qs-btn--ghost">{{ labels.cancel }}</button>
+            </form>
+        {% endif %}
+        <a class="qs-btn" href="{{ subscription.base_url }}">{{ labels.continue }}</a>
+    </div>
+</section>
+{% endblock %}

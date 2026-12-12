@@ -1,0 +1,15 @@
+<article class="jm-card" lang="{{ post.locale }}" dir="{{ post.dir }}">
+    <a class="jm-card__media{% if not post.featured_image %} jm-card__media--empty{% endif %}" href="{{ post.url }}" tabindex="-1" aria-hidden="true">
+        {% if post.featured_image %}
+            {{ image(post.featured_image, {size: 'medium', sizes: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px', priority: lead|default(false)}) }}
+        {% else %}
+            <svg viewBox="0 0 48 32" focusable="false"><path d="M24 4c5 6 5 14 0 22c-5-8-5-16 0-22z"/><path d="M24 26c-7-1-12-6-13-14c7 1 12 6 13 14z"/><path d="M24 26c7-1 12-6 13-14c-7 1-12 6-13 14z"/><path d="M24 26c-9 2-16-1-20-7c7-2 14 0 20 7z"/><path d="M24 26c9 2 16-1 20-7c-7-2-14 0-20 7z"/></svg>
+        {% endif %}
+    </a>
+    <div class="jm-card__body">
+        {% if post.categories %}<a class="jm-tag" href="{{ (post.categories|first).url }}">{{ (post.categories|first).name }}</a>{% endif %}
+        <h2 class="jm-card__title"><a href="{{ post.url }}">{{ post.title }}</a></h2>
+        {% if post.excerpt %}<p class="jm-card__excerpt">{{ post.excerpt }}</p>{% endif %}
+        {% include 'partials/meta.twig' with {post: post, show_reading: false} only %}
+    </div>
+</article>

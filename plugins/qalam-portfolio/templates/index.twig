@@ -1,0 +1,61 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}q-portfolio{% endblock %}
+
+{% block content %}
+<section class="q-wrap q-wrap--wide qpf">
+    <style>
+        .qpf{padding:2rem 0}
+        .qpf h1{margin:0 0 .5rem}
+        .qpf-intro{opacity:.75;max-width:720px;white-space:pre-line}
+        .qpf-filters{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.5rem 0}
+        .qpf-filters button{border:1px solid rgba(0,0,0,.15);background:#fff;border-radius:999px;padding:.35rem 1rem;font:inherit;cursor:pointer}
+        .qpf-filters button.on{background:var(--q-primary,#0f3d3e);color:#fff;border-color:transparent}
+        .qpf-grid{display:grid;gap:1.25rem;grid-template-columns:repeat(var(--qpf-cols),minmax(0,1fr))}
+        @media(max-width:860px){.qpf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        @media(max-width:560px){.qpf-grid{grid-template-columns:1fr}}
+        .qpf-card{display:block;text-decoration:none;color:inherit;border-radius:1rem;overflow:hidden;background:#fff;border:1px solid rgba(0,0,0,.08);transition:transform .2s,box-shadow .2s}
+        .qpf-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.08)}
+        .qpf-card img,.qpf-ph{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#eef3f3}
+        .qpf-body{padding:1rem 1.1rem}
+        .qpf-body h2{font-size:1.1rem;margin:0 0 .3rem}
+        .qpf-meta{font-size:.82rem;opacity:.65}
+    </style>
+    <h1>{{ portfolio.title }}</h1>
+    {% if portfolio.intro %}<p class="qpf-intro">{{ portfolio.intro }}</p>{% endif %}
+
+    {% if portfolio.categories|length > 1 %}
+        <div class="qpf-filters" role="group">
+            <button type="button" class="on" data-filter="">{{ portfolio.all }}</button>
+            {% for category in portfolio.categories %}<button type="button" data-filter="{{ category }}">{{ category }}</button>{% endfor %}
+        </div>
+    {% endif %}
+
+    {% if portfolio.projects %}
+        <div class="qpf-grid" style="--qpf-cols:{{ portfolio.columns }}">
+            {% for project in portfolio.projects %}
+                <a class="qpf-card" href="{{ project.url }}" data-category="{{ project.category }}">
+                    {% if project.cover %}<img src="{{ project.cover }}" alt="{{ project.title }}" loading="lazy">{% else %}<span class="qpf-ph"></span>{% endif %}
+                    <div class="qpf-body">
+                        <h2>{{ project.title }}</h2>
+                        <div class="qpf-meta">{{ project.meta }}</div>
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>{{ portfolio.empty }}</p>
+    {% endif %}
+    <script nonce="{{ csp_nonce() }}">
+        (function () {
+            var buttons = document.querySelectorAll('.qpf-filters button');
+            buttons.forEach(function (b) {
+                b.addEventListener('click', function () {
+                    buttons.forEach(function (x) { x.classList.toggle('on', x === b); });
+                    document.querySelectorAll('.qpf-card').forEach(function (c) { c.style.display = !b.dataset.filter || c.dataset.category === b.dataset.filter ? '' : 'none'; });
+                });
+            });
+        })();
+    </script>
+</section>
+{% endblock %}

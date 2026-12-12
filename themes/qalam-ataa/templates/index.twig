@@ -1,0 +1,31 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}at-blog{% endblock %}
+
+{% block content %}
+    {% set first_page = not pagination or pagination.current == 1 %}
+    {% set intro = first_page and not is_posts_page|default(false) %}
+    {% if intro %}
+        <section class="at-hero">
+            <div class="at-wrap at-hero__inner">
+                <p class="at-hero__kicker">{{ __('theme.hero_kicker') }}</p>
+                <h1 class="at-hero__title">{{ site.title }}</h1>
+                <p class="at-hero__text">{{ site.tagline ?: __('theme.hero_text') }}</p>
+                <a class="at-button" href="#at-news">{{ __('theme.hero_button') }}</a>
+            </div>
+            <div class="at-hero__pattern" aria-hidden="true"></div>
+        </section>
+    {% else %}
+        {% include 'partials/hero.twig' with {title: is_posts_page|default(false) and page ? page.title : __('theme.latest'), text: __('theme.latest_intro')} %}
+    {% endif %}
+    <section id="at-news" class="at-wrap at-section">
+        {% if intro %}
+            <header class="at-heading">
+                <span class="at-heading__mark" aria-hidden="true"></span>
+                <h2>{{ __('theme.latest') }}</h2>
+                <p>{{ __('theme.latest_intro') }}</p>
+            </header>
+        {% endif %}
+        {% include 'partials/grid.twig' %}
+    </section>
+{% endblock %}

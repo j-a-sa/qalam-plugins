@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "النوافذ المنبثقة", "en": "Qalam Popups"},
+    "slug": "qalam-popups",
+    "version": "1.0.0",
+    "description": {
+        "ar": "نوافذ منبثقة وأشرطة إعلان لجمع البريد أو عرض كود خصم أو توجيه لرابط، بحسب الوقت أو التمرير أو نية الخروج، مع الإحصاءات.",
+        "en": "Popups and banners to collect emails, show a discount code or send visitors to a link, triggered by time, scroll or exit intent, with stats."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamPopups\\Plugin",
+    "namespace": "QalamPopups\\",
+    "permissions": ["db", "filesystem", "admin-pages"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "آراء العملاء", "en": "Qalam Testimonials"},
+    "slug": "qalam-testimonials",
+    "version": "1.0.0",
+    "description": {
+        "ar": "آراء العملاء مع التقييم والصورة، وجدار شعارات العملاء، تُضاف لأي صفحة من المحرر.",
+        "en": "Client testimonials with ratings and photos, plus a client logo wall, added to any page from the editor."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamTestimonials\\Plugin",
+    "namespace": "QalamTestimonials\\",
+    "permissions": ["db", "filesystem", "admin-pages"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

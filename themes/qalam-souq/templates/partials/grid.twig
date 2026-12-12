@@ -1,0 +1,10 @@
+{% if posts %}
+    <div class="k-grid">
+        {% for post in posts %}
+            {% include 'partials/card.twig' with {post: post, lead: loop.first} only %}
+        {% endfor %}
+    </div>
+    {% include 'partials/pagination.twig' %}
+{% else %}
+    <p class="k-empty">{{ empty_message|default(__('theme.no_posts')) }}</p>
+{% endif %}

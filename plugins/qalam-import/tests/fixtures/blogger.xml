@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns='http://www.w3.org/2005/Atom' xmlns:thr='http://purl.org/syndication/thread/1.0' xmlns:app='http://purl.org/atom/app#' xmlns:media='http://search.yahoo.com/mrss/'>
+    <id>tag:blogger.com,1999:blog-1</id>
+    <title type='text'>مدونتي</title>
+    <entry>
+        <id>tag:blogger.com,1999:blog-1.settings.x</id>
+        <category scheme='http://schemas.google.com/g/2005#kind' term='http://schemas.google.com/blogger/2008/kind#settings'/>
+        <title type='text'>settings</title>
+        <content type='text'>x</content>
+    </entry>
+    <entry>
+        <id>tag:blogger.com,1999:blog-1.post-100</id>
+        <published>2023-05-10T08:00:00.000+03:00</published>
+        <category scheme='http://schemas.google.com/g/2005#kind' term='http://schemas.google.com/blogger/2008/kind#post'/>
+        <category scheme='http://www.blogger.com/atom/ns#' term='سفر'/>
+        <title type='text'>رحلة إلى العلا</title>
+        <content type='html'>&lt;div&gt;يوم جميل&lt;br /&gt;في العلا&lt;/div&gt;</content>
+        <link rel='alternate' type='text/html' href='https://myblog.blogspot.com/2023/05/alula-trip.html' title='رحلة إلى العلا'/>
+        <media:thumbnail xmlns:media='http://search.yahoo.com/mrss/' url='https://blogger.googleusercontent.com/img/b/abc/s72-c/photo.jpg' height='72' width='72'/>
+        <author><name>محمد</name></author>
+    </entry>
+    <entry>
+        <id>tag:blogger.com,1999:blog-1.post-101</id>
+        <published>2023-05-11T08:00:00.000+03:00</published>
+        <category scheme='http://schemas.google.com/g/2005#kind' term='http://schemas.google.com/blogger/2008/kind#comment'/>
+        <title type='text'>تعليق</title>
+        <content type='html'>صور رائعة</content>
+        <author><name>نورة</name></author>
+        <thr:in-reply-to ref='tag:blogger.com,1999:blog-1.post-100' type='text/html'/>
+    </entry>
+    <entry>
+        <id>tag:blogger.com,1999:blog-1.post-102</id>
+        <published>2023-06-01T08:00:00.000+03:00</published>
+        <category scheme='http://schemas.google.com/g/2005#kind' term='http://schemas.google.com/blogger/2008/kind#post'/>
+        <title type='text'>مسودة بلوجر</title>
+        <content type='html'>نص</content>
+        <app:control><app:draft>yes</app:draft></app:control>
+    </entry>
+</feed>

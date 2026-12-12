@@ -1,0 +1,17 @@
+<article class="lm-card" lang="{{ post.locale }}" dir="{{ post.dir }}">
+    <a class="lm-card__media{% if not post.featured_image %} lm-card__media--empty{% endif %}" href="{{ post.url }}" tabindex="-1" aria-hidden="true">
+        {% if post.featured_image %}
+            {{ image(post.featured_image, {size: 'medium', sizes: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px', priority: lead|default(false)}) }}
+        {% else %}
+            <span>{{ post.title|slice(0, 1) }}</span>
+        {% endif %}
+        <i class="lm-card__arrow"></i>
+    </a>
+    <div class="lm-card__body">
+        <h2 class="lm-card__title"><a href="{{ post.url }}">{{ post.title }}</a></h2>
+        <div class="lm-card__line">
+            {% if post.categories %}<a class="lm-tag" href="{{ (post.categories|first).url }}">{{ (post.categories|first).name }}</a>{% endif %}
+            {% if post.published_at %}<time datetime="{{ post.published_at }}">{{ post.published_at|qalam_date }}</time>{% endif %}
+        </div>
+    </div>
+</article>
