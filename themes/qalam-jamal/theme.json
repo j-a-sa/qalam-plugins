@@ -1,10 +1,13 @@
 {
-    "name": "جمال — Jamal",
+    "name": {"ar": "جمال", "en": "Jamal"},
     "slug": "qalam-jamal",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "requires": {"qalam": ">=1.0.0"},
     "author": "Jumaat Alamal",
-    "description": "قالب للصالونات ومراكز التجميل والسبا: مظهر أنيق هادئ، قائمة خدمات بالأسعار، صور بإطارات ناعمة، وزر حجز في الواجهة.",
+    "description": {
+        "ar": "قالب للصالونات ومراكز التجميل والسبا: مظهر أنيق هادئ، قائمة خدمات بالأسعار، صور بإطارات ناعمة، وزر حجز في الواجهة.",
+        "en": "A theme for salons, beauty centres and spas: an elegant, calm look, a service menu with prices, softly framed photos, and a booking button up front."
+    },
     "parent": null,
     "supports": [
         "rtl",

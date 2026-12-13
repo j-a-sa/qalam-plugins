@@ -1,10 +1,13 @@
 {
-    "name": "بناء — Binaa",
+    "name": {"ar": "بناء", "en": "Binaa"},
     "slug": "qalam-binaa",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "requires": {"qalam": ">=1.0.0"},
     "author": "Jumaat Alamal",
-    "description": "قالب لشركات المقاولات والصيانة: شريط تواصل علوي، مشاريع منفذة، خطوات العمل وجداول الأسعار، وزر طلب عرض سعر.",
+    "description": {
+        "ar": "قالب لشركات المقاولات والصيانة: شريط تواصل علوي، مشاريع منفذة، خطوات العمل وجداول الأسعار، وزر طلب عرض سعر.",
+        "en": "A theme for contracting and maintenance companies: a top contact bar, completed projects, work steps and price tables, and a request-a-quote button."
+    },
     "parent": null,
     "supports": [
         "rtl",

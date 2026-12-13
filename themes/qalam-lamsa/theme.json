@@ -1,10 +1,13 @@
 {
-    "name": "لمسة — Lamsa",
+    "name": {"ar": "لمسة", "en": "Lamsa"},
     "slug": "qalam-lamsa",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "requires": {"qalam": ">=1.0.0"},
     "author": "Jumaat Alamal",
-    "description": "قالب لمعارض الأعمال والوكالات الإبداعية: خلفية داكنة، عناوين ضخمة، شبكة أعمال متدرجة الارتفاع، وصفحات مشاريع بصور كبيرة.",
+    "description": {
+        "ar": "قالب لمعارض الأعمال والوكالات الإبداعية: خلفية داكنة، عناوين ضخمة، شبكة أعمال متدرجة الارتفاع، وصفحات مشاريع بصور كبيرة.",
+        "en": "A theme for portfolios and creative agencies: a dark background, large headings, a staggered work grid, and project pages with big images."
+    },
     "parent": null,
     "supports": [
         "rtl",

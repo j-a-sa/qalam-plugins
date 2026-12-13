@@ -1,10 +1,13 @@
 {
-    "name": "معرفة — Maarifa",
+    "name": {"ar": "معرفة", "en": "Maarifa"},
     "slug": "qalam-maarifa",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "requires": {"qalam": ">=1.0.0"},
     "author": "Jumaat Alamal",
-    "description": "قالب للمعاهد ومراكز التدريب والدورات: واجهة مشرقة، بطاقات بشكل الدورات، تصنيفات ملونة، وصفحات دروس مريحة للقراءة.",
+    "description": {
+        "ar": "قالب للمعاهد ومراكز التدريب والدورات: واجهة مشرقة، بطاقات بشكل الدورات، تصنيفات ملونة، وصفحات دروس مريحة للقراءة.",
+        "en": "A theme for institutes, training centres and courses: a bright front page, course-style cards, coloured categories, and easy-to-read lesson pages."
+    },
     "parent": null,
     "supports": [
         "rtl",

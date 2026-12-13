@@ -1,10 +1,13 @@
 {
-    "name": "شفاء — Shifa",
+    "name": {"ar": "شفاء", "en": "Shifa"},
     "slug": "qalam-shifa",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "requires": {"qalam": ">=1.0.0"},
     "author": "Jumaat Alamal",
-    "description": "قالب للعيادات والمراكز الصحية: شريط معلومات علوي، زر حجز موعد، ألوان هادئة تبعث الثقة، وبطاقات خدمات ومقالات توعوية.",
+    "description": {
+        "ar": "قالب للعيادات والمراكز الصحية: شريط معلومات علوي، زر حجز موعد، ألوان هادئة تبعث الثقة، وبطاقات خدمات ومقالات توعوية.",
+        "en": "A theme for clinics and health centres: a top information bar, a book-an-appointment button, calm colours that build trust, and service and health article cards."
+    },
     "parent": null,
     "supports": [
         "rtl",

@@ -1,10 +1,13 @@
 {
-    "name": "ملتقى — Multaqa",
+    "name": {"ar": "ملتقى", "en": "Multaqa"},
     "slug": "qalam-multaqa",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "requires": {"qalam": ">=1.0.0"},
     "author": "Jumaat Alamal",
-    "description": "قالب للمؤتمرات والفعاليات: واجهة داكنة بعنوان كبير، تاريخ ومكان الفعالية، جدول الجلسات، المتحدثون، وزر تسجيل.",
+    "description": {
+        "ar": "قالب للمؤتمرات والفعاليات: واجهة داكنة بعنوان كبير، تاريخ ومكان الفعالية، جدول الجلسات، المتحدثون، وزر تسجيل.",
+        "en": "A theme for conferences and events: a dark front page with a large title, the event date and venue, the session schedule, speakers and a registration button."
+    },
     "parent": null,
     "supports": [
         "rtl",

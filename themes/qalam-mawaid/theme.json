@@ -1,10 +1,13 @@
 {
-    "name": "موائد — Mawaid",
+    "name": {"ar": "موائد", "en": "Mawaid"},
     "slug": "qalam-mawaid",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "requires": {"qalam": ">=1.0.0"},
     "author": "Jumaat Alamal",
-    "description": "قالب للمطاعم والمقاهي: هيدر بالشعار في الوسط، صورة واجهة دافئة، قوائم طعام بأسعار منقطة، وتذييل دافئ بالشعار والروابط.",
+    "description": {
+        "ar": "قالب للمطاعم والمقاهي: هيدر بالشعار في الوسط، صورة واجهة دافئة، قوائم طعام بأسعار منقطة، وتذييل دافئ بالشعار والروابط.",
+        "en": "A theme for restaurants and cafes: a centred logo header, a warm hero image, food menus with dotted price lines, and a warm footer with the logo and links."
+    },
     "parent": null,
     "supports": [
         "rtl",

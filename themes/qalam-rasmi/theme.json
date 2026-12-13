@@ -1,10 +1,13 @@
 {
-    "name": "رسمي — Rasmi",
+    "name": {"ar": "رسمي", "en": "Rasmi"},
     "slug": "qalam-rasmi",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "requires": {"qalam": ">=1.0.0"},
     "author": "Jumaat Alamal",
-    "description": "قالب للجهات الحكومية والجمعيات: تخطيط رسمي، أخبار وإعلانات بالتاريخ، جداول للأنظمة والرسوم، تباين عالٍ وخط واضح لسهولة الوصول.",
+    "description": {
+        "ar": "قالب للجهات الحكومية والجمعيات: تخطيط رسمي، أخبار وإعلانات بالتاريخ، جداول للأنظمة والرسوم، تباين عالٍ وخط واضح لسهولة الوصول.",
+        "en": "A theme for government bodies and associations: a formal layout, dated news and announcements, tables for regulations and fees, and high contrast with a clear font for accessibility."
+    },
     "parent": null,
     "supports": [
         "rtl",

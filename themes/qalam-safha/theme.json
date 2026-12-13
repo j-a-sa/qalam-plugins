@@ -1,10 +1,13 @@
 {
-    "name": "صفحة — Safha",
+    "name": {"ar": "صفحة", "en": "Safha"},
     "slug": "qalam-safha",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "requires": {"qalam": ">=1.0.0"},
     "author": "Jumaat Alamal",
-    "description": "قالب صفحة هبوط واحدة لمنتج أو حملة: ترويسة خفيفة، مقاطع متتابعة، وزر دعوة واضح يتكرر في الصفحة.",
+    "description": {
+        "ar": "قالب صفحة هبوط واحدة لمنتج أو حملة: ترويسة خفيفة، مقاطع متتابعة، وزر دعوة واضح يتكرر في الصفحة.",
+        "en": "A one-page landing theme for a product or campaign: a light header, stacked sections, and a clear call-to-action button repeated down the page."
+    },
     "parent": null,
     "supports": [
         "rtl",

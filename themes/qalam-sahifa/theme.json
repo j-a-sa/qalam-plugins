@@ -1,10 +1,13 @@
 {
-    "name": "صحيفة — Sahifa",
+    "name": {"ar": "صحيفة", "en": "Sahifa"},
     "slug": "qalam-sahifa",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "requires": {"qalam": ">=1.0.0"},
     "author": "Jumaat Alamal",
-    "description": "قالب أخبار ومجلات: شريط عاجل، واجهة رئيسية بأبرز الأخبار، أقسام حسب التصنيف، ووضع ليلي.",
+    "description": {
+        "ar": "قالب أخبار ومجلات: شريط عاجل، واجهة رئيسية بأبرز الأخبار، أقسام حسب التصنيف، ووضع ليلي.",
+        "en": "A news and magazine theme: a breaking news bar, a front page with the top stories, sections by category, and a dark mode."
+    },
     "parent": null,
     "supports": ["rtl", "ltr", "menus", "featured-image", "search", "pagination", "dark-mode"],
     "credit_badge": "light",

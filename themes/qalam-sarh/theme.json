@@ -1,10 +1,13 @@
 {
-    "name": "صرح — Sarh",
+    "name": {"ar": "صرح", "en": "Sarh"},
     "slug": "qalam-sarh",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "requires": {"qalam": ">=1.0.0"},
     "author": "Jumaat Alamal",
-    "description": "قالب للشركات والاستشارات بطابع مؤسسي فاخر: واجهة رئيسية زرقاء بانحناءة سفلية وهيدر شفاف فوقها، أزرار دائرية، بطاقات خدمات بالصور، باقات أسعار، شريط دعوة متدرّج، وتذييل داكن بأشكال زخرفية. يعيد تصميم كل أقسام منشئ الصفحات تلقائياً.",
+    "description": {
+        "ar": "قالب للشركات والاستشارات بطابع مؤسسي فاخر: واجهة رئيسية زرقاء بانحناءة سفلية وهيدر شفاف فوقها، أزرار دائرية، بطاقات خدمات بالصور، باقات أسعار، شريط دعوة متدرّج، وتذييل داكن بأشكال زخرفية. يعيد تصميم كل أقسام منشئ الصفحات تلقائياً.",
+        "en": "A premium corporate theme for companies and consultancies: a blue hero with a curved bottom and a transparent header over it, rounded buttons, service cards with images, pricing plans, a gradient call-to-action band, and a dark footer with decorative shapes. It restyles every page builder section automatically."
+    },
     "parent": null,
     "supports": ["rtl", "ltr", "menus", "featured-image", "search", "dark-mode", "pagination", "full-width"],
     "credit_badge": "light",
