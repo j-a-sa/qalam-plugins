@@ -1,10 +1,13 @@
 {
-    "name": "ميزان — Mizan",
+    "name": {"ar": "ميزان", "en": "Mizan"},
     "slug": "qalam-mizan",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "requires": {"qalam": ">=1.0.0"},
     "author": "Jumaat Alamal",
-    "description": "قالب لمكاتب المحاماة والاستشارات والمحاسبة: مظهر رصين، مجالات الممارسة، فريق العمل، وزر طلب استشارة.",
+    "description": {
+        "ar": "قالب لمكاتب المحاماة والاستشارات والمحاسبة: مظهر رصين، مجالات الممارسة، فريق العمل، وزر طلب استشارة.",
+        "en": "A theme for law, consulting and accounting firms: a sober look, practice areas, the team, and a request-a-consultation button."
+    },
     "parent": null,
     "supports": [
         "rtl",

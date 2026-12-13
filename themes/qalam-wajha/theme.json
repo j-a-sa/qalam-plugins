@@ -1,10 +1,13 @@
 {
-    "name": "واجهة — Wajha",
+    "name": {"ar": "واجهة", "en": "Wajha"},
     "slug": "qalam-wajha",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "requires": {"qalam": ">=1.0.0"},
     "author": "Jumaat Alamal",
-    "description": "قالب للشركات والخدمات: هيدر ثابت بزر دعوة، صفحات هبوط بعرض كامل تعمل مع منشئ الصفحات، ومدونة أنيقة. زر الدعوة في الهيدر هو آخر عنصر في القائمة الرئيسية حين تضم ثلاثة عناصر أو أكثر، ويظهر الشعار في التذييل الداكن بنسخة فاتحة تلقائياً.",
+    "description": {
+        "ar": "قالب للشركات والخدمات: هيدر ثابت بزر دعوة، صفحات هبوط بعرض كامل تعمل مع منشئ الصفحات، ومدونة أنيقة. زر الدعوة في الهيدر هو آخر عنصر في القائمة الرئيسية حين تضم ثلاثة عناصر أو أكثر، ويظهر الشعار في التذييل الداكن بنسخة فاتحة تلقائياً.",
+        "en": "A theme for companies and services: a sticky header with a call-to-action button, full-width landing pages that work with the page builder, and an elegant blog. The header button is the last item of the main menu when it has three or more items, and the logo shows in a light version in the dark footer automatically."
+    },
     "parent": null,
     "supports": ["rtl", "ltr", "menus", "featured-image", "search", "dark-mode", "pagination", "full-width"],
     "credit_badge": "light",

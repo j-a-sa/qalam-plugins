@@ -1,10 +1,13 @@
 {
-    "name": "عقار — Aqar",
+    "name": {"ar": "عقار", "en": "Aqar"},
     "slug": "qalam-aqar",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "requires": {"qalam": ">=1.0.0"},
     "author": "Jumaat Alamal",
-    "description": "قالب للمكاتب العقارية والمطورين: واجهة بحث عن العقار، بطاقات عروض بالسعر والمساحة والحي، وصفحات مشاريع وخدمات.",
+    "description": {
+        "ar": "قالب للمكاتب العقارية والمطورين: واجهة بحث عن العقار، بطاقات عروض بالسعر والمساحة والحي، وصفحات مشاريع وخدمات.",
+        "en": "A theme for real estate agencies and developers: a property search front page, listing cards with price, size and neighbourhood, and project and service pages."
+    },
     "parent": null,
     "supports": [
         "rtl",

@@ -1,10 +1,13 @@
 {
-    "name": "عطاء — Ataa",
+    "name": {"ar": "عطاء", "en": "Ataa"},
     "slug": "qalam-ataa",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "requires": {"qalam": ">=1.0.0"},
     "author": "Jumaat Alamal",
-    "description": "قالب للجمعيات الخيرية والمؤسسات غير الربحية والمساجد: زر تبرع بارز، زخرفة هندسية هادئة، أرقام الأثر، وأخبار المبادرات.",
+    "description": {
+        "ar": "قالب للجمعيات الخيرية والمؤسسات غير الربحية والمساجد: زر تبرع بارز، زخرفة هندسية هادئة، أرقام الأثر، وأخبار المبادرات.",
+        "en": "A theme for charities, non-profits and mosques: a prominent donate button, calm geometric patterns, impact numbers and news about your initiatives."
+    },
     "parent": null,
     "supports": [
         "rtl",

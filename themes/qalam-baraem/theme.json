@@ -1,10 +1,13 @@
 {
-    "name": "براعم — Baraem",
+    "name": {"ar": "براعم", "en": "Baraem"},
     "slug": "qalam-baraem",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "requires": {"qalam": ">=1.0.0"},
     "author": "Jumaat Alamal",
-    "description": "قالب للمدارس ورياض الأطفال: ألوان مبهجة، الفصول والقبول والتسجيل، التقويم، وإعلانات أولياء الأمور.",
+    "description": {
+        "ar": "قالب للمدارس ورياض الأطفال: ألوان مبهجة، الفصول والقبول والتسجيل، التقويم، وإعلانات أولياء الأمور.",
+        "en": "A theme for schools and kindergartens: cheerful colours, classes, admissions and registration, a calendar, and announcements for parents."
+    },
     "parent": null,
     "supports": [
         "rtl",

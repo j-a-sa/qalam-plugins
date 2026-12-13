@@ -1,10 +1,13 @@
 {
-    "name": "سوق — Souq",
+    "name": {"ar": "سوق", "en": "Souq"},
     "slug": "qalam-souq",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "requires": {"qalam": ">=1.0.0"},
     "author": "Jumaat Alamal",
-    "description": "قالب متاجر وعلامات تجارية: هيدر بالشعار في المنتصف، شريط إعلان، صور كبيرة، وتصميم أنيق لصفحات المتجر والمنتجات.",
+    "description": {
+        "ar": "قالب متاجر وعلامات تجارية: هيدر بالشعار في المنتصف، شريط إعلان، صور كبيرة، وتصميم أنيق لصفحات المتجر والمنتجات.",
+        "en": "A theme for shops and brands: a centred logo header, an announcement bar, large images, and an elegant design for shop and product pages."
+    },
     "parent": null,
     "supports": ["rtl", "ltr", "menus", "featured-image", "search", "dark-mode", "pagination", "full-width", "store"],
     "credit_badge": "dark",

@@ -1,10 +1,13 @@
 {
-    "name": "منارة — Manara",
+    "name": {"ar": "منارة", "en": "Manara"},
     "slug": "qalam-manara",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "requires": {"qalam": ">=1.0.0"},
     "author": "Jumaat Alamal",
-    "description": "قالب للمساجد وحلقات تحفيظ القرآن: شريط إعلانات علوي، دروس وحلقات بتاريخ بارز، جداول للمواعيد، وتنسيق جاهز لمواقيت الصلاة.",
+    "description": {
+        "ar": "قالب للمساجد وحلقات تحفيظ القرآن: شريط إعلانات علوي، دروس وحلقات بتاريخ بارز، جداول للمواعيد، وتنسيق جاهز لمواقيت الصلاة.",
+        "en": "A theme for mosques and Quran memorisation circles: a top announcement bar, lessons and circles with prominent dates, schedule tables, and ready styling for prayer times."
+    },
     "parent": null,
     "supports": [
         "rtl",
