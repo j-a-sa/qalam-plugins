@@ -4,8 +4,15 @@ $root = dirname(__DIR__);
 $target = rtrim($argv[1] ?? '', '/\\');
 $withPrivate = in_array('--private', array_slice($argv, 2), true);
 
+$private = dirname($root).'/qalam-plugins-private';
+
 if ($target === '' || ! is_file($target.'/artisan')) {
     fwrite(STDERR, "Usage: php tools/sync.php <path-to-qalam> [--private]\n");
+    exit(1);
+}
+
+if ($withPrivate && ! is_dir($private)) {
+    fwrite(STDERR, "--private needs the qalam-plugins-private repo next to qalam-plugins: {$private}\n");
     exit(1);
 }
 
@@ -78,7 +85,7 @@ try {
         echo 'synced '.basename($dir).PHP_EOL;
     }
 
-    foreach ($withPrivate ? glob($root.'/private/*', GLOB_ONLYDIR) : [] as $dir) {
+    foreach ($withPrivate ? glob($private.'/*', GLOB_ONLYDIR) : [] as $dir) {
         $kind = is_file($dir.'/theme.json') ? 'themes' : 'plugins';
         replaceTree($dir, $target.'/'.$kind.'/'.basename($dir));
         echo 'synced private '.basename($dir).PHP_EOL;
