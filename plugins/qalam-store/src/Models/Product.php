@@ -48,15 +48,15 @@ class Product extends Model
         static::saved(function (Product $p) {
             app(PageCache::class)->flush();
             \App\Plugins\Hooks::doAction('qalam-store.product_saved', $p);
-            Addresses::changed(
-                $p->getOriginal('slug') !== null && $p->getOriginal('is_active') ? self::address((string) $p->getOriginal('slug')) : null,
-                $p->is_active ? self::address($p->slug) : null,
+            self::moved(
+                $p->getOriginal('slug') !== null && $p->getOriginal('is_active') ? (string) $p->getOriginal('slug') : null,
+                $p->is_active ? $p->slug : null,
             );
         });
         static::deleted(function (Product $p) {
             app(PageCache::class)->flush();
             \App\Plugins\Hooks::doAction('qalam-store.product_deleted', $p);
-            Addresses::changed($p->is_active ? self::address($p->slug) : null, null);
+            self::moved($p->is_active ? $p->slug : null, null);
         });
     }
 
@@ -71,11 +71,19 @@ class Product extends Model
         }
     }
 
-    private static function address(string $slug): string
+    private static function moved(?string $before, ?string $after): void
+    {
+        foreach (Locales::enabled() as $locale) {
+            Addresses::changed($before === null ? null : self::address($before, $locale), $after === null ? null : self::address($after, $locale));
+        }
+    }
+
+    private static function address(string $slug, string $locale): string
     {
         $plugin = app(\App\Plugins\PluginManager::class)->instance('qalam-store');
+        $path = '/'.($plugin ? $plugin->base() : 'store').'/'.rawurlencode($slug);
 
-        return '/'.($plugin ? $plugin->base() : 'store').'/'.rawurlencode($slug);
+        return in_array($locale, Locales::prefixed(), true) ? '/'.$locale.$path : $path;
     }
 
     public function variants(): HasMany

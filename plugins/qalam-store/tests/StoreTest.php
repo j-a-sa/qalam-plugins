@@ -568,3 +568,27 @@ it('serves the store in English under /en with hreflang and sitemap entries', fu
         ->assertSee('<xhtml:link rel="alternate" hreflang="en" href="'.url('/en/store/'.$mug).'"/>', false)
         ->assertSee('<loc>'.url('/en/store').'</loc>', false);
 });
+
+it('reports a product\'s old and new address in every language when its slug changes', function () {
+    app(Settings::class)->set('general.default_locale', 'ar');
+    app(Settings::class)->set('languages.enabled', ['ar', 'en']);
+    expect(app(PluginManager::class)->activate('qalam-seo'))->toBe([]);
+    $events = [];
+    \App\Plugins\Hooks::action('url.moved', function (string $from, string $to) use (&$events) {
+        $events[] = [$from, $to];
+    });
+    \App\Plugins\Hooks::action('url.gone', function (string $url) use (&$events) {
+        $events[] = [$url, null];
+    });
+
+    $this->plate->update(['slug' => 'serving-plate']);
+    $old = '/store/'.rawurlencode('طبق');
+
+    expect($events)->toBe([[$old, '/store/serving-plate'], ['/en'.$old, '/en/store/serving-plate']]);
+    $this->get('/en'.$old)->assertRedirect(url('/en/store/serving-plate'));
+    $this->get($old)->assertRedirect(url('/store/serving-plate'));
+
+    $events = [];
+    $this->plate->update(['is_active' => false]);
+    expect($events)->toBe([['/store/serving-plate', null], ['/en/store/serving-plate', null]]);
+});

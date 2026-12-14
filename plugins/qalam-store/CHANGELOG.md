@@ -12,6 +12,7 @@
 - Order pages mark gift card lines as outside the scope of VAT.
 - The store, cart, wishlist, product, order and subscription pages are served in every enabled language, under the language prefix (for example /en/store), with hreflang links and sitemap entries for each language. Orders placed in English open in English, and order addresses use the comma of the order's language.
 - The back link on a product page points the right way in Arabic.
+- When a product's address changes, the old address in every language (for example /en/store/old-name) is reported as moved, so the SEO plugin redirects each one to the new address.
 - Cancelling an order gives back the gift card balances and points spent on it, and disables the cards and takes back the points it earned. Reopening it reverses this, with an admin note for any shortfall.
 
 ## 1.0.0
