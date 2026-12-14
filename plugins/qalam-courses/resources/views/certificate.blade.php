@@ -6,7 +6,7 @@
         <p style="margin:0">{{ __('qalam-courses::messages.certify') }}</p>
         <p class="qc-name">{{ $name }}</p>
         <p style="margin:0">{{ __('qalam-courses::messages.completed_course') }}</p>
-        <p class="qc-course">«{{ $course }}»</p>
+        <p class="qc-course">{{ __('qalam-courses::messages.course_quoted', ['course' => $course]) }}</p>
         <p style="margin:0">{{ $date }}</p>
         <small>{{ __('qalam-courses::messages.verify', ['code' => $code]) }}<br><span dir="ltr">{{ $url }}</span></small>
     </div>

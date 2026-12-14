@@ -96,6 +96,10 @@ it('tracks progress, grades quizzes and issues a certificate', function () {
     auth('member')->logout();
     $this->get('/courses/certificate/'.$enrollment->certificate_code)->assertOk()->assertSee('نورة القحطاني')->assertSee('أساسيات Laravel')->assertHeader('X-Robots-Tag', 'noindex');
     $this->get('/courses/certificate/C-AAAAAAAAAA')->assertNotFound();
+    $this->get('/courses/certificate/'.$enrollment->certificate_code)->assertSee('«أساسيات Laravel»');
+    app(Settings::class)->set('general.default_locale', 'ar');
+    app(Settings::class)->set('languages.enabled', ['ar', 'en']);
+    $this->get('/en/courses/certificate/'.$enrollment->certificate_code)->assertOk()->assertSee('has completed the course')->assertSee('“أساسيات Laravel”')->assertDontSee('«');
 });
 
 it('keeps lessons in order when asked', function () {

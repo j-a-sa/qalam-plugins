@@ -42,6 +42,7 @@ return [
     'certificate' => 'Certificate of completion',
     'certify' => 'This certifies that',
     'completed_course' => 'has completed the course',
+    'course_quoted' => '“:course”',
     'verify' => 'Verification code: :code',
     'print' => 'Print or save as PDF',
     'mail_done_subject' => 'You finished :course',

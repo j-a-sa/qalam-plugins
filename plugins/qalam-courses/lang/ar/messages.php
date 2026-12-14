@@ -42,6 +42,7 @@ return [
     'certificate' => 'شهادة إتمام',
     'certify' => 'تشهد هذه الوثيقة بأن',
     'completed_course' => 'أتمّ دورة',
+    'course_quoted' => '«:course»',
     'verify' => 'رمز التحقق: :code',
     'print' => 'طباعة أو حفظ PDF',
     'mail_done_subject' => 'أتممت دورة :course',
