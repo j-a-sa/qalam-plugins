@@ -1,0 +1,21 @@
+{
+    "fields": [
+        {"key": "title", "type": "text", "label": {"ar": "اسم البودكاست", "en": "Podcast name"}},
+        {"key": "description", "type": "textarea", "label": {"ar": "وصف البودكاست", "en": "Podcast description"}, "help": {"ar": "يظهر في Apple Podcasts وSpotify وأعلى صفحة البودكاست.", "en": "Shown in Apple Podcasts, Spotify and at the top of the podcast page."}},
+        {"key": "author", "type": "text", "label": {"ar": "المقدّم أو الجهة", "en": "Host or publisher"}},
+        {"key": "owner_email", "type": "email", "label": {"ar": "بريد مالك البودكاست", "en": "Podcast owner email"}, "help": {"ar": "تستخدمه Apple وSpotify للتحقق من ملكيتك للبودكاست. يظهر داخل الخلاصة.", "en": "Apple and Spotify use it to confirm you own the podcast. It appears in the feed."}},
+        {"key": "cover", "type": "url", "label": {"ar": "رابط صورة الغلاف", "en": "Cover image link"}, "help": {"ar": "صورة مربعة JPG أو PNG بين 1400 و3000 بكسل. ارفعها في مكتبة الوسائط وألصق رابطها هنا.", "en": "A square JPG or PNG between 1400 and 3000 pixels. Upload it to the media library and paste its link here."}},
+        {"key": "category", "type": "select", "label": {"ar": "التصنيف", "en": "Category"}, "default": "Society & Culture", "options": {
+            "Arts": {"ar": "فنون", "en": "Arts"}, "Business": {"ar": "أعمال", "en": "Business"}, "Comedy": {"ar": "كوميديا", "en": "Comedy"}, "Education": {"ar": "تعليم", "en": "Education"},
+            "Health & Fitness": {"ar": "صحة ولياقة", "en": "Health & Fitness"}, "History": {"ar": "تاريخ", "en": "History"}, "Kids & Family": {"ar": "أطفال وعائلة", "en": "Kids & Family"},
+            "Leisure": {"ar": "ترفيه", "en": "Leisure"}, "Music": {"ar": "موسيقى", "en": "Music"}, "News": {"ar": "أخبار", "en": "News"}, "Religion & Spirituality": {"ar": "دين وروحانيات", "en": "Religion & Spirituality"},
+            "Science": {"ar": "علوم", "en": "Science"}, "Society & Culture": {"ar": "مجتمع وثقافة", "en": "Society & Culture"}, "Sports": {"ar": "رياضة", "en": "Sports"},
+            "Technology": {"ar": "تقنية", "en": "Technology"}, "True Crime": {"ar": "جرائم حقيقية", "en": "True Crime"}, "TV & Film": {"ar": "تلفزيون وأفلام", "en": "TV & Film"}
+        }},
+        {"key": "language", "type": "select", "label": {"ar": "لغة البودكاست", "en": "Podcast language"}, "default": "ar", "options": {"ar": {"ar": "العربية", "en": "Arabic"}, "en": {"ar": "الإنجليزية", "en": "English"}}},
+        {"key": "show_type", "type": "select", "label": {"ar": "ترتيب الحلقات", "en": "Episode order"}, "default": "episodic", "options": {"episodic": {"ar": "الأحدث أولاً (حلقات مستقلة)", "en": "Newest first (standalone episodes)"}, "serial": {"ar": "من الأولى (سلسلة متتابعة)", "en": "From the first (a series in order)"}}},
+        {"key": "explicit", "type": "toggle", "label": {"ar": "محتوى للكبار", "en": "Explicit content"}, "default": false},
+        {"key": "copyright", "type": "text", "label": {"ar": "حقوق النشر", "en": "Copyright"}},
+        {"key": "per_page", "type": "number", "label": {"ar": "عدد الحلقات في الصفحة", "en": "Episodes per page"}, "default": 12}
+    ]
+}

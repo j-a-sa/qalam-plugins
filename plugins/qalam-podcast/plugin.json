@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "البودكاست", "en": "Qalam Podcast"},
+    "slug": "qalam-podcast",
+    "version": "1.0.0",
+    "description": {
+        "ar": "انشر حلقات البودكاست من موقعك: رفع الملف الصوتي أو رابطه، والمواسم وأرقام الحلقات، وصفحة لكل حلقة بمشغّل صوتي، وبلوك مشغّل داخل الصفحات، وخلاصة RSS مقبولة في Apple Podcasts وSpotify.",
+        "en": "Publish podcast episodes from your site: upload the audio or link to it, seasons and episode numbers, a page with a player for each episode, a player block for any page, and an RSS feed accepted by Apple Podcasts and Spotify."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamPodcast\\Plugin",
+    "namespace": "QalamPodcast\\",
+    "permissions": ["db", "filesystem", "http-outbound", "admin-pages"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}
