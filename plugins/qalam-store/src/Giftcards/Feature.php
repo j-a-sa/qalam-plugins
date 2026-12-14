@@ -36,6 +36,7 @@ class Feature
         Hooks::filter('locales.servable', fn ($servable, string $path = '') => $servable || ($path === '/gift-cards/balance' && self::enabled()));
         Hooks::filter('frontend.not_found', fn ($response, $request = null) => $response ?? $feature->notFound($request));
         Hooks::filter('qalam-store.checkout.claim', fn (array $rows, Order $order) => $feature->claim($rows, $order), 20);
+        Hooks::filter('qalam-store.checkout.release', fn (array $rows, Order $order) => $feature->release($rows, $order), 20);
         Hooks::action('qalam-store.order_placed', fn (Order $order) => self::enabled() && $feature->placed($order));
         Hooks::action('qalam-store.order_paid', fn (Order $order) => $feature->paid($order));
         Hooks::action('qalam-store.order_status', fn (Order $order, string $status) => $feature->status($order, $status));
@@ -194,6 +195,21 @@ class Feature
 
             Card::move($card->id, -(int) $row['amount'], 'redeem', $order->id, $order->number);
             $rows[$i]['claimed'] = true;
+        }
+
+        return $rows;
+    }
+
+    /** Gives back to each card the part of what it paid that the order no longer needs. */
+    public function release(array $rows, Order $order): array
+    {
+        foreach ($rows as $i => $row) {
+            if (($row['source'] ?? null) !== self::SOURCE || ! preg_match('/^card:(\d+)$/', (string) ($row['ref'] ?? ''), $m) || (int) ($row['amount'] ?? 0) <= 0) {
+                continue;
+            }
+
+            Card::move((int) $m[1], (int) $row['amount'], 'refund', $order->id, $order->number);
+            $rows[$i]['released'] = true;
         }
 
         return $rows;

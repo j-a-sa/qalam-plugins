@@ -304,7 +304,13 @@ final class Billing
                 return 'pending';
             }
 
-            self::reprice($order, (string) $subscription->card_gateway);
+            if (! self::reprice($order, (string) $subscription->card_gateway)) {
+                return 'pending';
+            }
+
+            if ($order->fresh()?->payment_status === 'paid') {
+                return 'paid';
+            }
         }
 
         $subscription->forceFill(['charge_tries' => $subscription->charge_tries + 1, 'last_charge_at' => now()])->save();
@@ -468,17 +474,84 @@ final class Billing
         return ['subtotal' => $subtotal, 'shipping' => $shipping, 'fees' => $fees, 'vat' => $vat, 'total' => $inclusive ? $gross : $gross + $vat, 'rate' => $rate, 'inclusive' => $inclusive];
     }
 
-    /** Changes how an unpaid renewal order is paid, with the cash on delivery fee and VAT worked out again. */
-    public static function reprice(Order $order, string $method): void
+    /**
+     * Changes how an unpaid renewal order is paid, with the cash on delivery fee and VAT worked out again.
+     * Balances that paid part of it never pay more than the new total: what they paid over it goes back
+     * through the qalam-store.checkout.release filter in the same transaction, and an order they now pay
+     * in full is marked paid with no gateway. False, with nothing changed, when a balance cannot take its
+     * share back.
+     */
+    public static function reprice(Order $order, string $method): bool
     {
         $item = $order->items()->first();
 
         if (! $item || $order->payment_status !== 'unpaid' || $order->payment_method === $method) {
-            return;
+            return true;
         }
 
         $amounts = self::amounts((int) $item->unit_price, (int) $item->quantity, $method, (array) $order->address, true, (int) $order->shipping);
-        $order->update(['payment_method' => $method, 'fees' => $amounts['fees'], 'vat' => $amounts['vat'], 'total' => $amounts['total']]);
+
+        try {
+            DB::transaction(function () use ($order, $method, $amounts) {
+                $locked = Order::query()->whereKey($order->id)->lockForUpdate()->first();
+
+                if (! $locked || $locked->payment_status !== 'unpaid') {
+                    throw new RuntimeException('renewal reprice');
+                }
+
+                [$adjustments, $prepaid] = self::release($locked, (int) $amounts['total']);
+                $locked->update(['payment_method' => $method, 'fees' => $amounts['fees'], 'vat' => $amounts['vat'], 'total' => $amounts['total'], 'adjustments' => $adjustments, 'prepaid' => $prepaid]);
+            });
+        } catch (RuntimeException) {
+            $order->refresh();
+
+            return false;
+        }
+
+        $order->refresh();
+
+        if ($order->payment_status === 'unpaid' && (int) $order->prepaid > 0 && $order->due() <= 0) {
+            $order->update(['payment_status' => 'paid', 'paid_at' => now(), 'payment_reference' => 'balance', 'status' => 'processing']);
+        }
+
+        return true;
+    }
+
+    /**
+     * The order's adjustment rows and prepaid amount once its "paid by" rows are cut to the new total,
+     * the last row first. The cut parts go back through the release filter, which must release every one.
+     */
+    private static function release(Order $order, int $total): array
+    {
+        $adjustments = (array) $order->adjustments;
+        $excess = (int) $order->prepaid - $total;
+        $released = [];
+
+        for ($i = count($adjustments) - 1; $i >= 0 && $excess > 0; $i--) {
+            $row = $adjustments[$i];
+
+            if (! is_array($row) || ($row['kind'] ?? null) !== 'tender' || (int) ($row['amount'] ?? 0) <= 0) {
+                continue;
+            }
+
+            $take = min($excess, (int) $row['amount']);
+            $excess -= $take;
+            $released[] = ['amount' => $take, 'released' => false] + $row;
+            $adjustments[$i]['amount'] = (int) $row['amount'] - $take;
+        }
+
+        if ($released !== []) {
+            $done = Hooks::applyTypedFilters('array', 'qalam-store.checkout.release', $released, $order);
+
+            if (count($done) !== count($released) || collect($done)->contains(fn ($row) => ! is_array($row) || ($row['released'] ?? false) !== true)) {
+                throw new RuntimeException('renewal release');
+            }
+        }
+
+        $adjustments = array_values(array_filter($adjustments, fn ($row) => ! is_array($row) || ($row['kind'] ?? null) !== 'tender' || (int) ($row['amount'] ?? 0) > 0));
+        $prepaid = array_sum(array_map(fn ($row) => (int) $row['amount'], array_filter($adjustments, fn ($row) => is_array($row) && ($row['kind'] ?? null) === 'tender')));
+
+        return [$adjustments ?: null, min($prepaid, max(0, $total))];
     }
 
     /** Keeps the token of the card that paid a subscription order, for the renewals. Never card details. */

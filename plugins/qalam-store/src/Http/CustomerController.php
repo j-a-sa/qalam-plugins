@@ -201,8 +201,15 @@ class CustomerController
             return redirect()->to($subscription->url().'&done=payment_open');
         }
 
-        Billing::reprice($order, $gateway->id());
+        if (! Billing::reprice($order, $gateway->id())) {
+            return redirect()->to($subscription->url().'&done=invalid');
+        }
+
         $order->refresh();
+
+        if ($order->payment_status === 'paid') {
+            return redirect()->to($order->url());
+        }
 
         $subscription->forceFill(['payment_method' => $gateway->id()])->save();
         $redirect = $gateway->start($order);

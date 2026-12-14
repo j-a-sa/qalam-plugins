@@ -315,3 +315,74 @@ it('lets store credit used on a subscription\'s first order pay its renewals too
     $renewal->update(['status' => 'cancelled']);
     expect($credit->fresh()->balance)->toBe($left);
 });
+
+function qgcCreditRenewal(string $method, int $topUp): array
+{
+    expect(app(PluginManager::class)->activate('qalam-memberships'))->toBe([]);
+    app(Settings::class)->set('plugin.qalam-store', ['cod_fee' => 10] + app(Settings::class)->get('plugin.qalam-store'));
+    $member = \QalamMemberships\Models\Member::query()->create(['name' => 'سارة', 'email' => 'sara@example.com', 'password' => 'secret-pass-123', 'email_verified_at' => now()]);
+    [$credit] = qgcCard(2000, ['kind' => 'credit', 'email' => 'sara@example.com']);
+    $plan = Product::query()->create(['name' => 'صندوق شهري', 'price' => 3000, 'subscription_interval' => 'month']);
+
+    test()->actingAs($member, 'member');
+    test()->postJson('/store/checkout', qgcCheckout([$plan->id => 1], ['method' => $method, 'extras' => ['giftcard_credit' => '1']]))->assertOk();
+    Order::query()->sole()->update(['payment_status' => 'paid', 'paid_at' => now(), 'status' => 'processing']);
+    Card::move($credit->id, $topUp, 'adjust');
+
+    $subscription = \QalamStore\Models\Subscription::query()->sole();
+    test()->travelTo($subscription->next_payment_at->copy()->addMinute());
+    \QalamStore\Subscriptions\Billing::run();
+
+    return [$subscription->fresh(), Order::query()->where('renewal_period', 1)->sole(), $credit];
+}
+
+function qgcPayRenewal(\QalamStore\Models\Subscription $subscription, string $method): \Illuminate\Testing\TestResponse
+{
+    return test()->post('/store/subscription/pay', ['id' => $subscription->id, 't' => $subscription->token, 'method' => $method]);
+}
+
+it('keeps renewal credit within the total when switching to a method with a fee and back', function () {
+    [$subscription, $renewal, $credit] = qgcCreditRenewal('bank', 5000);
+    expect($renewal->total)->toBe(5500)->and($renewal->prepaid)->toBe(5000)->and($renewal->due())->toBe(500)->and($credit->fresh()->balance)->toBe(0);
+
+    qgcPayRenewal($subscription, 'cod')->assertRedirect($renewal->url());
+    $renewal->refresh();
+    expect($renewal->payment_method)->toBe('cod')->and($renewal->total)->toBe(6500)->and($renewal->prepaid)->toBe(5000)->and($renewal->due())->toBe(1500)
+        ->and($renewal->payment_status)->toBe('unpaid')->and($credit->fresh()->balance)->toBe(0);
+
+    qgcPayRenewal($subscription, 'bank')->assertRedirect($renewal->url());
+    $renewal->refresh();
+    expect($renewal->total)->toBe(5500)->and($renewal->prepaid)->toBe(5000)->and($renewal->due())->toBe(500)
+        ->and($renewal->adjustmentRows('tender')[0]['amount'])->toBe(5000)->and($credit->fresh()->balance)->toBe(0)
+        ->and($credit->entries()->where('order_id', $renewal->id)->where('type', 'refund')->exists())->toBeFalse();
+});
+
+it('gives back the credit a smaller total no longer needs and completes the renewal without a gateway', function () {
+    [$subscription, $renewal, $credit] = qgcCreditRenewal('cod', 6000);
+    $due = $subscription->next_payment_at->copy();
+    expect($renewal->payment_method)->toBe('cod')->and($renewal->total)->toBe(6500)->and($renewal->prepaid)->toBe(6000)->and($renewal->due())->toBe(500);
+
+    qgcPayRenewal($subscription, 'bank')->assertRedirect($renewal->url());
+    $renewal->refresh();
+
+    expect($renewal->total)->toBe(5500)->and($renewal->prepaid)->toBe(5500)->and($renewal->due())->toBe(0)
+        ->and($renewal->payment_status)->toBe('paid')->and($renewal->payment_reference)->toBe('balance')->and($renewal->status)->toBe('processing')
+        ->and($renewal->adjustmentRows('tender')[0]['amount'])->toBe(5500)
+        ->and($credit->fresh()->balance)->toBe(500)
+        ->and($credit->entries()->where('order_id', $renewal->id)->where('type', 'refund')->sole()->amount)->toBe(500)
+        ->and($subscription->fresh()->next_payment_at->toDateString())->toBe($due->copy()->addMonthNoOverflow()->toDateString());
+
+    $renewal->update(['status' => 'cancelled']);
+    expect($credit->fresh()->balance)->toBe(6000);
+});
+
+it('leaves the renewal as it was when the credit cannot be given back', function () {
+    [$subscription, $renewal, $credit] = qgcCreditRenewal('cod', 6000);
+    Hooks::filter('qalam-store.checkout.release', fn (array $rows) => array_map(fn ($row) => ['released' => false] + $row, $rows), 30);
+
+    qgcPayRenewal($subscription, 'bank')->assertRedirect($subscription->url().'&done=invalid');
+    $renewal->refresh();
+
+    expect($renewal->payment_method)->toBe('cod')->and($renewal->total)->toBe(6500)->and($renewal->prepaid)->toBe(6000)
+        ->and($renewal->payment_status)->toBe('unpaid')->and($credit->fresh()->balance)->toBe(0);
+});
