@@ -1,0 +1,10 @@
+{
+    "fields": [
+        {"key": "earn_rate", "type": "number", "label": {"ar": "النقاط لكل ريال", "en": "Points per riyal"}, "default": 1, "help": {"ar": "تُحسب على قيمة المنتجات بعد الخصم، دون الشحن.", "en": "Counted on the products after discounts, without shipping."}},
+        {"key": "point_value", "type": "number", "label": {"ar": "قيمة 100 نقطة بالريال", "en": "Value of 100 points in riyals"}, "default": 5},
+        {"key": "min_points", "type": "number", "label": {"ar": "أقل عدد نقاط يُستعمل", "en": "Fewest points that can be used"}, "default": 100},
+        {"key": "max_percent", "type": "number", "label": {"ar": "أقصى نسبة تدفعها النقاط من الطلب", "en": "Largest share of an order points can pay (%)"}, "default": 50},
+        {"key": "referrer_points", "type": "number", "label": {"ar": "نقاط صاحب الدعوة", "en": "Points for the member who invites"}, "default": 200},
+        {"key": "referee_points", "type": "number", "label": {"ar": "نقاط العضو المدعو", "en": "Points for the invited member"}, "default": 100, "help": {"ar": "تُمنح النقاط للطرفين عند دفع أول طلب للعضو المدعو.", "en": "Both get their points when the invited member's first order is paid."}}
+    ]
+}

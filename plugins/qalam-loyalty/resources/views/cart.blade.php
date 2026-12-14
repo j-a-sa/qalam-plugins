@@ -1,0 +1,1 @@
+<label class="qly-cart" style="display:flex;gap:.5rem;align-items:center;font-weight:400;margin:.2rem 0 .6rem"><input type="checkbox" name="extras[loyalty_points]" value="1" data-qs-extra> {{ __('qalam-loyalty::messages.use_points', ['count' => number_format($points), 'amount' => $worth]) }}</label>

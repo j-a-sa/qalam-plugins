@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "نقاط الولاء", "en": "Qalam Loyalty"},
+    "slug": "qalam-loyalty",
+    "version": "1.0.0",
+    "description": {
+        "ar": "يكسب أعضاؤك نقاطاً على كل طلب مدفوع ويخصمونها من طلباتهم القادمة، ولكل عضو رابط دعوة يمنحه ومن دعاه نقاطاً عند أول طلب. صفحة نقاط لكل عضو، وسجل كامل في لوحة التحكم مع تعديل يدوي.",
+        "en": "Members earn points on every paid order and spend them on the next one. Each member has an invite link that gives points to both sides on the friend's first order. A points page for every member and a full ledger in the admin, with manual adjustments."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamLoyalty\\Plugin",
+    "namespace": "QalamLoyalty\\",
+    "permissions": ["db", "admin-pages"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0", "plugins": ["qalam-store:>=1.1.0", "qalam-memberships:>=1.0.0"]}
+}
