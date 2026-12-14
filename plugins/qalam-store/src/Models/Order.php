@@ -3,6 +3,7 @@
 namespace QalamStore\Models;
 
 use App\Plugins\Hooks;
+use App\Support\Locales;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
@@ -118,7 +119,7 @@ class Order extends Model
 
     public function url(): string
     {
-        return url('/'.app(\App\Plugins\PluginManager::class)->instance('qalam-store')->base().'/order/'.$this->number.'?t='.$this->token);
+        return Locales::url('/'.app(\App\Plugins\PluginManager::class)->instance('qalam-store')->base().'/order/'.$this->number, $this->locale ?: Locales::default()).'?t='.$this->token;
     }
 
     public static function statusLabels(): array

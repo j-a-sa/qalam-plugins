@@ -4,6 +4,7 @@ namespace QalamStore\Http;
 
 use App\Http\Controllers\FrontendController;
 use App\Plugins\PluginManager;
+use App\Support\Locales;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -136,7 +137,7 @@ class CustomerController
                 'cancel_url' => route('qalam-store.subscription-cancel'),
                 'card_url' => route('qalam-store.subscription-card'),
                 'pay_url' => route('qalam-store.subscription-pay'),
-                'base_url' => url('/'.$plugin->base()),
+                'base_url' => Locales::url('/'.$plugin->base()),
             ],
             'labels' => collect(['subscription', 'status', 'next_payment', 'renewals_done', 'card_saved', 'remove_card', 'remove_card_confirm', 'cancel', 'cancel_confirm', 'renewal_orders', 'pay_renewal', 'pay_now', 'payment_method', 'no_card'])
                 ->mapWithKeys(fn ($k) => [$k => $t($k)])->all() + collect(['order_number', 'invoice_date', 'total', 'payment_status', 'order_status', 'continue'])

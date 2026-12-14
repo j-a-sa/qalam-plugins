@@ -5,6 +5,7 @@ namespace QalamStore\Models;
 use App\Core\Arabic\ArabicText;
 use App\Core\Cache\PageCache;
 use App\Core\Content\Addresses;
+use App\Support\Locales;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -128,7 +129,7 @@ class Product extends Model
             'id' => $this->id,
             'name' => $this->name,
             'slug' => $this->slug,
-            'url' => url('/'.$base.'/'.rawurlencode($this->slug)),
+            'url' => Locales::url('/'.$base.'/'.rawurlencode($this->slug)),
             'category' => (string) $this->category,
             'summary' => (string) $this->summary,
             'price' => Money::format($this->fromPrice()[0]),

@@ -19,7 +19,7 @@
     <p>{{ __('qalam-store::messages.payment', [], $order->locale) }}: {{ $method }}</p>
     @if ($admin)
         <p>{{ $order->customer_name }} · <span dir="ltr">{{ $order->phone }}</span> @if ($order->email)· {{ $order->email }}@endif</p>
-        <p>{{ implode('، ', array_filter((array) $order->address)) }}</p>
+        <p>{{ implode($dir === 'rtl' ? '، ' : ', ', array_filter((array) $order->address)) }}</p>
         @if ($order->notes)<p>{{ $order->notes }}</p>@endif
     @else
         {!! $instructions !!}

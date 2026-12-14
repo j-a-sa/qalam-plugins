@@ -11,20 +11,28 @@ use QalamStore\Loyalty\LoyaltyController;
 
 $base = app(PluginManager::class)->instance('qalam-store')?->base() ?? 'store';
 
-Route::withoutMiddleware('web')->middleware('frontend')->prefix($base)->group(function () {
-    Route::get('/', [StoreController::class, 'index'])->name('qalam-store.index');
-    Route::get('/cart', [StoreController::class, 'cart'])->name('qalam-store.cart');
-    Route::get('/wishlist', [StoreController::class, 'wishlist'])->name('qalam-store.wishlist');
-    Route::get('/order/{number}', [StoreController::class, 'order'])->where('number', 'QS-\d{4}-\d+')->name('qalam-store.order');
-    Route::get('/order/{number}/download/{item}', [\QalamStore\Http\CustomerController::class, 'download'])->where('number', 'QS-\d{4}-\d+')->whereNumber('item')->name('qalam-store.download');
-    Route::get('/subscription/{id}', [\QalamStore\Http\CustomerController::class, 'subscription'])->whereNumber('id')->name('qalam-store.subscription');
-    Route::get('/{slug}', [StoreController::class, 'product'])->where('slug', '[^/]+')->name('qalam-store.product');
-});
+$pages = function () use ($base) {
+    Route::withoutMiddleware('web')->middleware('frontend')->prefix($base)->group(function () {
+        Route::get('/', [StoreController::class, 'index'])->name('index');
+        Route::get('/cart', [StoreController::class, 'cart'])->name('cart');
+        Route::get('/wishlist', [StoreController::class, 'wishlist'])->name('wishlist');
+        Route::get('/order/{number}', [StoreController::class, 'order'])->where('number', 'QS-\d{4}-\d+')->name('order');
+        Route::get('/order/{number}/download/{item}', [\QalamStore\Http\CustomerController::class, 'download'])->where('number', 'QS-\d{4}-\d+')->whereNumber('item')->name('download');
+        Route::get('/subscription/{id}', [\QalamStore\Http\CustomerController::class, 'subscription'])->whereNumber('id')->name('subscription');
+        Route::get('/{slug}', [StoreController::class, 'product'])->where('slug', '[^/]+')->name('product');
+    });
+
+    Route::withoutMiddleware(['web', ValidateCsrfToken::class])->prefix($base)->group(function () {
+        Route::post('/quote', [StoreController::class, 'quote'])->middleware([StartSessionWhenPresent::class, 'throttle:60,1,qalam-store-quote'])->name('quote');
+        Route::post('/wishlist/items', [StoreController::class, 'wishlistItems'])->middleware('throttle:60,1,qalam-store-wishlist')->name('wishlist-items');
+        Route::post('/checkout', [StoreController::class, 'checkout'])->middleware(StartSessionWhenPresent::class)->name('checkout');
+    });
+};
+
+Route::name('qalam-store.')->group($pages);
+Route::prefix('{locale}')->where(['locale' => Locales::routePattern()])->middleware(LanguagePrefix::class)->name('qalam-store.localized.')->group($pages);
 
 Route::withoutMiddleware(['web', ValidateCsrfToken::class])->prefix($base)->group(function () {
-    Route::post('/quote', [StoreController::class, 'quote'])->middleware([StartSessionWhenPresent::class, 'throttle:60,1,qalam-store-quote'])->name('qalam-store.quote');
-    Route::post('/wishlist/items', [StoreController::class, 'wishlistItems'])->middleware('throttle:60,1,qalam-store-wishlist')->name('qalam-store.wishlist-items');
-    Route::post('/checkout', [StoreController::class, 'checkout'])->middleware(StartSessionWhenPresent::class)->name('qalam-store.checkout');
     Route::post('/review', [\QalamStore\Http\CustomerController::class, 'review'])->middleware('throttle:10,1,qalam-store-review')->name('qalam-store.review');
     Route::post('/subscription/cancel', [\QalamStore\Http\CustomerController::class, 'cancelSubscription'])->middleware('throttle:10,1,qalam-store-subscription')->name('qalam-store.subscription-cancel');
     Route::post('/subscription/card', [\QalamStore\Http\CustomerController::class, 'removeCard'])->middleware('throttle:10,1,qalam-store-subscription')->name('qalam-store.subscription-card');

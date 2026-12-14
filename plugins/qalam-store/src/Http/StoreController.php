@@ -5,6 +5,7 @@ namespace QalamStore\Http;
 use App\Http\Controllers\FrontendController;
 use App\Plugins\Hooks;
 use App\Plugins\PluginManager;
+use App\Support\Locales;
 use App\Themes\ThemeRenderer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -49,14 +50,14 @@ class StoreController
         return app(ThemeRenderer::class)->render(['@qalam-store/index'], [
             'store' => [
                 'title' => $title,
-                'base_url' => url('/'.$base),
-                'cart_url' => url('/'.$base.'/cart'),
-                'wishlist_url' => $this->wishlistOn() ? url('/'.$base.'/wishlist') : null,
+                'base_url' => Locales::url('/'.$base),
+                'cart_url' => Locales::url('/'.$base.'/cart'),
+                'wishlist_url' => $this->wishlistOn() ? Locales::url('/'.$base.'/wishlist') : null,
                 'categories' => Product::categories(),
                 'products' => Product::query()->visible()->with('variants')->orderByDesc('is_featured')->orderBy('sort')->orderByDesc('id')->get()->map(fn (Product $p) => $p->toCard($base))->all(),
             ],
             'labels' => $this->labels(),
-            'seo' => ['title' => $title, 'canonical' => url('/'.$base)],
+            'seo' => ['title' => $title, 'canonical' => Locales::url('/'.$base)],
         ]);
     }
 
@@ -105,7 +106,7 @@ class StoreController
 
         return app(ThemeRenderer::class)->render(['@qalam-store/product'], [
             'product' => $page,
-            'store' => ['base_url' => url('/'.$base), 'cart_url' => url('/'.$base.'/cart'), 'wishlist_url' => $this->wishlistOn() ? url('/'.$base.'/wishlist') : null, 'back_arrow' => qalam_dir() === 'rtl' ? '→' : '←'],
+            'store' => ['base_url' => Locales::url('/'.$base), 'cart_url' => Locales::url('/'.$base.'/cart'), 'wishlist_url' => $this->wishlistOn() ? Locales::url('/'.$base.'/wishlist') : null, 'back_arrow' => qalam_dir() === 'rtl' ? '→' : '←'],
             'schema' => json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG),
             'labels' => $this->labels(),
             'seo' => ['title' => $product->name, 'description' => $product->summary, 'image' => $page['cover'], 'canonical' => $page['url'], 'type' => 'product'],
@@ -129,7 +130,7 @@ class StoreController
         $base = $this->plugin()->base();
 
         return app(ThemeRenderer::class)->render(['@qalam-store/wishlist'], [
-            'store' => ['base_url' => url('/'.$base), 'items_url' => url('/'.$base.'/wishlist/items')],
+            'store' => ['base_url' => Locales::url('/'.$base), 'items_url' => Locales::url('/'.$base.'/wishlist/items')],
             'labels' => $this->labels(),
             'seo' => ['title' => __('qalam-store::messages.wishlist'), 'noindex' => true],
         ]);
@@ -160,9 +161,9 @@ class StoreController
 
         return app(ThemeRenderer::class)->render(['@qalam-store/cart'], [
             'store' => [
-                'base_url' => url('/'.$base),
-                'quote_url' => url('/'.$base.'/quote'),
-                'checkout_url' => url('/'.$base.'/checkout'),
+                'base_url' => Locales::url('/'.$base),
+                'quote_url' => Locales::url('/'.$base.'/quote'),
+                'checkout_url' => Locales::url('/'.$base.'/checkout'),
                 'token' => \App\Core\Security\AntiBot::token(),
                 'terms_url' => filter_var($plugin->setting('terms_url'), FILTER_VALIDATE_URL) ? $plugin->setting('terms_url') : null,
                 'methods' => array_values(array_map(fn ($g) => ['id' => $g->id(), 'label' => $g->label(), 'description' => $g->description()], Gateways::available($plugin))),
@@ -430,7 +431,7 @@ class StoreController
                 'customer' => $order->customer_name,
                 'phone' => $order->phone,
                 'email' => (string) $order->email,
-                'address' => implode('، ', array_filter([$address['building'] ?? null, $address['street'] ?? null, $address['district'] ?? null, $address['city'] ?? null, $address['postal_code'] ?? null])),
+                'address' => implode(qalam_dir() === 'rtl' ? '، ' : ', ', array_filter([$address['building'] ?? null, $address['street'] ?? null, $address['district'] ?? null, $address['city'] ?? null, $address['postal_code'] ?? null])),
                 'items' => $order->items->map(fn ($i) => ['name' => $i->name, 'quantity' => $i->quantity, 'unit' => Money::format($i->unit_price), 'total' => Money::format($i->total), 'note' => $i->tax_category === 'O' ? __('qalam-store::giftcards.out_of_scope') : ''])->all(),
                 'downloads' => $order->downloadsOpen() ? $order->items->filter(fn ($i) => $i->download_id)->map(fn ($i) => ['name' => $i->name, 'url' => route('qalam-store.download', ['number' => $order->number, 'item' => $i->id, 't' => $order->token])])->values()->all() : [],
                 'reviews' => $paid && (bool) $plugin->setting('reviews_enabled', true) ? $order->items->filter(fn ($i) => $i->product_id)->unique('product_id')->map(fn ($i) => ['product' => $i->product_id, 'name' => preg_replace('/ — .*$/u', '', $i->name), 'done' => isset($reviewed[$i->product_id])])->values()->all() : [],
@@ -452,7 +453,7 @@ class StoreController
                 'seller_vat' => (string) $order->seller_vat,
                 'qr' => $qr,
                 'official' => $official ? ['number' => (string) $official['number'], 'url' => (string) $official['url']] : null,
-                'base_url' => url('/'.$plugin->base()),
+                'base_url' => Locales::url('/'.$plugin->base()),
                 'subscription_url' => $order->subscription_id ? \QalamStore\Models\Subscription::query()->find($order->subscription_id)?->url() : null,
             ],
             'labels' => $this->labels() + ['view_subscription' => __('qalam-store::subscriptions.view_subscription')],

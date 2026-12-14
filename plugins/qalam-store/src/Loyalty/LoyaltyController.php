@@ -45,7 +45,7 @@ class LoyaltyController
                         'positive' => $e->points > 0,
                         'note' => (string) $e->note,
                     ])->all(),
-                    'store' => url('/'.app(PluginManager::class)->instance('qalam-store')?->base()),
+                    'store' => Locales::url('/'.app(PluginManager::class)->instance('qalam-store')?->base()),
                 ])->render(),
             ],
             'seo' => ['title' => $t('page_title'), 'noindex' => true],

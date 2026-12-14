@@ -3,6 +3,7 @@
 namespace QalamStore\Models;
 
 use App\Plugins\PluginManager;
+use App\Support\Locales;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -61,7 +62,7 @@ class Subscription extends Model
     {
         $plugin = app(PluginManager::class)->instance('qalam-store');
 
-        return url('/'.($plugin ? $plugin->base() : 'store').'/subscription/'.$this->id.'?t='.$this->token);
+        return Locales::url('/'.($plugin ? $plugin->base() : 'store').'/subscription/'.$this->id, $this->locale ?: Locales::default()).'?t='.$this->token;
     }
 
     public function ended(): bool

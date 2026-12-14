@@ -5,6 +5,7 @@ namespace QalamStore;
 use App\Demo\CoverArt;
 use App\Plugins\Hooks;
 use App\Plugins\Plugin as BasePlugin;
+use App\Support\Locales;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\Storage;
 use QalamStore\Blocks\ProductsBlock;
@@ -19,11 +20,13 @@ class Plugin extends BasePlugin
 {
     public function register(): void
     {
+        Hooks::filter('locales.servable', fn ($servable, string $path = '') => $servable || $path === '/'.$this->base() || str_starts_with($path, '/'.$this->base().'/'));
+        Hooks::filter('frontend.not_found', fn ($response, $request = null) => $response ?? $this->notFound($request));
         Hooks::filter('customers.sources', fn (array $sources) => $sources + ['store' => true]);
         Hooks::filter('customers.records', fn (array $rows) => array_merge($rows, self::customerRows()));
         Hooks::filter('sitemap.urls', fn (array $urls) => array_merge($urls, $this->sitemap()));
         Hooks::filter('content.blocks', fn (string $html) => $this->expand($html));
-        Hooks::filter('theme.header', fn (string $html) => $html.view('qalam-store::cart-link', ['url' => url('/'.$this->base().'/cart'), 'label' => __('qalam-store::messages.cart')])->render(), 60);
+        Hooks::filter('theme.header', fn (string $html) => $html.view('qalam-store::cart-link', ['url' => Locales::url('/'.$this->base().'/cart'), 'label' => __('qalam-store::messages.cart')])->render(), 60);
         \QalamStore\Giftcards\Feature::register();
         \QalamStore\Loyalty\Feature::register();
     }
@@ -71,14 +74,39 @@ class Plugin extends BasePlugin
         return preg_match('/^[a-z0-9\-]{2,40}$/', $base) ? $base : 'store';
     }
 
+    private function notFound($request): mixed
+    {
+        if (! $request || Locales::fromRequest($request) === null || Locales::strip($request->path()) !== '/'.$this->base()) {
+            return null;
+        }
+
+        return app(\QalamStore\Http\StoreController::class)->index($request);
+    }
+
     public function sitemap(): array
     {
         $base = $this->base();
+        $entries = [['path' => '/'.$base, 'lastmod' => Product::query()->max('updated_at')]];
 
-        return array_merge(
-            [['loc' => url('/'.$base), 'lastmod' => Product::query()->max('updated_at')]],
-            Product::query()->visible()->get(['slug', 'updated_at'])->map(fn ($p) => ['loc' => url('/'.$base.'/'.rawurlencode($p->slug)), 'lastmod' => $p->updated_at])->all(),
-        );
+        foreach (Product::query()->visible()->get(['slug', 'updated_at']) as $product) {
+            $entries[] = ['path' => '/'.$base.'/'.rawurlencode($product->slug), 'lastmod' => $product->updated_at];
+        }
+
+        $urls = [];
+
+        foreach ($entries as $entry) {
+            $alternates = [];
+
+            foreach (Locales::enabled() as $locale) {
+                $alternates[$locale] = Locales::url($entry['path'], $locale);
+            }
+
+            foreach ($alternates as $loc) {
+                $urls[] = ['loc' => $loc, 'lastmod' => $entry['lastmod'], 'alternates' => $alternates];
+            }
+        }
+
+        return $urls;
     }
 
     public function expand(string $html): string
@@ -96,7 +124,7 @@ class Plugin extends BasePlugin
 
             return $products->isEmpty() ? '' : view('qalam-store::grid', [
                 'products' => $products->map(fn (Product $p) => $p->toCard($this->base()))->all(),
-                'all' => url('/'.$this->base()),
+                'all' => Locales::url('/'.$this->base()),
             ])->render();
         }, $html);
     }

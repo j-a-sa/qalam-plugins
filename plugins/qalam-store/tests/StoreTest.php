@@ -532,3 +532,39 @@ it('keeps a wishlist and returns only visible products for it', function () {
     $this->get('/store/wishlist')->assertNotFound();
     $this->get('/store/'.$this->mug->slug)->assertOk()->assertDontSee('data-qs-wish=', false);
 });
+
+it('serves the store in English under /en with hreflang and sitemap entries', function () {
+    app(Settings::class)->set('general.default_locale', 'ar');
+    app(Settings::class)->set('languages.enabled', ['ar', 'en']);
+    $mug = rawurlencode($this->mug->slug);
+
+    $this->get('/en/store')->assertOk()
+        ->assertSee('<html lang="en" dir="ltr"', false)->assertSee('</span> Wishlist</a>', false)->assertSee('aria-pressed="true">All</button>', false)
+        ->assertSee('href="'.url('/en/store/'.$mug).'"', false)
+        ->assertSee('href="'.url('/en/store/cart').'"', false)
+        ->assertSee('<link rel="canonical" href="'.url('/en/store').'">', false)
+        ->assertSee('<link rel="alternate" hreflang="ar" href="'.url('/store').'">', false)
+        ->assertSee('<link rel="alternate" hreflang="en" href="'.url('/en/store').'">', false);
+
+    $this->get('/en/store/'.$mug)->assertOk()
+        ->assertSee('<span aria-hidden="true">←</span> Store', false)
+        ->assertSee('<link rel="alternate" hreflang="ar" href="'.url('/store/'.$mug).'">', false)
+        ->assertSee('<link rel="alternate" hreflang="en" href="'.url('/en/store/'.$mug).'">', false);
+
+    $this->get('/en/store/cart')->assertOk()->assertSee('Your cart is empty.')->assertSee(json_encode(url('/en/store/checkout')), false);
+    $this->get('/en/store/wishlist')->assertOk()->assertSee('data-items="'.url('/en/store/wishlist/items').'"', false);
+    $this->postJson('/en/store/wishlist/items', ['ids' => [$this->mug->id]])->assertOk()->assertJsonPath('items.0.url', url('/en/store/'.$mug));
+    $this->postJson('/en/store/quote', ['items' => [$this->mug->id => 1], 'method' => 'bank'])->assertOk();
+
+    $reply = $this->postJson('/en/store/checkout', qsCheckout([$this->mug->id => 1]))->assertOk()->assertJson(['ok' => true]);
+    $order = Order::query()->latest('id')->firstOrFail();
+
+    expect($order->locale)->toBe('en')
+        ->and($reply->json('redirect'))->toStartWith(url('/en/store/order/'.$order->number).'?t=');
+    $this->get($order->url())->assertOk()->assertSee('Thank you, we received your order.')->assertSee('2929, التحلية, العليا, الرياض, 12211')->assertSee('<html lang="en" dir="ltr"', false);
+
+    $this->get('/sitemap.xml')->assertOk()
+        ->assertSee('<loc>'.url('/en/store/'.$mug).'</loc>', false)
+        ->assertSee('<xhtml:link rel="alternate" hreflang="en" href="'.url('/en/store/'.$mug).'"/>', false)
+        ->assertSee('<loc>'.url('/en/store').'</loc>', false);
+});
