@@ -89,4 +89,5 @@ it('keeps the visitor language on a multilingual site', function () {
     $this->get('/en/download/'.$open->slug)->assertDownload('b.pdf');
     $this->get('/en/download/'.$file->slug)->assertRedirect(url('/en/members/login').'?return='.rawurlencode('/en/download/'.$file->slug));
     $this->get('/download/'.$file->slug)->assertRedirect(url('/members/login').'?return='.rawurlencode('/download/'.$file->slug));
+    $this->get('/sitemap.xml')->assertOk()->assertSee('<loc>'.e(url('/en/downloads')).'</loc>', false)->assertSee('<xhtml:link rel="alternate" hreflang="ar" href="'.e(url('/downloads')).'"/>', false);
 });
