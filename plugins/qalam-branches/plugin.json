@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "الفروع", "en": "Qalam Branches"},
+    "slug": "qalam-branches",
+    "version": "1.0.0",
+    "description": {
+        "ar": "صفحة لفروعك مع البحث حسب المدينة: العنوان والهاتف وواتساب وأوقات العمل لكل يوم (بفترتين إن شئت)، وشارة «مفتوح الآن»، وخريطة واتجاهات، وبيانات منظمة تُظهر فروعك في نتائج Google وخرائطها.",
+        "en": "A page for your branches with a city filter: address, phone, WhatsApp and opening hours for each day (two shifts if you like), an \"open now\" badge, a map and directions, and structured data that helps your branches show in Google search and Maps."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamBranches\\Plugin",
+    "namespace": "QalamBranches\\",
+    "permissions": ["db", "filesystem", "admin-pages"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

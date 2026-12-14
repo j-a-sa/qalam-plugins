@@ -1,0 +1,17 @@
+{
+    "fields": [
+        {"key": "title_ar", "type": "text", "label": {"ar": "عنوان الصفحة (عربي)", "en": "Page title (Arabic)"}, "default": "فروعنا"},
+        {"key": "title_en", "type": "text", "label": {"ar": "عنوان الصفحة (إنجليزي)", "en": "Page title (English)"}, "default": "Our branches"},
+        {"key": "intro_ar", "type": "textarea", "label": {"ar": "مقدمة الصفحة (عربي)", "en": "Page intro (Arabic)"}},
+        {"key": "intro_en", "type": "textarea", "label": {"ar": "مقدمة الصفحة (إنجليزي)", "en": "Page intro (English)"}},
+        {"key": "business_type", "type": "select", "label": {"ar": "نوع النشاط (للبيانات المنظمة)", "en": "Business type (for structured data)"}, "default": "LocalBusiness", "options": {
+            "LocalBusiness": {"ar": "نشاط تجاري عام", "en": "Local business"}, "Store": {"ar": "متجر", "en": "Store"}, "Restaurant": {"ar": "مطعم", "en": "Restaurant"},
+            "CafeOrCoffeeShop": {"ar": "مقهى", "en": "Café"}, "Bakery": {"ar": "مخبز", "en": "Bakery"}, "MedicalClinic": {"ar": "عيادة", "en": "Medical clinic"}, "Dentist": {"ar": "عيادة أسنان", "en": "Dentist"},
+            "Pharmacy": {"ar": "صيدلية", "en": "Pharmacy"}, "BeautySalon": {"ar": "صالون تجميل", "en": "Beauty salon"}, "AutoRepair": {"ar": "صيانة سيارات", "en": "Car repair"},
+            "RealEstateAgent": {"ar": "مكتب عقار", "en": "Real estate agent"}, "TravelAgency": {"ar": "وكالة سفر", "en": "Travel agency"}, "EducationalOrganization": {"ar": "جهة تعليمية", "en": "Educational organization"},
+            "ProfessionalService": {"ar": "خدمات مهنية", "en": "Professional service"}
+        }},
+        {"key": "country", "type": "text", "label": {"ar": "رمز الدولة", "en": "Country code"}, "default": "SA", "help": {"ar": "رمز من حرفين مثل SA أو AE.", "en": "Two letters, like SA or AE."}},
+        {"key": "map_embed", "type": "toggle", "label": {"ar": "عرض خريطة Google في صفحة الفرع", "en": "Show a Google map on each branch page"}, "default": true}
+    ]
+}
