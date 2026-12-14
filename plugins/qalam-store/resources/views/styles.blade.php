@@ -7,7 +7,6 @@
     .qs-card__body{display:grid;gap:.3rem;padding:.8rem .9rem 1rem}
     .qs-price{font-weight:700;color:var(--q-primary,#0f3d3e)}
     .qs-price s{font-weight:400;opacity:.55;font-size:.88em;margin-inline-start:.35rem}
-    .qs-back__arrow{display:inline-block}[dir=rtl] .qs-back__arrow{transform:scaleX(-1)}
     .qs-badge{justify-self:start;font-size:.75rem;padding:.1rem .5rem;border-radius:1rem;background:#fee2e2;color:#991b1b}
     .qs-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.75rem 1.4rem;border:0;border-radius:.65rem;background:var(--q-primary,#0f3d3e);color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
     .qs-btn[disabled]{opacity:.55;cursor:not-allowed}

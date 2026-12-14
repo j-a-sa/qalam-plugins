@@ -105,7 +105,7 @@ class StoreController
 
         return app(ThemeRenderer::class)->render(['@qalam-store/product'], [
             'product' => $page,
-            'store' => ['base_url' => url('/'.$base), 'cart_url' => url('/'.$base.'/cart'), 'wishlist_url' => $this->wishlistOn() ? url('/'.$base.'/wishlist') : null],
+            'store' => ['base_url' => url('/'.$base), 'cart_url' => url('/'.$base.'/cart'), 'wishlist_url' => $this->wishlistOn() ? url('/'.$base.'/wishlist') : null, 'back_arrow' => qalam_dir() === 'rtl' ? '→' : '←'],
             'schema' => json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG),
             'labels' => $this->labels(),
             'seo' => ['title' => $product->name, 'description' => $product->summary, 'image' => $page['cover'], 'canonical' => $page['url'], 'type' => 'product'],

@@ -6,7 +6,7 @@
 <article class="q-wrap q-wrap--wide" style="padding-block:2rem 3rem">
     {{ include('@qalam-store/_styles.twig') }}
     <script type="application/ld+json">{{ schema|raw }}</script>
-    <p style="margin:0 0 1rem"><a href="{{ store.base_url }}"><span class="qs-back__arrow" aria-hidden="true">←</span> {{ labels.back }}</a></p>
+    <p style="margin:0 0 1rem"><a href="{{ store.base_url }}"><span aria-hidden="true">{{ store.back_arrow }}</span> {{ labels.back }}</a></p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;align-items:start">
         <div>
             {% if product.images %}

@@ -53,7 +53,8 @@ it('lists products and shows product pages with structured data', function () {
     $this->get('/store/'.$this->mug->slug)->assertOk()
         ->assertSee('"@type":"Product"', false)
         ->assertSee('"price":"100.00"', false)
-        ->assertSee('data-qs-add="'.$this->mug->id.'"', false);
+        ->assertSee('data-qs-add="'.$this->mug->id.'"', false)
+        ->assertSee('<span aria-hidden="true">→</span> المتجر', false);
 
     $this->get('/store/missing')->assertNotFound();
     $this->get('/sitemap.xml')->assertSee('/store/'.rawurlencode($this->mug->slug), false);
