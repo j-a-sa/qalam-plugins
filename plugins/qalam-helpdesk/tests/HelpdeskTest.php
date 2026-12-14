@@ -69,7 +69,7 @@ it('shows a ticket only with its key and lets the customer reply, download and c
     $this->get('/support/t/'.$ticket->reference)->assertNotFound();
     $this->get('/support/t/'.$ticket->reference.'?k=wrong')->assertNotFound();
     $page = $this->get('/support/t/'.$ticket->reference.'?k='.$key)->assertOk()
-        ->assertSee('أول رسالة')->assertSee('جرّبي إعادة تعيين كلمة المرور')->assertDontSee('ملاحظة سرية للفريق')->assertSee('تم الرد')
+        ->assertSee('<div class="qh-body">أول رسالة</div>', false)->assertSee('جرّبي إعادة تعيين كلمة المرور')->assertDontSee('ملاحظة سرية للفريق')->assertSee('تم الرد')
         ->assertHeader('Referrer-Policy', 'no-referrer');
     expect($page->headers->get('X-Robots-Tag'))->toBe('noindex');
 
@@ -135,7 +135,7 @@ it('gives staff the ticket pages and keeps others out', function () {
     Desk::staffReply($ticket, $admin, 'ملاحظة داخلية مهمة', true);
 
     $this->actingAs($admin)->get('/admin/qalam-helpdesk')->assertOk()->assertSee('مشكلة الدفع');
-    $this->actingAs($admin)->get('/admin/qalam-helpdesk/'.$ticket->id)->assertOk()->assertSee('لم يكتمل الدفع')->assertSee('ملاحظة داخلية مهمة');
+    $this->actingAs($admin)->get('/admin/qalam-helpdesk/'.$ticket->id)->assertOk()->assertSee('<div style="white-space:pre-wrap">لم يكتمل الدفع</div>', false)->assertSee('ملاحظة داخلية مهمة');
     $file = $ticket->messages()->whereNotNull('file_path')->firstOrFail();
     $this->actingAs($admin)->get('/qalam-helpdesk/file/'.$file->id)->assertOk();
 

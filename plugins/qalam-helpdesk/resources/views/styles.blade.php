@@ -17,9 +17,10 @@
     .qh-meta{display:flex;gap:.4rem;flex-wrap:wrap;font-size:.85rem;margin:.2rem 0 1rem}
     .qh-tag{padding:.2rem .6rem;border-radius:1rem;background:rgba(127,127,127,.14)}
     .qh-thread{display:grid;gap:.7rem}
-    .qh-msg{padding:.8rem 1rem;border-radius:.8rem;border:1px solid var(--q-border,rgba(0,0,0,.1));white-space:pre-wrap;line-height:1.8}
+    .qh-msg{padding:.8rem 1rem;border-radius:.8rem;border:1px solid var(--q-border,rgba(0,0,0,.1));line-height:1.8}
+    .qh-body{white-space:pre-wrap}
     .qh-msg.qh-staff{background:rgba(15,61,62,.06);border-color:rgba(15,61,62,.25)}
-    .qh-who{font-size:.8rem;opacity:.7;margin-bottom:.3rem;white-space:normal}
+    .qh-who{font-size:.8rem;opacity:.7;margin-bottom:.3rem}
     .qh-file{display:inline-block;margin-top:.4rem;font-size:.9rem}
     .qh-hp{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap}
 </style>

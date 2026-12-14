@@ -12,12 +12,13 @@
     </x-filament::section>
     <div style="display:flex;flex-direction:column;gap:.7rem;max-width:820px">
         @foreach ($this->thread() as $message)
-            <div style="padding:.8rem 1rem;border-radius:.8rem;white-space:pre-wrap;line-height:1.8;{{ $message->internal ? 'background:#fffbeb;border:1px dashed #d97706' : ($message->author === 'staff' ? 'background:#ecfdf3' : 'background:rgba(127,127,127,.1)') }}">
-                <div style="font-size:.75rem;opacity:.7;margin-bottom:.3rem;white-space:normal">
+            <div style="padding:.8rem 1rem;border-radius:.8rem;line-height:1.8;{{ $message->internal ? 'background:#fffbeb;border:1px dashed #d97706' : ($message->author === 'staff' ? 'background:#ecfdf3' : 'background:rgba(127,127,127,.1)') }}">
+                <div style="font-size:.75rem;opacity:.7;margin-bottom:.3rem">
                     {{ $message->author === 'staff' ? ($message->user?->name ?? __('qalam-helpdesk::messages.team')) : $ticket->name }}
                     @if ($message->internal) · {{ __('qalam-helpdesk::messages.internal') }}@endif
                     · {{ qalam_admin_date($message->created_at) }}
-                </div>{{ $message->body }}
+                </div>
+                <div style="white-space:pre-wrap">{{ $message->body }}</div>
                 @if ($message->file_path)<div style="white-space:normal"><a href="{{ route('qalam-helpdesk.file', $message->id) }}" style="text-decoration:underline">📎 {{ $message->file_name }}</a></div>@endif
             </div>
         @endforeach

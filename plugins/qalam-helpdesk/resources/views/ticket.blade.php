@@ -9,7 +9,8 @@
     <div class="qh-thread">
         @foreach ($messages as $message)
             <div class="qh-msg {{ $message->author === 'staff' ? 'qh-staff' : '' }}">
-                <div class="qh-who">{{ $message->author === 'staff' ? __('qalam-helpdesk::messages.team') : $ticket->name }} · {{ qalam_date($message->created_at, true) }}</div>{{ $message->body }}
+                <div class="qh-who">{{ $message->author === 'staff' ? __('qalam-helpdesk::messages.team') : $ticket->name }} · {{ qalam_date($message->created_at, true) }}</div>
+                <div class="qh-body">{{ $message->body }}</div>
                 @if ($message->file_path)<div><a class="qh-file" href="{{ route('qalam-helpdesk.file', ['message' => $message->id, 'k' => $key]) }}" rel="nofollow">📎 {{ $message->file_name }}</a></div>@endif
             </div>
         @endforeach
