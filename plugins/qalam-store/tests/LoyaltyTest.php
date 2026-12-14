@@ -219,3 +219,27 @@ it('takes points off the first order of a subscription, not its renewals', funct
     \QalamStore\Subscriptions\Billing::run();
     expect((int) Order::query()->where('renewal_period', 1)->sole()->discount)->toBe(0);
 });
+
+it('knows the signed-in member on the cart and checkout requests a browser sends', function () {
+    Account::move($this->member->id, 1000, 'adjust');
+    $login = $this->post('/members/login', ['email' => 'sara@example.com', 'password' => 'secret-pass-123', '_t' => Crypt::encryptString((string) (now()->timestamp - 30))]);
+    $cookie = $login->getCookie(config('session.cookie'), false);
+    expect($cookie)->not->toBeNull();
+    $this->app['auth']->forgetGuards();
+    $this->app['session.store']->flush();
+
+    $quote = $this->withCredentials()->withUnencryptedCookie(config('session.cookie'), $cookie->getValue())
+        ->postJson('/store/quote', ['items' => [$this->mug->id => 1], 'extras' => ['loyalty_points' => '1']])->assertOk();
+    expect($quote->json('adjustments.0.source'))->toBe('loyalty');
+
+    $this->app['auth']->forgetGuards();
+    $this->app['session.store']->flush();
+    $this->withCredentials()->withUnencryptedCookie(config('session.cookie'), $cookie->getValue())
+        ->postJson('/store/checkout', qlCheckout([$this->mug->id => 1], ['extras' => ['loyalty_points' => '1']]))->assertOk();
+    expect((int) Order::query()->sole()->discount)->toBe(5000)->and(Account::for($this->member->id)->points)->toBe(0);
+
+    $this->app['auth']->forgetGuards();
+    $this->app['session.store']->flush();
+    $this->unencryptedCookies = [];
+    $this->postJson('/store/quote', ['items' => [$this->mug->id => 1], 'extras' => ['loyalty_points' => '1']])->assertJsonPath('adjustments', []);
+});

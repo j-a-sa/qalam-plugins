@@ -3,6 +3,7 @@
 use App\Plugins\PluginManager;
 use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 use App\Http\Middleware\LanguagePrefix;
+use App\Http\Middleware\StartSessionWhenPresent;
 use App\Support\Locales;
 use Illuminate\Support\Facades\Route;
 use QalamStore\Http\StoreController;
@@ -21,9 +22,9 @@ Route::withoutMiddleware('web')->middleware('frontend')->prefix($base)->group(fu
 });
 
 Route::withoutMiddleware(['web', ValidateCsrfToken::class])->prefix($base)->group(function () {
-    Route::post('/quote', [StoreController::class, 'quote'])->middleware('throttle:60,1,qalam-store-quote')->name('qalam-store.quote');
+    Route::post('/quote', [StoreController::class, 'quote'])->middleware([StartSessionWhenPresent::class, 'throttle:60,1,qalam-store-quote'])->name('qalam-store.quote');
     Route::post('/wishlist/items', [StoreController::class, 'wishlistItems'])->middleware('throttle:60,1,qalam-store-wishlist')->name('qalam-store.wishlist-items');
-    Route::post('/checkout', [StoreController::class, 'checkout'])->name('qalam-store.checkout');
+    Route::post('/checkout', [StoreController::class, 'checkout'])->middleware(StartSessionWhenPresent::class)->name('qalam-store.checkout');
     Route::post('/review', [\QalamStore\Http\CustomerController::class, 'review'])->middleware('throttle:10,1,qalam-store-review')->name('qalam-store.review');
     Route::post('/subscription/cancel', [\QalamStore\Http\CustomerController::class, 'cancelSubscription'])->middleware('throttle:10,1,qalam-store-subscription')->name('qalam-store.subscription-cancel');
     Route::post('/subscription/card', [\QalamStore\Http\CustomerController::class, 'removeCard'])->middleware('throttle:10,1,qalam-store-subscription')->name('qalam-store.subscription-card');
