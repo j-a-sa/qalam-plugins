@@ -19,7 +19,19 @@ class Order extends Model
 
     protected function casts(): array
     {
-        return ['address' => 'array', 'paid_at' => 'datetime', 'prices_include_vat' => 'boolean', 'vat_rate' => 'float', 'subscription_terms' => 'array'];
+        return ['address' => 'array', 'paid_at' => 'datetime', 'prices_include_vat' => 'boolean', 'vat_rate' => 'float', 'subscription_terms' => 'array', 'adjustments' => 'array'];
+    }
+
+    /** What is left to pay through the payment method once store credit and the like paid their part. */
+    public function due(): int
+    {
+        return max(0, (int) $this->total - (int) $this->prepaid);
+    }
+
+    /** The order's discount and "paid by" lines that plugins added at checkout. */
+    public function adjustmentRows(string $kind): array
+    {
+        return array_values(array_filter((array) $this->adjustments, fn ($row) => is_array($row) && ($row['kind'] ?? null) === $kind));
     }
 
     public function subscription(): \Illuminate\Database\Eloquent\Relations\BelongsTo

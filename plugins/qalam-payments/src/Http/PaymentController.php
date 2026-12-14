@@ -40,7 +40,7 @@ class PaymentController extends Controller
         app()->setLocale($order->locale ?: app()->getLocale());
         Reconcile::lazy();
 
-        if ($order->payment_status !== 'unpaid' || $order->status === 'cancelled' || (int) $order->total < $provider->minimum() || $this->savedCardCharging($order)) {
+        if ($order->payment_status !== 'unpaid' || $order->status === 'cancelled' || $order->due() < $provider->minimum() || $this->savedCardCharging($order)) {
             return redirect()->to($order->url());
         }
 
@@ -54,7 +54,7 @@ class PaymentController extends Controller
             if ($brand === null) {
                 return response(view('qalam-payments::choose', [
                     'order' => $order,
-                    'amount' => Currency::format((int) $order->total),
+                    'amount' => Currency::format($order->due()),
                     'choices' => array_map(fn (string $key) => ['label' => __('qalam-payments::messages.brand_'.$key), 'url' => $request->fullUrlWithQuery(['brand' => $key])], array_keys($brands)),
                 ]));
             }
@@ -85,7 +85,7 @@ class PaymentController extends Controller
     private function attempt(Order $order, Provider $provider, ?string $brand): Attempt|string|null
     {
         $open = Attempt::query()->where('order_id', $order->id)->where('gateway', $provider->id())->where('brand', $brand)->whereIn('status', ['created', 'pending'])
-            ->where('amount', (int) $order->total)->whereNotNull('remote_id')->where('created_at', '>', now()->subMinutes($provider->lifetime()))->latest('id')->first();
+            ->where('amount', $order->due())->whereNotNull('remote_id')->where('created_at', '>', now()->subMinutes($provider->lifetime()))->latest('id')->first();
 
         if ($open) {
             return $open;
@@ -100,7 +100,7 @@ class PaymentController extends Controller
             'order_id' => $order->id,
             'gateway' => $provider->id(),
             'brand' => $brand,
-            'amount' => (int) $order->total,
+            'amount' => $order->due(),
             'currency' => Currency::code(),
         ]);
 

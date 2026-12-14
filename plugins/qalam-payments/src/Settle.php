@@ -9,7 +9,7 @@ use QalamStore\Models\Order;
 /**
  * Applies a verified gateway result to the order. The order is marked paid only when the gateway
  * reports the payment as paid for exactly the amount and currency this attempt asked for, and that
- * amount is still the order total. A payment for an order the store already cancelled reserves the
+ * amount is still what the order leaves to pay. A payment for an order the store already cancelled reserves the
  * stock again; when the stock is gone the order stays cancelled and staff are told to refund it.
  */
 final class Settle
@@ -43,7 +43,7 @@ final class Settle
 
             $reference = mb_substr($result->reference, 0, 120);
 
-            if ($result->amount !== (int) $attempt->amount || strtoupper($result->currency) !== $attempt->currency || (int) $attempt->amount !== (int) $order->total) {
+            if ($result->amount !== (int) $attempt->amount || strtoupper($result->currency) !== $attempt->currency || (int) $attempt->amount !== $order->due()) {
                 $attempt->update(['status' => 'mismatch']);
                 self::note($order, __('qalam-payments::messages.note_mismatch', ['reference' => $reference]));
                 Log::warning('Payment amount or currency does not match the order', ['order' => $order->number, 'gateway' => $attempt->gateway]);

@@ -57,10 +57,13 @@
             <tfoot>
                 <tr><td colspan="3">{{ labels.subtotal }}</td><td class="num">{{ order.subtotal }}</td></tr>
                 {% if order.discount %}<tr><td colspan="3">{{ labels.discount }}{% if order.coupon %} (<bdi dir="ltr">{{ order.coupon }}</bdi>){% endif %}</td><td class="num">{{ order.discount }}</td></tr>{% endif %}
+                {% for row in order.adjustments %}<tr><td colspan="3">{{ row.label }}</td><td class="num">{{ row.amount }}</td></tr>{% endfor %}
                 <tr><td colspan="3">{{ labels.shipping }}</td><td class="num">{{ order.shipping }}</td></tr>
                 {% if order.fees %}<tr><td colspan="3">{{ labels.cod_fee }}</td><td class="num">{{ order.fees }}</td></tr>{% endif %}
                 {% if order.vat %}<tr><td colspan="3">{{ order.vat_label }}</td><td class="num">{{ order.vat }}</td></tr>{% endif %}
                 <tr><th colspan="3">{{ order.vat ? labels.total_with_vat : labels.total }}</th><th class="num">{{ order.total }}</th></tr>
+                {% for row in order.tenders %}<tr><td colspan="3">{{ row.label }}</td><td class="num">{{ row.amount }}</td></tr>{% endfor %}
+                {% if order.amount_due %}<tr><th colspan="3">{{ labels.amount_due }}</th><th class="num">{{ order.amount_due }}</th></tr>{% endif %}
             </tfoot>
         </table>
         <div style="margin-top:1rem;font-size:.92rem">

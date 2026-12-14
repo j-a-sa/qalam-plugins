@@ -400,3 +400,24 @@ it('never settles a refunded payment again', function () {
             ->and($order->fresh()->payment_status)->toBe('refunded');
     }
 });
+
+it('charges the card only what a balance left to pay, and settles only that amount', function () {
+    \App\Plugins\Hooks::filter('qalam-store.quote.tenders', fn (array $rows) => [...$rows, ['source' => 'test-balance', 'label' => 'رصيد', 'amount' => 5000]]);
+    \App\Plugins\Hooks::filter('qalam-store.checkout.claim', fn (array $rows) => array_map(fn (array $row) => ['claimed' => true] + $row, $rows));
+    $order = qpOrder('moyasar');
+    $invoice = ['id' => '8f1c2d3e-4b5a-4c6d-8e7f-9a0b1c2d3e4f', 'url' => 'https://checkout.moyasar.com/invoices/8f1c', 'status' => 'initiated', 'amount' => 7500, 'currency' => 'SAR', 'payments' => []];
+    Http::fake([
+        Moyasar::API.'/invoices' => Http::response($invoice, 201),
+        Moyasar::API.'/invoices/*' => fn () => Http::response($GLOBALS['qpInvoice']),
+    ]);
+
+    expect($order->total)->toBe(12500)->and((int) $order->prepaid)->toBe(5000)->and($order->due())->toBe(7500);
+    $this->get(qpPayUrl($order))->assertRedirect($invoice['url']);
+    Http::assertSent(fn (HttpRequest $r) => $r->url() === Moyasar::API.'/invoices' && $r['amount'] === 7500);
+    $attempt = Attempt::query()->sole();
+    expect($attempt->amount)->toBe(7500);
+
+    $GLOBALS['qpInvoice'] = ['status' => 'paid', 'payments' => [['id' => 'pay-77', 'status' => 'paid']]] + $invoice;
+    $this->get($attempt->returnUrl())->assertRedirect($order->url());
+    expect($order->fresh())->payment_status->toBe('paid')->status->toBe('processing');
+});

@@ -200,4 +200,9 @@ return [
     'refund_failed' => 'The payment gateway refused the refund: :reason',
     'customer_rating' => 'Rating',
     'review_body' => 'Text',
+    'amount_due' => 'Left to pay',
+    'nothing_due' => 'Your balance covers this order: there is nothing left to pay.',
+    'adjustment_failed' => 'We could not apply your balance to this order. Please try again.',
+    'adjustments' => 'Balances and discounts',
+    'method_balance' => 'Paid from balance',
 ];

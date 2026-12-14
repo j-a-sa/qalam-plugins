@@ -9,6 +9,12 @@
             <tr><td style="padding:6px 0">{{ __('qalam-store::messages.discount', [], $order->locale) }}</td><td style="padding:6px 0;text-align:end">{{ $discount }}</td></tr>
         @endif
         <tr><td style="padding:8px 0;font-weight:bold">{{ __('qalam-store::messages.total', [], $order->locale) }}</td><td style="padding:8px 0;font-weight:bold;text-align:end">{{ $total }}</td></tr>
+        @foreach ($tenders ?? [] as $row)
+            <tr><td style="padding:6px 0">{{ $row['label'] }}</td><td style="padding:6px 0;text-align:end">{{ $row['amount'] }}</td></tr>
+        @endforeach
+        @if (! empty($amount_due))
+            <tr><td style="padding:8px 0;font-weight:bold">{{ __('qalam-store::messages.amount_due', [], $order->locale) }}</td><td style="padding:8px 0;font-weight:bold;text-align:end">{{ $amount_due }}</td></tr>
+        @endif
     </table>
     <p>{{ __('qalam-store::messages.payment', [], $order->locale) }}: {{ $method }}</p>
     @if ($admin)

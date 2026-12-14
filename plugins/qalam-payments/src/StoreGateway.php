@@ -40,13 +40,13 @@ class StoreGateway implements Gateway
     /** Sends the shopper to pay. An order that costs nothing (a full discount) needs no card and is marked paid. */
     public function start(Order $order): ?Response
     {
-        if ((int) $order->total <= 0) {
+        if ($order->due() <= 0) {
             $order->update(['payment_status' => 'paid', 'paid_at' => now(), 'payment_reference' => 'free', 'status' => $order->status === 'pending' ? 'processing' : $order->status]);
 
             return null;
         }
 
-        return (int) $order->total < $this->provider->minimum() ? null : redirect()->to($this->payUrl($order));
+        return $order->due() < $this->provider->minimum() ? null : redirect()->to($this->payUrl($order));
     }
 
     public function instructions(Order $order): string
@@ -65,7 +65,7 @@ class StoreGateway implements Gateway
             }
         }
 
-        if ((int) $order->total < $this->provider->minimum()) {
+        if ($order->due() < $this->provider->minimum()) {
             return '<p>'.e(__('qalam-payments::messages.amount_too_small')).'</p>';
         }
 
@@ -122,7 +122,7 @@ class StoreGateway implements Gateway
      */
     public function chargeSaved(Order $order, array $card): string
     {
-        if (! $this->provider->chargesSavedCards() || (int) $order->total < $this->provider->minimum()) {
+        if (! $this->provider->chargesSavedCards() || $order->due() < $this->provider->minimum()) {
             return 'unsupported';
         }
 
@@ -158,7 +158,7 @@ class StoreGateway implements Gateway
             'order_id' => $order->id,
             'gateway' => $this->provider->id(),
             'brand' => 'token',
-            'amount' => (int) $order->total,
+            'amount' => $order->due(),
             'currency' => \App\Core\Business\Currency::code(),
         ]);
 

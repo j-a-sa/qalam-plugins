@@ -200,4 +200,9 @@ return [
     'refund_failed' => 'رفضت جهة الدفع الاسترداد: :reason',
     'customer_rating' => 'التقييم',
     'review_body' => 'النص',
+    'amount_due' => 'المتبقي للدفع',
+    'nothing_due' => 'رصيدك يغطي هذا الطلب، فلا يبقى شيء للدفع.',
+    'adjustment_failed' => 'تعذّر خصم رصيدك لهذا الطلب. حاول مرة أخرى.',
+    'adjustments' => 'الأرصدة والخصومات',
+    'method_balance' => 'مدفوع من الرصيد',
 ];

@@ -34,7 +34,7 @@ class StoreController
 
     private function labels(): array
     {
-        return collect(['all', 'add_to_cart', 'added', 'view_cart', 'out_of_stock_short', 'cart', 'empty_cart', 'continue', 'quantity', 'remove', 'subtotal', 'shipping', 'cod_fee', 'total', 'discount', 'coupon', 'coupon_apply', 'checkout', 'name', 'phone', 'email', 'city', 'district', 'street', 'building', 'postal_code', 'notes', 'payment', 'place_order', 'placing', 'agree', 'returns_policy', 'sku', 'back', 'network', 'optional', 'price', 'product', 'empty_store', 'order', 'order_received', 'order_number', 'order_status', 'payment_status', 'invoice', 'invoice_title', 'seller', 'vat_number', 'invoice_date', 'unit_price', 'line_total', 'vat_amount', 'total_with_vat', 'customer', 'delivery_address', 'how_to_pay', 'invoice_number', 'download_invoice', 'tracking', 'track_shipment', 'from', 'choose_option', 'reviews', 'write_review', 'rating', 'review_text', 'send_review', 'review_thanks', 'review_invalid', 'reviewed', 'your_downloads', 'download', 'wishlist', 'add_to_wishlist', 'in_wishlist', 'empty_wishlist'])
+        return collect(['all', 'add_to_cart', 'added', 'view_cart', 'out_of_stock_short', 'cart', 'empty_cart', 'continue', 'quantity', 'remove', 'subtotal', 'shipping', 'cod_fee', 'total', 'discount', 'coupon', 'coupon_apply', 'checkout', 'name', 'phone', 'email', 'city', 'district', 'street', 'building', 'postal_code', 'notes', 'payment', 'place_order', 'placing', 'agree', 'returns_policy', 'sku', 'back', 'network', 'optional', 'price', 'product', 'empty_store', 'order', 'order_received', 'order_number', 'order_status', 'payment_status', 'invoice', 'invoice_title', 'seller', 'vat_number', 'invoice_date', 'unit_price', 'line_total', 'vat_amount', 'total_with_vat', 'customer', 'delivery_address', 'how_to_pay', 'invoice_number', 'download_invoice', 'tracking', 'track_shipment', 'from', 'choose_option', 'reviews', 'write_review', 'rating', 'review_text', 'send_review', 'review_thanks', 'review_invalid', 'reviewed', 'your_downloads', 'download', 'wishlist', 'add_to_wishlist', 'in_wishlist', 'empty_wishlist', 'amount_due', 'nothing_due'])
             ->mapWithKeys(fn ($k) => [$k => __('qalam-store::messages.'.$k)])
             ->all();
     }
@@ -168,6 +168,7 @@ class StoreController
                 'methods' => array_values(array_map(fn ($g) => ['id' => $g->id(), 'label' => $g->label(), 'description' => $g->description()], Gateways::available($plugin))),
                 'locale' => $locale,
                 'captcha' => (string) Hooks::applyFilters('captcha.widget', '', 'store.checkout'),
+                'fields' => (string) Hooks::applyTypedFilters('string', 'qalam-store.cart.fields', '', $locale),
             ],
             'labels' => $this->labels(),
             'seo' => ['title' => __('qalam-store::messages.cart'), 'noindex' => true],
@@ -190,7 +191,7 @@ class StoreController
             RateLimiter::hit($key, 60);
         }
 
-        $quote = $pricing->quote((array) $request->input('items', []), (string) $request->input('method'), (string) $request->input('coupon', ''), mb_substr(trim((string) $request->input('city', '')), 0, 80));
+        $quote = $pricing->quote((array) $request->input('items', []), (string) $request->input('method'), (string) $request->input('coupon', ''), mb_substr(trim((string) $request->input('city', '')), 0, 80), true, self::context($request));
 
         return response()->json($pricing->present($quote, $plugin->base()));
     }
@@ -251,10 +252,7 @@ class StoreController
         }
 
         $gateway = Gateways::find($plugin, (string) $request->input('method'));
-
-        if (! $gateway || ! $gateway->available()) {
-            $errors[] = $t('invalid_method');
-        }
+        $gateway = $gateway && $gateway->available() ? $gateway : null;
 
         if (filter_var($plugin->setting('terms_url'), FILTER_VALIDATE_URL) && ! $request->boolean('agree')) {
             $errors[] = $t('must_agree');
@@ -272,7 +270,16 @@ class StoreController
                 $keys = array_map(fn ($key) => explode(':', (string) $key), array_keys($items));
                 Product::query()->whereKey(array_map(fn (array $k) => (int) $k[0], $keys))->lockForUpdate()->get();
                 Variant::query()->whereKey(array_map(fn (array $k) => (int) ($k[1] ?? 0), $keys))->lockForUpdate()->get();
-                $quote = (new Pricing($plugin))->quote($items, $gateway->id(), (string) $request->input('coupon', ''), $data['city'], false);
+                $context = self::context($request);
+                $quote = (new Pricing($plugin))->quote($items, $gateway?->id(), (string) $request->input('coupon', ''), $data['city'], false, $context);
+
+                if (! $gateway && $quote['amount_due'] > 0) {
+                    throw new RuntimeException(__('qalam-store::messages.invalid_method'));
+                }
+
+                if ($quote['notices'] !== []) {
+                    throw new RuntimeException(implode(' ', array_column($quote['notices'], 'message')));
+                }
 
                 if ($quote['coupon_error'] !== null) {
                     throw new RuntimeException(__('qalam-store::messages.'.$quote['coupon_error']));
@@ -301,7 +308,7 @@ class StoreController
                 $seller = Seller::details($plugin);
                 $order = Order::query()->create([
                     'status' => 'pending',
-                    'payment_method' => $gateway->id(),
+                    'payment_method' => $gateway?->id() ?? 'balance',
                     'payment_status' => 'unpaid',
                     'customer_name' => $data['name'],
                     'email' => $data['email'] ?: null,
@@ -315,6 +322,8 @@ class StoreController
                     'fees' => $quote['fees'],
                     'vat' => $quote['vat'],
                     'total' => $quote['total'],
+                    'adjustments' => $quote['adjustments'] ?: null,
+                    'prepaid' => $quote['prepaid'],
                     'vat_rate' => $quote['rate'],
                     'prices_include_vat' => $quote['inclusive'],
                     'seller_name' => $seller['name'],
@@ -336,6 +345,19 @@ class StoreController
                     \QalamStore\Subscriptions\Trials::claim((int) $trial['id'], $order->id, $data['email'], $phone);
                 }
 
+                if ($quote['adjustments'] !== []) {
+                    $claimed = Hooks::applyTypedFilters('array', 'qalam-store.checkout.claim', array_map(fn (array $row) => $row + ['claimed' => false], $quote['adjustments']), $order, $context + ['phone' => $order->phone, 'email' => (string) $order->email]);
+                    $problems = array_filter(array_map(fn ($row) => is_array($row) && is_string($row['error'] ?? null) ? $row['error'] : null, $claimed));
+
+                    if ($problems !== []) {
+                        throw new RuntimeException(implode(' ', $problems));
+                    }
+
+                    if (count($claimed) !== count($quote['adjustments']) || collect($claimed)->contains(fn ($row) => ! is_array($row) || ($row['claimed'] ?? false) !== true)) {
+                        throw new RuntimeException(__('qalam-store::messages.adjustment_failed'));
+                    }
+                }
+
                 return $order;
             });
         } catch (RuntimeException $e) {
@@ -346,16 +368,26 @@ class StoreController
         \Illuminate\Support\defer(fn () => (new Mailer($plugin))->placed($placed));
         \App\Plugins\Hooks::doAction('qalam-store.order_placed', $order);
 
-        if ($order->savesCard() && (int) $order->total <= 0) {
-            $order->update(['payment_status' => 'paid', 'paid_at' => now(), 'payment_reference' => 'free', 'status' => 'processing']);
+        if ($order->due() <= 0 && ($order->savesCard() || (int) $order->prepaid > 0 || ! $gateway)) {
+            $order->update(['payment_status' => 'paid', 'paid_at' => now(), 'payment_reference' => (int) $order->prepaid > 0 ? 'balance' : 'free', 'status' => 'processing']);
         }
 
-        $redirect = $order->payment_status === 'paid' ? null : $gateway->start($order);
+        $redirect = $order->payment_status === 'paid' || ! $gateway ? null : $gateway->start($order);
 
         return response()->json([
             'ok' => true,
             'redirect' => $redirect && method_exists($redirect, 'getTargetUrl') ? $redirect->getTargetUrl() : $order->url(),
         ]);
+    }
+
+    /** What a quote and checkout tell plugins about the shopper: the extra cart fields and the contact details. */
+    private static function context(Request $request): array
+    {
+        return [
+            'extras' => (array) $request->input('extras', []),
+            'email' => mb_strtolower(trim((string) $request->input('email'))),
+            'phone' => preg_replace('/[\s\-()]/', '', \App\Core\Arabic\ArabicText::toLatinDigits((string) $request->input('phone'))),
+        ];
     }
 
     public function order(Request $request, string $number): Response
@@ -393,7 +425,7 @@ class StoreController
                 'tracking' => $order->trackingText(),
                 'tracking_url' => $order->trackingUrl(),
                 'payment_status' => Order::paymentLabels()[$order->payment_status] ?? $order->payment_status,
-                'method' => $gateway?->label() ?? __('qalam-store::messages.method_other'),
+                'method' => $gateway?->label() ?? __($order->payment_method === 'balance' ? 'qalam-store::messages.method_balance' : 'qalam-store::messages.method_other'),
                 'instructions' => $gateway?->instructions($order) ?? '',
                 'customer' => $order->customer_name,
                 'phone' => $order->phone,
@@ -406,7 +438,10 @@ class StoreController
                 'review_state' => in_array($request->query('review'), ['thanks', 'invalid'], true) ? (string) $request->query('review') : '',
                 'token' => $order->token,
                 'subtotal' => Money::format($order->subtotal),
-                'discount' => (int) $order->discount > 0 ? '− '.Money::format((int) $order->discount) : null,
+                'discount' => ($coupon = (int) $order->discount - array_sum(array_column($order->adjustmentRows('discount'), 'amount'))) > 0 ? '− '.Money::format($coupon) : null,
+                'adjustments' => array_map(fn (array $row) => ['label' => (string) ($row['label'] ?? ''), 'amount' => '− '.Money::format((int) ($row['amount'] ?? 0))], $order->adjustmentRows('discount')),
+                'tenders' => array_map(fn (array $row) => ['label' => (string) ($row['label'] ?? ''), 'amount' => '− '.Money::format((int) ($row['amount'] ?? 0))], $order->adjustmentRows('tender')),
+                'amount_due' => (int) $order->prepaid > 0 ? Money::format($order->due()) : null,
                 'coupon' => (string) $order->coupon_code,
                 'shipping' => $order->shipping > 0 ? Money::format($order->shipping) : __('qalam-store::messages.free'),
                 'fees' => $order->fees > 0 ? Money::format($order->fees) : null,

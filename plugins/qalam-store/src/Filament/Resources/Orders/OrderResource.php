@@ -87,6 +87,9 @@ class OrderResource extends Resource
                 TextEntry::make('number')->label($t('order_number')),
                 TextEntry::make('created_at')->label($t('invoice_date'))->dateTime(),
                 TextEntry::make('total')->label($t('total'))->formatStateUsing(fn ($state) => Money::format((int) $state)),
+                TextEntry::make('adjustments')->label($t('adjustments'))->columnSpan(2)->visible(fn (Order $record) => (array) $record->adjustments !== [])
+                    ->state(fn (Order $record) => implode(' · ', array_map(fn (array $row) => ($row['label'] ?? '').': '.Money::format((int) ($row['amount'] ?? 0)), array_merge($record->adjustmentRows('discount'), $record->adjustmentRows('tender'))))),
+                TextEntry::make('prepaid')->label($t('amount_due'))->visible(fn (Order $record) => (int) $record->prepaid > 0)->state(fn (Order $record) => Money::format($record->due())),
                 TextEntry::make('customer_name')->label($t('customer')),
                 TextEntry::make('phone')->label($t('phone'))->copyable(),
                 TextEntry::make('email')->label($t('email'))->placeholder('—'),
@@ -130,7 +133,7 @@ class OrderResource extends Resource
         return Action::make('refund')->label($t('refund'))->icon('heroicon-o-arrow-uturn-left')->color('danger')
             ->visible(fn (Order $r) => $r->payment_status === 'paid' && (auth()->user()?->can('sales.manage') ?? false) && self::refunder($r) !== null)
             ->requiresConfirmation()
-            ->modalDescription(fn (Order $r) => $t('refund_confirm', ['amount' => Money::format((int) $r->total)]))
+            ->modalDescription(fn (Order $r) => $t('refund_confirm', ['amount' => Money::format($r->due())]))
             ->action(function (Order $r) use ($t) {
                 abort_unless(auth()->user()?->can('sales.manage'), 403);
                 $gateway = self::refunder($r);

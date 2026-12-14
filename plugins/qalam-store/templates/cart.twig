@@ -53,11 +53,13 @@
                 </div>
             </div>
             <div><label for="qs-notes">{{ labels.notes }} <small style="font-weight:400;opacity:.7">({{ labels.optional }})</small></label><textarea id="qs-notes" class="qs-input" name="notes" rows="2" maxlength="500"></textarea></div>
+            {% if store.fields %}<div class="qs-extras" data-qs-extras>{{ store.fields|raw }}</div>{% endif %}
             <div class="qs-coupon" style="display:flex;gap:.5rem;align-items:flex-end;margin-bottom:1rem">
                 <label style="flex:1">{{ labels.coupon }}<input type="text" name="coupon" class="qs-input" autocomplete="off" dir="ltr" maxlength="40"></label>
                 <button type="button" class="qs-btn" data-qs-coupon style="width:auto;padding-inline:1rem">{{ labels.coupon_apply }}</button>
             </div>
-            <fieldset style="border:0;padding:0;margin:0;display:grid;gap:.5rem">
+            <p data-qs-nothing-due class="qs-note" hidden>{{ labels.nothing_due }}</p>
+            <fieldset data-qs-methods style="border:0;padding:0;margin:0;display:grid;gap:.5rem">
                 <legend style="font-weight:700;margin-bottom:.4rem">{{ labels.payment }}</legend>
                 {% for method in store.methods %}
                     <label class="qs-method"><input type="radio" name="method" value="{{ method.id }}"{% if loop.first %} checked{% endif %}><span>{{ method.label }}<small>{{ method.description }}</small></span></label>
@@ -80,6 +82,7 @@
             function read() { try { return JSON.parse(localStorage.getItem('qalam-store-cart') || '{}') || {}; } catch (e) { return {}; } }
             function write(cart) { try { localStorage.setItem('qalam-store-cart', JSON.stringify(cart)); } catch (e) {} window.dispatchEvent(new Event('qalam-store:cart')); }
             function method() { var m = form.querySelector('input[name=method]:checked'); return m ? m.value : ''; }
+            function extras() { var out = {}; form.querySelectorAll('[data-qs-extra]').forEach(function (f) { var m = /^extras\[([a-z0-9_-]+)\]$/.exec(f.name || ''); if (m && (f.type !== 'checkbox' && f.type !== 'radio' || f.checked)) out[m[1]] = f.value; }); return out; }
             function el(tag, attrs, text) { var e = document.createElement(tag); Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); }); if (text !== undefined) e.textContent = text; return e; }
             function render(q) {
                 var cart = read();
@@ -106,20 +109,26 @@
                     row.appendChild(el('strong', {}, l.total)); lines.appendChild(row);
                 });
                 var totals = document.querySelector('[data-qs-totals]'); totals.innerHTML = '';
-                [[labels.subtotal, q.subtotal], q.discount ? [labels.discount + (q.coupon ? ' (' + q.coupon + ')' : ''), q.discount] : null, [labels.shipping + (q.delivery ? ' (' + q.delivery + ')' : ''), q.shipping], q.fees ? [labels.cod_fee, q.fees] : null, q.vat ? [q.vat_label, q.vat] : null].forEach(function (p) { if (!p) return; totals.appendChild(el('span', {}, p[0])); totals.appendChild(el('span', {}, p[1])); });
+                [[labels.subtotal, q.subtotal], q.discount ? [labels.discount + (q.coupon ? ' (' + q.coupon + ')' : ''), q.discount] : null].concat((q.adjustments || []).filter(function (a) { return a.kind === 'discount'; }).map(function (a) { return [a.label, a.amount]; })).concat([[labels.shipping + (q.delivery ? ' (' + q.delivery + ')' : ''), q.shipping], q.fees ? [labels.cod_fee, q.fees] : null, q.vat ? [q.vat_label, q.vat] : null]).forEach(function (p) { if (!p) return; totals.appendChild(el('span', {}, p[0])); totals.appendChild(el('span', {}, p[1])); });
                 totals.appendChild(el('span', {'class': 'qs-grand'}, labels.total)); totals.appendChild(el('span', {'class': 'qs-grand'}, q.total));
-                if (q.coupon_error) { message.textContent = q.coupon_error; message.hidden = false; } else if (!q.errors.length) { message.hidden = true; }
+                (q.adjustments || []).filter(function (a) { return a.kind === 'tender'; }).forEach(function (a) { totals.appendChild(el('span', {}, a.label)); totals.appendChild(el('span', {}, a.amount)); });
+                if (q.amount_due) { totals.appendChild(el('span', {'class': 'qs-grand'}, labels.amount_due)); totals.appendChild(el('span', {'class': 'qs-grand'}, q.amount_due)); }
+                form.querySelector('[data-qs-methods]').hidden = !!q.nothing_due; form.querySelector('[data-qs-nothing-due]').hidden = !q.nothing_due;
+                var notes = (q.coupon_error ? [q.coupon_error] : []).concat(q.notices || []);
+                if (notes.length) { message.textContent = notes.join(' '); message.hidden = false; } else if (!q.errors.length) { message.hidden = true; }
                 var free = document.querySelector('[data-qs-free]'); free.hidden = !q.free_hint; free.textContent = q.free_hint || '';
             }
             function load() {
                 var cart = read();
                 if (!Object.keys(cart).length) { render({empty: true}); return; }
-                fetch(quoteUrl, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify({items: cart, method: method(), coupon: (form.querySelector('[name=coupon]') || {}).value || '', city: (form.querySelector('[name=city]') || {}).value || ''})})
+                fetch(quoteUrl, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify({items: cart, method: method(), coupon: (form.querySelector('[name=coupon]') || {}).value || '', city: (form.querySelector('[name=city]') || {}).value || '', email: (form.querySelector('[name=email]') || {}).value || '', phone: (form.querySelector('[name=phone]') || {}).value || '', extras: extras()})})
                     .then(function (r) { return r.json(); }).then(render)
                     .catch(function () { message.textContent = labels.network; message.hidden = false; root.hidden = false; });
             }
             form.querySelectorAll('input[name=method]').forEach(function (r) { r.addEventListener('change', load); });
             form.querySelector('[name=city]').addEventListener('change', load);
+            form.querySelectorAll('[data-qs-extra]').forEach(function (f) { f.addEventListener('change', load); });
+            form.querySelectorAll('[data-qs-requote]').forEach(function (b) { b.addEventListener('click', load); });
             var applyCoupon = form.querySelector('[data-qs-coupon]');
             if (applyCoupon) applyCoupon.addEventListener('click', load);
             form.addEventListener('submit', function (e) {

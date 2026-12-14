@@ -46,7 +46,7 @@ class BankTransfer implements Gateway
             'bank' => (string) $this->plugin->setting('bank_name'),
             'holder' => (string) $this->plugin->setting('bank_holder'),
             'iban' => strtoupper(preg_replace('/\s+/', '', (string) $this->plugin->setting('bank_iban'))),
-            'amount' => Money::format($order->total),
+            'amount' => Money::format($order->due()),
             'reference' => $order->number,
         ])->render();
     }
