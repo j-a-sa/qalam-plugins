@@ -1,0 +1,7 @@
+{% extends 'layout.twig' %}
+{% block body_class %}q-job{% endblock %}
+{% block content %}
+<section class="q-wrap" style="padding-block:2rem 3rem">
+    {{ job.html|raw }}
+</section>
+{% endblock %}

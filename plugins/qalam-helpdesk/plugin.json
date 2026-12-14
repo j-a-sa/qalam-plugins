@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "مكتب الدعم", "en": "Qalam Help Desk"},
+    "slug": "qalam-helpdesk",
+    "version": "1.0.0",
+    "description": {
+        "ar": "تذاكر دعم لعملائك دون حساب: يفتح العميل تذكرة من صفحة الدعم ويتابعها برابط خاص يصله بالبريد، ويرد فريقك من لوحة التحكم بحالات وأولويات وتصنيفات وتعيين وملاحظات داخلية ومرفقات.",
+        "en": "Support tickets for your customers, no account needed: customers open a ticket from the support page and follow it through a private link sent by email, and your team replies from the dashboard with statuses, priorities, categories, assignment, internal notes and attachments."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamHelpdesk\\Plugin",
+    "namespace": "QalamHelpdesk\\",
+    "permissions": ["db", "filesystem", "mail", "admin-pages", "cron"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "الدورات التعليمية", "en": "Qalam Courses"},
+    "slug": "qalam-courses",
+    "version": "1.0.0",
+    "description": {
+        "ar": "دورات تعليمية لأعضاء موقعك: دروس بفيديو ونص، ودروس مجانية للمعاينة، واختبارات قصيرة، وتتبع تقدم كل عضو، وشهادة إتمام برمز تحقق. تحدد لكل دورة خطط العضوية التي تتيحها.",
+        "en": "Online courses for your site's members: video and text lessons, free preview lessons, short quizzes, progress tracking for each member and a completion certificate with a verification code. Each course can be limited to chosen membership plans."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamCourses\\Plugin",
+    "namespace": "QalamCourses\\",
+    "permissions": ["db", "mail", "admin-pages"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0", "plugins": ["qalam-memberships:>=1.0.0"]}
+}

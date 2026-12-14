@@ -1,0 +1,6 @@
+{
+    "fields": [
+        {"key": "min_seconds", "type": "number", "label": {"ar": "أقل مدة بالثواني قبل قبول الإجابة (لصدّ الروبوتات)", "en": "Minimum seconds before an answer is accepted (stops bots)"}, "default": 2},
+        {"key": "per_minute", "type": "number", "label": {"ar": "أقصى عدد إجابات في الدقيقة من العنوان نفسه", "en": "Most answers per minute from one address"}, "default": 10}
+    ]
+}

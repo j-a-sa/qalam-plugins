@@ -1,0 +1,13 @@
+{
+    "fields": [
+        {"key": "title_ar", "type": "text", "label": {"ar": "عنوان صفحة الدعم (عربي)", "en": "Support page title (Arabic)"}, "default": "الدعم"},
+        {"key": "title_en", "type": "text", "label": {"ar": "عنوان صفحة الدعم (إنجليزي)", "en": "Support page title (English)"}, "default": "Support"},
+        {"key": "intro_ar", "type": "textarea", "label": {"ar": "مقدمة الصفحة (عربي)", "en": "Page introduction (Arabic)"}, "default": ""},
+        {"key": "intro_en", "type": "textarea", "label": {"ar": "مقدمة الصفحة (إنجليزي)", "en": "Page introduction (English)"}, "default": ""},
+        {"key": "categories", "type": "textarea", "label": {"ar": "التصنيفات (واحد في كل سطر)", "en": "Categories (one per line)"}, "help": {"ar": "يختار العميل واحداً منها. اتركها فارغة لإخفاء الحقل.", "en": "Customers pick one. Leave empty to hide the field."}, "default": ""},
+        {"key": "notify_email", "type": "text", "label": {"ar": "بريد تنبيهات التذاكر", "en": "Email for new tickets and replies"}, "help": {"ar": "عنوان أو أكثر مفصولة بفاصلة. إن تُرك فارغاً تصل التنبيهات إلى المدراء.", "en": "One or more addresses, separated by commas. When empty, alerts go to the administrators."}, "default": ""},
+        {"key": "attachments", "type": "toggle", "label": {"ar": "السماح بإرفاق ملف (صورة أو PDF)", "en": "Allow one attachment (an image or PDF)"}, "default": true},
+        {"key": "auto_close_days", "type": "number", "label": {"ar": "إغلاق التذاكر المجاب عنها بعد (أيام) دون رد من العميل", "en": "Close answered tickets after (days) without a customer reply"}, "help": {"ar": "0 يعني عدم الإغلاق التلقائي.", "en": "0 turns this off."}, "default": 7},
+        {"key": "min_seconds", "type": "number", "label": {"ar": "أقل مدة بالثواني قبل قبول التذكرة (لصدّ الروبوتات)", "en": "Minimum seconds before a ticket is accepted (stops bots)"}, "default": 4}
+    ]
+}

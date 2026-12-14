@@ -1,0 +1,12 @@
+{
+    "fields": [
+        {"key": "title_ar", "type": "text", "label": {"ar": "عنوان صفحة الوظائف (عربي)", "en": "Jobs page title (Arabic)"}, "default": "الوظائف"},
+        {"key": "title_en", "type": "text", "label": {"ar": "عنوان صفحة الوظائف (إنجليزي)", "en": "Jobs page title (English)"}, "default": "Careers"},
+        {"key": "intro_ar", "type": "textarea", "label": {"ar": "مقدمة الصفحة (عربي)", "en": "Page introduction (Arabic)"}, "default": ""},
+        {"key": "intro_en", "type": "textarea", "label": {"ar": "مقدمة الصفحة (إنجليزي)", "en": "Page introduction (English)"}, "default": ""},
+        {"key": "notify_email", "type": "text", "label": {"ar": "بريد تنبيهات الطلبات", "en": "Email for new applications"}, "help": {"ar": "عنوان أو أكثر مفصولة بفاصلة. إن تُرك فارغاً تصل التنبيهات إلى المدراء.", "en": "One or more addresses, separated by commas. When empty, alerts go to the administrators."}, "default": ""},
+        {"key": "confirm_applicant", "type": "toggle", "label": {"ar": "إرسال رسالة تأكيد للمتقدم", "en": "Send the applicant a confirmation email"}, "default": true},
+        {"key": "keep_days", "type": "number", "label": {"ar": "حذف الطلبات بعد (أيام)", "en": "Delete applications after (days)"}, "help": {"ar": "0 يعني الاحتفاظ بها. حذف الطلبات القديمة يحمي بيانات المتقدمين.", "en": "0 keeps them. Deleting old applications protects applicants' personal data."}, "default": 365},
+        {"key": "min_seconds", "type": "number", "label": {"ar": "أقل مدة بالثواني قبل قبول الطلب (لصدّ الروبوتات)", "en": "Minimum seconds before an application is accepted (stops bots)"}, "default": 5}
+    ]
+}

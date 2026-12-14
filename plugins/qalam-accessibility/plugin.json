@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "إمكانية الوصول", "en": "Qalam Accessibility"},
+    "slug": "qalam-accessibility",
+    "version": "1.0.0",
+    "description": {
+        "ar": "شريط إمكانية وصول لزوار موقعك: تكبير النص، والتباين العالي، وإبراز الروابط، وخط أوضح، وإيقاف الحركة، وتوسيع المسافات. ومعه فاحص في لوحة التحكم يجد الصور بلا نص بديل والعناوين المتخطاة والروابط الفارغة أو الغامضة في مقالاتك وصفحاتك.",
+        "en": "An accessibility toolbar for your visitors: larger text, high contrast, highlighted links, a plainer font, no motion and wider spacing. It also adds a dashboard checker that finds images without alt text, skipped headings and empty or vague links in your posts and pages."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamAccessibility\\Plugin",
+    "namespace": "QalamAccessibility\\",
+    "permissions": ["admin-pages"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

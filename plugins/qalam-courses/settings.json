@@ -1,0 +1,11 @@
+{
+    "fields": [
+        {"key": "title_ar", "type": "text", "label": {"ar": "عنوان صفحة الدورات (عربي)", "en": "Courses page title (Arabic)"}, "default": "الدورات"},
+        {"key": "title_en", "type": "text", "label": {"ar": "عنوان صفحة الدورات (إنجليزي)", "en": "Courses page title (English)"}, "default": "Courses"},
+        {"key": "intro_ar", "type": "textarea", "label": {"ar": "مقدمة الصفحة (عربي)", "en": "Page introduction (Arabic)"}, "default": ""},
+        {"key": "intro_en", "type": "textarea", "label": {"ar": "مقدمة الصفحة (إنجليزي)", "en": "Page introduction (English)"}, "default": ""},
+        {"key": "in_order", "type": "toggle", "label": {"ar": "يجب إنهاء الدروس بالترتيب", "en": "Lessons must be finished in order"}, "default": false},
+        {"key": "signature", "type": "text", "label": {"ar": "الاسم أو الجهة الموقعة على الشهادة", "en": "Name or organization that signs certificates"}, "help": {"ar": "إن تُرك فارغاً يظهر اسم الموقع.", "en": "When empty, the site name is shown."}, "default": ""},
+        {"key": "completion_email", "type": "toggle", "label": {"ar": "مراسلة العضو عند إتمام الدورة برابط الشهادة", "en": "Email members their certificate link when they finish a course"}, "default": true}
+    ]
+}

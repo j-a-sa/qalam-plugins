@@ -1,0 +1,93 @@
+<?php
+
+namespace QalamJobs;
+
+use App\Plugins\Hooks;
+use App\Plugins\Plugin as BasePlugin;
+use App\Support\Locales;
+use Illuminate\Console\Scheduling\Schedule;
+use QalamJobs\Blocks\JobsBlock;
+use QalamJobs\Filament\Resources\Applications\ApplicationResource;
+use QalamJobs\Filament\Resources\Jobs\JobResource;
+use QalamJobs\Http\JobController;
+use QalamJobs\Models\Application;
+use QalamJobs\Models\Job;
+
+class Plugin extends BasePlugin
+{
+    public function register(): void
+    {
+        Hooks::filter('locales.servable', fn ($servable, string $path = '') => $servable || $path === '/jobs' || str_starts_with($path, '/jobs/'));
+        Hooks::filter('frontend.not_found', fn ($response, $request = null) => $response ?? $this->notFound($request));
+        Hooks::filter('content.blocks', fn (string $html) => $this->expand($html), 25);
+        Hooks::filter('sitemap.urls', fn (array $urls) => array_merge($urls, self::sitemap()));
+    }
+
+    public function adminResources(): array
+    {
+        return [JobResource::class, ApplicationResource::class];
+    }
+
+    public function editorBlocks(): array
+    {
+        return [JobsBlock::class];
+    }
+
+    public function schedule(Schedule $schedule): void
+    {
+        $schedule->call(function () {
+            $days = (int) $this->setting('keep_days', 365);
+
+            if ($days > 0) {
+                Application::query()->where('created_at', '<', now()->subDays($days))->chunkById(200, fn ($rows) => $rows->each->delete());
+            }
+        })->daily()->name('qalam-jobs:prune')->withoutOverlapping();
+    }
+
+    private function notFound($request): mixed
+    {
+        if (! $request || Locales::fromRequest($request) === null) {
+            return null;
+        }
+
+        $path = Locales::strip($request->path());
+
+        if ($path === '/jobs') {
+            return app(JobController::class)->index($request);
+        }
+
+        if (preg_match('~^/jobs/([^/]+)$~u', $path, $m)) {
+            return Job::query()->where('slug', rawurldecode($m[1]))->where('is_active', true)->exists() ? app(JobController::class)->show(rawurldecode($m[1])) : null;
+        }
+
+        return null;
+    }
+
+    public static function sitemap(): array
+    {
+        $jobs = Job::query()->open()->get(['slug', 'updated_at']);
+
+        if ($jobs->isEmpty()) {
+            return [];
+        }
+
+        return array_merge(
+            [['loc' => Locales::url('/jobs', Locales::default()), 'lastmod' => $jobs->max('updated_at')]],
+            $jobs->map(fn (Job $job) => ['loc' => $job->url(Locales::default()), 'lastmod' => $job->updated_at])->all(),
+        );
+    }
+
+    public function expand(string $html): string
+    {
+        if (! str_contains($html, 'data-qalam-jobs=')) {
+            return $html;
+        }
+
+        return (string) preg_replace_callback('~<div[^>]*data-qalam-jobs="([^"]*)"[^>]*></div>~u', function (array $m) {
+            $department = html_entity_decode($m[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            $jobs = Job::query()->open()->when($department !== '', fn ($q) => $q->where('department', $department))->orderBy('sort')->orderByDesc('id')->limit(20)->get();
+
+            return view('qalam-jobs::list', ['jobs' => $jobs->map(fn (Job $job) => $job->toCard())->all(), 'embedded' => true, 'all' => Locales::url('/jobs')])->render();
+        }, $html);
+    }
+}

@@ -1,0 +1,7 @@
+{
+    "fields": [
+        {"key": "toolbar", "type": "toggle", "label": {"ar": "إظهار شريط إمكانية الوصول للزوار", "en": "Show the accessibility toolbar to visitors"}, "default": true},
+        {"key": "position", "type": "select", "label": {"ar": "مكان الزر", "en": "Button position"}, "options": {"start": {"ar": "بداية الصفحة (يمين في العربية)", "en": "Start of the page (left in English)"}, "end": {"ar": "نهاية الصفحة (يسار في العربية)", "en": "End of the page (right in English)"}}, "default": "start"},
+        {"key": "color", "type": "color", "label": {"ar": "لون الزر", "en": "Button color"}, "default": "#1d4ed8"}
+    ]
+}

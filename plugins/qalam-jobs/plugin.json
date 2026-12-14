@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "الوظائف", "en": "Qalam Jobs"},
+    "slug": "qalam-jobs",
+    "version": "1.0.0",
+    "description": {
+        "ar": "صفحة وظائف لموقعك: إعلانات بالقسم والمدينة ونوع الدوام، وتقديم بالسيرة الذاتية، ومتابعة المتقدمين بمراحل وملاحظات، وتنبيه بالبريد، وبيانات منظمة تُظهر الوظائف في بحث Google.",
+        "en": "A careers page for your site: job posts by department, city and work type, applications with a CV, an applicant list with stages and notes, email alerts, and structured data so jobs show in Google search."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamJobs\\Plugin",
+    "namespace": "QalamJobs\\",
+    "permissions": ["db", "filesystem", "mail", "admin-pages", "cron"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

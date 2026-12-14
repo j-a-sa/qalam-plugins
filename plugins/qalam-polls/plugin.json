@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "الاستطلاعات والاختبارات", "en": "Qalam Polls"},
+    "slug": "qalam-polls",
+    "version": "1.0.0",
+    "description": {
+        "ar": "استطلاعات رأي واستبيانات واختبارات في أي صفحة: اختيار واحد أو متعدد وتقييم وأسئلة نصية، ونتائج بأشرطة، ودرجة الاختبار مع الإجابات الصحيحة، وإجابة واحدة لكل زائر، وموعد إغلاق، وتصدير CSV.",
+        "en": "Polls, surveys and quizzes on any page: single and multiple choice, rating and text questions, results as bars, quiz scores with the right answers, one answer per visitor, a closing date and CSV export."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamPolls\\Plugin",
+    "namespace": "QalamPolls\\",
+    "permissions": ["db", "admin-pages"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}
