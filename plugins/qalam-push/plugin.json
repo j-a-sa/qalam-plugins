@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "إشعارات المتصفح", "en": "Qalam Push"},
+    "slug": "qalam-push",
+    "version": "1.0.0",
+    "description": {
+        "ar": "إشعارات تصل إلى متصفح الزائر وجواله عند نشر مقالة جديدة أو إطلاق عرض، دون تطبيق ودون خدمة خارجية: نافذة اشتراك لطيفة، وإرسال يدوي من لوحة التحكم، وإرسال تلقائي للمقالات الجديدة، وعدد المشتركين.",
+        "en": "Browser and phone notifications for new posts and offers, with no app and no outside service: a gentle subscribe prompt, manual sending from the dashboard, automatic sending for new posts, and a subscriber count."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamPush\\Plugin",
+    "namespace": "QalamPush\\",
+    "permissions": ["db", "http-outbound", "admin-pages", "cron"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

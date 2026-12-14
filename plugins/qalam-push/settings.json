@@ -1,0 +1,13 @@
+{
+    "fields": [
+        {"key": "prompt", "type": "toggle", "label": {"ar": "عرض نافذة الاشتراك للزوار", "en": "Show the subscribe prompt to visitors"}, "default": true},
+        {"key": "prompt_ar", "type": "text", "label": {"ar": "نص نافذة الاشتراك (عربي)", "en": "Prompt text (Arabic)"}, "default": "هل تريد أن نخبرك بالمقالات الجديدة والعروض؟"},
+        {"key": "prompt_en", "type": "text", "label": {"ar": "نص نافذة الاشتراك (إنجليزي)", "en": "Prompt text (English)"}, "default": "Want us to let you know about new posts and offers?"},
+        {"key": "delay", "type": "number", "label": {"ar": "إظهار النافذة بعد (ثوانٍ)", "en": "Show the prompt after (seconds)"}, "default": 8},
+        {"key": "snooze_days", "type": "number", "label": {"ar": "إعادة السؤال بعد الرفض (أيام)", "en": "Ask again after \"Later\" (days)"}, "default": 14},
+        {"key": "color", "type": "color", "label": {"ar": "لون زر الموافقة", "en": "Allow button color"}, "default": "#1d4ed8"},
+        {"key": "auto_posts", "type": "toggle", "label": {"ar": "إرسال إشعار تلقائياً عند نشر مقالة", "en": "Send a notification when a post is published"}, "default": true},
+        {"key": "contact", "type": "email", "label": {"ar": "بريد التواصل لخدمات الإشعارات", "en": "Contact email for push services"}, "help": {"ar": "تطلبه خدمات Google وApple وMozilla للتواصل عند وجود مشكلة. يُستخدم بريد الموقع إن تركته فارغاً.", "en": "Google, Apple and Mozilla ask for it in case of problems. The site email is used if you leave it empty."}},
+        {"key": "ttl_hours", "type": "number", "label": {"ar": "مدة بقاء الإشعار إن كان الجهاز مغلقاً (ساعات)", "en": "Keep a notification for offline devices (hours)"}, "default": 24}
+    ]
+}
