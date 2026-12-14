@@ -21,7 +21,7 @@ class Product extends Model
 
     protected function casts(): array
     {
-        return ['images' => 'array', 'is_active' => 'boolean', 'is_featured' => 'boolean', 'price' => 'integer', 'compare_price' => 'integer', 'stock' => 'integer', 'subscription_renewals' => 'integer', 'subscription_signup_fee' => 'integer', 'subscription_trial_days' => 'integer'];
+        return ['images' => 'array', 'is_active' => 'boolean', 'is_featured' => 'boolean', 'is_gift_card' => 'boolean', 'price' => 'integer', 'compare_price' => 'integer', 'stock' => 'integer', 'subscription_renewals' => 'integer', 'subscription_signup_fee' => 'integer', 'subscription_trial_days' => 'integer'];
     }
 
     /** Sold as a subscription: paid every billing period instead of once. */

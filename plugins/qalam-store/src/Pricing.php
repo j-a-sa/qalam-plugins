@@ -30,6 +30,7 @@ final class Pricing
             }
         }
 
+        $gifts = \QalamStore\Giftcards\Feature::enabled();
         $products = Product::query()->visible()->with('variants')
             ->whereKey(array_unique(array_map(fn (string $key) => (int) explode(':', $key)[0], array_keys($wanted))))
             ->get()->keyBy('id');
@@ -70,11 +71,14 @@ final class Pricing
             $lines[] = [
                 'product' => $product, 'variant' => $variant, 'key' => (string) $key, 'id' => $product->id, 'variant_id' => $variant?->id,
                 'name' => $name, 'sku' => $variant?->sku ?: $product->sku, 'unit' => $unit, 'quantity' => $quantity, 'total' => $total, 'stock' => $stock,
+                'tax_category' => $gifts && $product->is_gift_card ? 'O' : 'S',
             ];
         }
 
         [$lines, $errors] = \QalamStore\Subscriptions\Terms::shape($lines, $errors);
         $subtotal = array_sum(array_column($lines, 'total'));
+        $goods = array_values(array_filter($lines, fn (array $line) => ($line['tax_category'] ?? 'S') === 'S'));
+        $discountable = array_sum(array_column($goods, 'total'));
         $code = null;
         $couponError = null;
         $discount = 0;
@@ -82,11 +86,11 @@ final class Pricing
 
         if ($coupon !== null && trim($coupon) !== '' && $lines !== []) {
             $found = Coupon::lookup($coupon);
-            $couponError = $found ? $found->problem($subtotal) : 'coupon_invalid';
+            $couponError = $found ? $found->problem($discountable) : 'coupon_invalid';
 
             if ($found && $couponError === null) {
                 $code = $found->code;
-                $discount = $found->discountOn($subtotal);
+                $discount = $found->discountOn($discountable);
                 $freeShipping = $found->type === 'free_shipping';
             }
         }
@@ -96,21 +100,21 @@ final class Pricing
         $notices = [];
 
         if ($lines !== []) {
-            $offered = Hooks::applyTypedFilters('array', 'qalam-store.quote.discounts', [], $context + ['lines' => $lines, 'subtotal' => $subtotal, 'coupon_discount' => $couponDiscount]);
-            [$rows, $notices] = self::rows($offered, 'discount', $subtotal - $couponDiscount);
+            $offered = Hooks::applyTypedFilters('array', 'qalam-store.quote.discounts', [], $context + ['lines' => $lines, 'subtotal' => $subtotal, 'discountable' => $discountable, 'coupon_discount' => $couponDiscount]);
+            [$rows, $notices] = self::rows($offered, 'discount', $discountable - $couponDiscount);
             $adjustments = $rows;
             $discount += array_sum(array_column($rows, 'amount'));
         }
 
         if ($discount > 0) {
-            $lines = self::spread($lines, $discount, $subtotal);
+            $lines = self::spread($lines, $discount, $discountable);
         }
 
         $zone = ShippingZone::forCity($city);
         $freeOver = $zone?->free_over ?? Money::fromInput($this->plugin->setting('free_shipping_over', 0));
-        $digitalOnly = $lines !== [] && collect($lines)->every(fn (array $line) => (bool) $line['product']->download_id);
-        $shipping = $lines === [] || $digitalOnly || $freeShipping || ($freeOver > 0 && $subtotal - $discount >= $freeOver) ? 0
-            : ($zone ? \QalamStore\Shipping\LiveRates::fee($zone, $lines, (string) $city, $zone->fee, $live) : Money::fromInput($this->plugin->setting('shipping_fee', 25)));
+        $digitalOnly = $goods !== [] && collect($goods)->every(fn (array $line) => (bool) $line['product']->download_id);
+        $shipping = $goods === [] || $digitalOnly || $freeShipping || ($freeOver > 0 && $discountable - $discount >= $freeOver) ? 0
+            : ($zone ? \QalamStore\Shipping\LiveRates::fee($zone, $goods, (string) $city, $zone->fee, $live) : Money::fromInput($this->plugin->setting('shipping_fee', 25)));
         $fees = $method === 'cod' && $lines !== [] ? Money::fromInput($this->plugin->setting('cod_fee', 0)) : 0;
         $gross = $subtotal - $discount + $shipping + $fees;
         $rate = Vat::rate();
@@ -141,6 +145,7 @@ final class Pricing
             'delivery' => $zone?->delivery,
             'discount' => $discount,
             'coupon_discount' => $couponDiscount,
+            'discountable' => $discountable,
             'coupon' => $code,
             'coupon_error' => $couponError,
             'adjustments' => $adjustments,
@@ -218,7 +223,8 @@ final class Pricing
         $out = [];
 
         foreach ($lines as $line) {
-            $row = ['quantity' => (int) $line['quantity'], 'unit_price' => Money::decimal((int) $line['unit'])];
+            $row = ['quantity' => (int) $line['quantity'], 'unit_price' => Money::decimal((int) $line['unit'])]
+                + (($line['tax_category'] ?? 'S') === 'O' ? ['tax_category' => 'O', 'exemption_code' => 'VATEX-SA-OOS'] : []);
 
             if ((int) ($line['discount'] ?? 0) > 0 && (int) $line['total'] > 0) {
                 $row['discount_percent'] = round(((int) $line['discount']) * 100 / (int) $line['total'], 2);
@@ -237,21 +243,22 @@ final class Pricing
     }
 
     /**
-     * Shares a discount over the lines in proportion to their totals (the last halalas go to the largest
-     * line), so each order line and the invoice made from it carry their own part.
+     * Shares a discount over the taxed lines in proportion to their totals (the last halalas go to the
+     * largest line), so each order line and the invoice made from it carry their own part. Gift cards
+     * take no part: a card is always worth its price.
      */
     private static function spread(array $lines, int $discount, int $subtotal): array
     {
         $given = 0;
 
         foreach ($lines as $i => $line) {
-            $part = $subtotal > 0 ? intdiv($line['total'] * $discount, $subtotal) : 0;
+            $part = $subtotal > 0 && ($line['tax_category'] ?? 'S') === 'S' ? intdiv($line['total'] * $discount, $subtotal) : 0;
             $lines[$i]['discount'] = $part;
             $given += $part;
         }
 
         if ($lines !== [] && $given < $discount) {
-            $totals = array_column($lines, 'total');
+            $totals = array_map(fn (array $line) => ($line['tax_category'] ?? 'S') === 'S' ? $line['total'] : -1, $lines);
             $largest = array_keys($lines)[array_search(max($totals), $totals, true)];
             $lines[$largest]['discount'] += $discount - $given;
         }
@@ -290,7 +297,7 @@ final class Pricing
             'nothing_due' => $quote['lines'] !== [] && ($quote['prepaid'] ?? 0) > 0 && ($quote['amount_due'] ?? 1) <= 0,
             'coupon' => $quote['coupon'] ?? null,
             'coupon_error' => ($quote['coupon_error'] ?? null) ? __('qalam-store::messages.'.$quote['coupon_error']) : null,
-            'free_hint' => $quote['free_shipping_over'] > 0 && $quote['shipping'] > 0 ? __('qalam-store::messages.free_hint', ['amount' => Money::format($quote['free_shipping_over'] - ($quote['subtotal'] - ($quote['discount'] ?? 0)))]) : null,
+            'free_hint' => $quote['free_shipping_over'] > 0 && $quote['shipping'] > 0 ? __('qalam-store::messages.free_hint', ['amount' => Money::format($quote['free_shipping_over'] - (($quote['discountable'] ?? $quote['subtotal']) - ($quote['discount'] ?? 0)))]) : null,
             'empty' => $quote['lines'] === [],
         ];
     }

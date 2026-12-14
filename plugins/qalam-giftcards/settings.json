@@ -1,6 +1,0 @@
-{
-    "fields": [
-        {"key": "expiry_months", "type": "number", "label": {"ar": "صلاحية البطاقة بالأشهر", "en": "Card validity in months"}, "default": 0, "help": {"ar": "0 تعني بلا انتهاء. لا تنطبق على رصيد العملاء.", "en": "0 means they never expire. Does not apply to store credit."}},
-        {"key": "allow_credit_login", "type": "toggle", "label": {"ar": "يستعمل الأعضاء رصيدهم دون رمز", "en": "Members use their store credit without a code"}, "default": true, "help": {"ar": "يظهر خيار «استعمل رصيدي» لمن سجّل دخوله بعضوية بريدها موثّق ومطابق لبريد الرصيد (يتطلب إضافة العضويات).", "en": "Shows \"Use my store credit\" to signed-in members whose verified email matches the credit (needs Qalam Memberships)."}}
-    ]
-}

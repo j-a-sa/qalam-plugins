@@ -94,7 +94,8 @@ final class StoreBridge
         $lines = [];
 
         foreach ($order->items()->get() as $item) {
-            $line = ['name_ar' => $item->name, 'sku' => $item->sku, 'quantity' => (int) $item->quantity, 'unit_price' => self::decimal((int) $item->unit_price)];
+            $line = ['name_ar' => $item->name, 'sku' => $item->sku, 'quantity' => (int) $item->quantity, 'unit_price' => self::decimal((int) $item->unit_price)]
+                + ((string) ($item->tax_category ?? 'S') === 'O' ? ['tax_category' => 'O', 'exemption_code' => 'VATEX-SA-OOS'] : []);
 
             if ((int) ($item->discount ?? 0) > 0 && (int) $item->total > 0) {
                 $line['discount_percent'] = round(((int) $item->discount) * 100 / (int) $item->total, 2);

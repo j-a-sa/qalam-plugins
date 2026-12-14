@@ -119,6 +119,7 @@ class ProductResource extends Resource
             Section::make()->columns(2)->columnSpanFull()->schema([
                 Toggle::make('is_active')->label($t('active'))->default(true),
                 Toggle::make('is_featured')->label($t('featured')),
+                Toggle::make('is_gift_card')->label(__('qalam-store::giftcards.product_flag'))->helperText(__('qalam-store::giftcards.product_flag_help'))->visible(fn () => \QalamStore\Giftcards\Feature::enabled()),
             ]),
         ]);
     }

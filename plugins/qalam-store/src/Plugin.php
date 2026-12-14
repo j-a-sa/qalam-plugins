@@ -24,6 +24,8 @@ class Plugin extends BasePlugin
         Hooks::filter('sitemap.urls', fn (array $urls) => array_merge($urls, $this->sitemap()));
         Hooks::filter('content.blocks', fn (string $html) => $this->expand($html));
         Hooks::filter('theme.header', fn (string $html) => $html.view('qalam-store::cart-link', ['url' => url('/'.$this->base().'/cart'), 'label' => __('qalam-store::messages.cart')])->render(), 60);
+        \QalamStore\Giftcards\Feature::register();
+        \QalamStore\Loyalty\Feature::register();
     }
 
     public function boot(): void
@@ -54,7 +56,7 @@ class Plugin extends BasePlugin
 
     public function adminResources(): array
     {
-        return [ProductResource::class, OrderResource::class, CouponResource::class, \QalamStore\Filament\Resources\ShippingZones\ShippingZoneResource::class, \QalamStore\Filament\Resources\Reviews\ReviewResource::class, \QalamStore\Filament\Resources\Subscriptions\SubscriptionResource::class];
+        return [ProductResource::class, OrderResource::class, CouponResource::class, \QalamStore\Filament\Resources\ShippingZones\ShippingZoneResource::class, \QalamStore\Filament\Resources\Reviews\ReviewResource::class, \QalamStore\Filament\Resources\Subscriptions\SubscriptionResource::class, \QalamStore\Filament\Resources\GiftCards\CardResource::class, \QalamStore\Filament\Resources\Loyalty\EntryResource::class];
     }
 
     public function editorBlocks(): array

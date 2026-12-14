@@ -334,7 +334,7 @@ class StoreController
                 ]);
 
                 foreach ($quote['lines'] as $line) {
-                    $order->items()->create(['product_id' => $line['id'], 'variant_id' => $line['variant_id'], 'name' => $line['name'], 'sku' => $line['sku'], 'unit_price' => $line['unit'], 'quantity' => $line['quantity'], 'total' => $line['total'], 'discount' => $line['discount'] ?? 0, 'download_id' => empty($line['fee']) ? $line['product']->download_id : null]);
+                    $order->items()->create(['product_id' => $line['id'], 'variant_id' => $line['variant_id'], 'name' => $line['name'], 'sku' => $line['sku'], 'unit_price' => $line['unit'], 'quantity' => $line['quantity'], 'total' => $line['total'], 'discount' => $line['discount'] ?? 0, 'tax_category' => $line['tax_category'] ?? 'S', 'download_id' => empty($line['fee']) ? $line['product']->download_id : null]);
 
                     if ($line['stock'] !== null) {
                         Product::moveStock((int) $line['id'], $line['variant_id'] ? (int) $line['variant_id'] : null, -(int) $line['quantity']);

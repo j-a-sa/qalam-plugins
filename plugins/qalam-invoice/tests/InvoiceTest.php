@@ -320,6 +320,30 @@ it('invoices the first order of a store subscription when it is paid', function 
         ->and(Invoice::query()->where('store_order_id', $order->id)->where('kind', 'invoice')->sole()->total)->toBe(10000);
 });
 
+it('keeps gift card lines of a store order out of the scope of VAT', function () {
+    Config::save(['mode' => 'phase1', 'store_invoices' => true]);
+    app(\App\Core\Settings\Settings::class)->set('plugin.qalam-store', ['vat_registered' => true, 'vat_rate' => 15, 'prices_include_vat' => true]);
+    expect(app(PluginManager::class)->activate('qalam-store'))->toBe([]);
+    \QalamInvoice\StoreBridge::boot();
+
+    $order = \QalamStore\Models\Order::query()->create([
+        'status' => 'pending', 'payment_method' => 'bank', 'payment_status' => 'unpaid',
+        'customer_name' => 'سارة أحمد', 'phone' => '0551234567', 'email' => 'sara@example.com',
+        'address' => ['city' => 'الرياض', 'district' => 'العليا', 'street' => 'التحلية', 'building' => '2929', 'postal_code' => '12211'],
+        'subtotal' => 20000, 'shipping' => 0, 'fees' => 0, 'vat' => 1304, 'total' => 20000, 'vat_rate' => 15, 'prices_include_vat' => true,
+    ]);
+    $order->items()->create(['name' => 'كوب فخاري', 'unit_price' => 10000, 'quantity' => 1, 'total' => 10000]);
+    $order->items()->create(['name' => 'بطاقة هدية', 'unit_price' => 10000, 'quantity' => 1, 'total' => 10000, 'tax_category' => 'O']);
+
+    $order->update(['payment_status' => 'paid', 'paid_at' => now(), 'status' => 'processing']);
+
+    $invoice = Invoice::query()->where('store_order_id', $order->id)->where('kind', 'invoice')->sole();
+    $gift = $invoice->items()->where('name_ar', 'بطاقة هدية')->sole();
+    expect($invoice->total)->toBe(20000)->and($invoice->vat)->toBe(1304)
+        ->and($gift->tax_category)->toBe('O')->and($gift->exemption_code)->toBe('VATEX-SA-OOS')
+        ->and($invoice->items()->where('name_ar', 'كوب فخاري')->sole()->tax_category)->toBe('S');
+});
+
 it('invoices paid store orders and credits refunds', function () {
     Config::save(['mode' => 'phase1', 'store_invoices' => true]);
     app(\App\Core\Settings\Settings::class)->set('plugin.qalam-store', ['vat_registered' => true, 'vat_rate' => 15, 'prices_include_vat' => true]);

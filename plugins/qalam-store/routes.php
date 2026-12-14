@@ -2,8 +2,11 @@
 
 use App\Plugins\PluginManager;
 use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
+use App\Http\Middleware\LanguagePrefix;
+use App\Support\Locales;
 use Illuminate\Support\Facades\Route;
 use QalamStore\Http\StoreController;
+use QalamStore\Loyalty\LoyaltyController;
 
 $base = app(PluginManager::class)->instance('qalam-store')?->base() ?? 'store';
 
@@ -28,3 +31,12 @@ Route::withoutMiddleware(['web', ValidateCsrfToken::class])->prefix($base)->grou
 });
 
 Route::get('/qalam-store/shipments/{order}/label', \QalamStore\Shipping\LabelController::class)->whereNumber('order')->middleware('throttle:30,1,qalam-store-label')->name('qalam-store.shipment-label');
+
+Route::withoutMiddleware('web')->middleware('frontend')->get('/loyalty/r/{code}', [LoyaltyController::class, 'invite'])->where('code', '[A-Za-z0-9]{8}')->middleware('throttle:30,1')->name('qalam-store.loyalty-invite');
+
+$loyalty = function () {
+    Route::withoutMiddleware('web')->middleware('frontend')->get('/loyalty', [LoyaltyController::class, 'page'])->name('loyalty');
+};
+
+Route::name('qalam-store.')->group($loyalty);
+Route::prefix('{locale}')->where(['locale' => Locales::routePattern()])->middleware(LanguagePrefix::class)->name('qalam-store.localized.')->group($loyalty);
