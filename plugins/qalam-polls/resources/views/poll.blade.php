@@ -22,6 +22,7 @@
         .qalam-poll button[disabled]{opacity:.6}
         .qalam-poll .qp-note{padding:.75rem 1rem;border-radius:.6rem;margin-top:1rem}
         .qalam-poll .qp-ok{background:#ecfdf3;color:#166534}
+        .qalam-poll .qp-warn{background:#fffbeb;color:#92400e}
         .qalam-poll .qp-err{background:#fef2f2;color:#991b1b}
         .qalam-poll .qp-results{display:grid;gap:1rem;margin-top:1rem}
         .qalam-poll .qp-r-label{font-weight:700;margin-bottom:.4rem}
@@ -79,7 +80,7 @@
             var key = 'qalam-poll-' + box.dataset.qp, limited = box.dataset.qpLimit !== 'none';
             function stored() { try { return limited && localStorage.getItem(key) === '1'; } catch (e) { return false; } }
             function remember() { try { if (limited) localStorage.setItem(key, '1'); } catch (e) {} }
-            function say(text, ok) { msg.textContent = text; msg.className = 'qp-note ' + (ok ? 'qp-ok' : 'qp-err'); msg.hidden = false; }
+            function say(text, ok) { msg.textContent = text; msg.className = 'qp-note ' + (ok === 'warn' ? 'qp-warn' : ok ? 'qp-ok' : 'qp-err'); msg.hidden = false; }
             function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
             function draw(r) {
                 out.textContent = '';
@@ -124,7 +125,7 @@
                     Array.prototype.forEach.call(form.querySelectorAll('input,textarea,button'), function (n) { n.disabled = true; });
                     if (!j.quiz) form.hidden = true;
                 }
-                if (j.quiz) { mark(j.quiz); say(t.score.replace(':score', j.quiz.score).replace(':total', j.quiz.total) + ' ' + j.message, true); } else { say(j.message, true); }
+                if (j.quiz) { mark(j.quiz); say(t.score.replace(':score', j.quiz.score).replace(':total', j.quiz.total) + ' ' + j.message, j.quiz.score === j.quiz.total ? true : 'warn'); } else { say(j.message, true); }
                 if (j.results) draw(j.results);
             }
             if (form && stored()) {

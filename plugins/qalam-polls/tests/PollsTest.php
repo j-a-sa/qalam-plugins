@@ -102,6 +102,16 @@ it('marks a quiz and keeps written answers out of the public results', function 
         ->and(Response::query()->first()->score)->toBe(1);
 });
 
+it('shows a quiz score in green only when every answer is right', function () {
+    $poll = Poll::query()->create(['title' => 'اختبار', 'kind' => 'quiz', 'questions' => [['label' => 'عاصمة السعودية', 'type' => 'single', 'options' => [['label' => 'الرياض', 'correct' => true], ['label' => 'جدة']]]]]);
+    $post = Post::factory()->published()->create(['content' => ['type' => 'doc', 'content' => [['type' => 'customBlock', 'attrs' => ['id' => 'qalam-polls', 'config' => ['poll' => $poll->slug]]]]]]);
+
+    $this->get('/blog/'.$post->slug)->assertOk()
+        ->assertSee('.qalam-poll .qp-warn{background:#fffbeb;color:#92400e}', false)
+        ->assertSee("j.quiz.score === j.quiz.total ? true : 'warn'", false)
+        ->assertSee("ok === 'warn' ? 'qp-warn' : ok ? 'qp-ok' : 'qp-err'", false);
+});
+
 it('checks answers', function () {
     $poll = Poll::query()->create(['title' => 'استبيان', 'kind' => 'survey', 'questions' => [
         ['label' => 'الخدمة', 'type' => 'rating'],

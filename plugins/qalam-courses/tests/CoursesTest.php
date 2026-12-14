@@ -81,7 +81,7 @@ it('tracks progress, grades quizzes and issues a certificate', function () {
     $this->get($this->two->url())->assertOk()->assertSee('ما ملف المسارات؟')->assertSee('تقدمك: 33٪');
 
     $this->post('/qalam-courses/complete/'.$this->two->id, ['answers' => [1]])->assertRedirect($this->two->url().'?score=0#quiz');
-    $this->get($this->two->url().'?score=0')->assertSee('حصلت على 0٪ والمطلوب 70٪');
+    $this->get($this->two->url().'?score=0')->assertSee('حصلت على 0٪ والمطلوب 70٪')->assertSee('<p class="qc-note qc-warn" role="alert"', false)->assertDontSee('qc-note qc-ok', false);
     $this->post('/qalam-courses/complete/'.$this->two->id, ['answers' => [0]])->assertRedirect($this->three->url());
 
     $this->post('/qalam-courses/complete/'.$this->three->id)->assertRedirect($this->three->url().'?finished=1#done');
