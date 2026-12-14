@@ -219,3 +219,99 @@ it('treats gift card products as ordinary products while the feature is off', fu
     $this->postJson('/store/quote', ['items' => [$this->mug->id => 1], 'extras' => ['giftcard' => $code]])->assertJsonPath('adjustments', []);
     expect($this->actingAs(User::factory()->role('admin')->create())->get('/admin/qalam-store-gift-cards')->status())->toBeIn([302, 403]);
 });
+
+function qgcBalance(string $code, string $path = '/gift-cards/balance', array $extra = []): \Illuminate\Testing\TestResponse
+{
+    return test()->post($path, ['code' => $code, '_t' => Crypt::encryptString((string) (now()->timestamp - 30))] + $extra);
+}
+
+it('shows a card\'s balance and expiry on a public page that never echoes or logs the code', function () {
+    [$card, $code] = qgcCard(7500, ['expires_at' => now()->addMonths(3)]);
+    [, $empty] = qgcCard(0);
+    [, $off] = qgcCard(3000, ['is_active' => false]);
+
+    $this->get('/gift-cards/balance')->assertOk()->assertSee('رصيد بطاقة الهدية')->assertSee('name="_website"', false)
+        ->assertSee('noindex', false)->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+
+    qgcBalance(strtolower($code))->assertOk()->assertSee('75 ر.س')->assertSee($card->masked())->assertSee(qalam_date($card->expires_at))->assertDontSee($code);
+
+    $unknown = __('qalam-store::giftcards.balance_unknown');
+    foreach (['AAAA-BBBB-CCCC-DDDD', $empty, $off] as $tried) {
+        qgcBalance($tried)->assertOk()->assertSee($unknown)->assertDontSee($tried)->assertDontSee('ر.س</strong>', false);
+    }
+
+    qgcBalance($code, extra: ['_website' => 'http://spam.example'])->assertOk()->assertSee(__('qalam-store::giftcards.balance_retry'))->assertDontSee('75 ر.س');
+
+    app(\App\Core\Settings\Settings::class)->set('general.default_locale', 'ar');
+    app(\App\Core\Settings\Settings::class)->set('languages.enabled', ['ar', 'en']);
+    $this->get('/en/gift-cards/balance')->assertOk()->assertSee('Gift card balance');
+    qgcBalance($code, '/en/gift-cards/balance')->assertOk()->assertSee('Valid until');
+
+    $logs = implode('', array_map('file_get_contents', glob(storage_path('logs/*.log')) ?: []));
+    expect($logs)->not->toContain($code);
+});
+
+it('limits balance guesses together with the cart, and hides the page while gift cards are off', function () {
+    [, $code] = qgcCard(5000);
+
+    for ($i = 0; $i < 9; $i++) {
+        qgcBalance('ZZZZ-ZZZZ-ZZZZ-'.str_pad((string) $i, 4, '0', STR_PAD_LEFT))->assertOk()->assertSee(__('qalam-store::giftcards.balance_unknown'));
+    }
+
+    $this->postJson('/store/quote', ['items' => [$this->mug->id => 1], 'extras' => ['giftcard' => 'ZZZZ-ZZZZ-ZZZZ-9999']]);
+    $this->postJson('/store/quote', ['items' => [$this->mug->id => 1], 'extras' => ['giftcard' => $code]])->assertJsonPath('notices', [__('qalam-store::giftcards.too_many')]);
+    qgcBalance($code)->assertOk()->assertSee(__('qalam-store::giftcards.too_many'))->assertDontSee('50 ر.س');
+    qgcBalance($code)->assertStatus(429);
+
+    app(Settings::class)->set('plugin.qalam-store', ['giftcards_enabled' => false] + app(Settings::class)->get('plugin.qalam-store'));
+    $this->get('/gift-cards/balance')->assertNotFound();
+    $this->travel(11)->minutes();
+    qgcBalance($code)->assertNotFound();
+});
+
+it('pays the first order of a subscription with a gift card, which then renews by the usual payment method', function () {
+    $plan = Product::query()->create(['name' => 'صندوق شهري', 'price' => 3000, 'subscription_interval' => 'month']);
+    [$card, $code] = qgcCard(10000);
+
+    $this->postJson('/store/checkout', qgcCheckout([$plan->id => 1], ['extras' => ['giftcard' => $code]]))->assertOk();
+    $order = Order::query()->sole();
+    $subscription = \QalamStore\Models\Subscription::query()->sole();
+
+    expect($order->payment_status)->toBe('paid')->and($order->payment_reference)->toBe('balance')->and($card->fresh()->balance)->toBe(10000 - (int) $order->total)
+        ->and($subscription->original_order_id)->toBe($order->id);
+
+    $this->travelTo($subscription->next_payment_at->copy()->addMinute());
+    \QalamStore\Subscriptions\Billing::run();
+    $renewal = Order::query()->where('renewal_period', 1)->sole();
+
+    expect($renewal->payment_method)->toBe('bank')->and($renewal->prepaid)->toBe(0)->and($renewal->payment_status)->toBe('unpaid')
+        ->and($card->fresh()->balance)->toBe(10000 - (int) $order->total);
+});
+
+it('lets store credit used on a subscription\'s first order pay its renewals too', function () {
+    expect(app(PluginManager::class)->activate('qalam-memberships'))->toBe([]);
+    $member = \QalamMemberships\Models\Member::query()->create(['name' => 'سارة', 'email' => 'sara@example.com', 'password' => 'secret-pass-123', 'email_verified_at' => now()]);
+    [$credit] = qgcCard(8000, ['kind' => 'credit', 'email' => 'sara@example.com']);
+    $plan = Product::query()->create(['name' => 'صندوق شهري', 'price' => 3000, 'subscription_interval' => 'month']);
+
+    $this->actingAs($member, 'member');
+    $this->postJson('/store/checkout', qgcCheckout([$plan->id => 1], ['extras' => ['giftcard_credit' => '1']]))->assertOk();
+    $first = Order::query()->sole();
+    $left = 8000 - (int) $first->total;
+    expect($first->payment_status)->toBe('paid')->and($credit->fresh()->balance)->toBe($left);
+
+    $this->postJson('/store/checkout', qgcCheckout([$plan->id => 1], ['email' => 'ali@example.com']))->assertOk();
+    Order::query()->latest('id')->first()->update(['payment_status' => 'paid', 'paid_at' => now(), 'status' => 'processing']);
+
+    $this->travelTo(\QalamStore\Models\Subscription::query()->first()->next_payment_at->copy()->addMinute());
+    \QalamStore\Subscriptions\Billing::run();
+    $renewal = Order::query()->where('email', 'sara@example.com')->where('renewal_period', 1)->sole();
+    $other = Order::query()->where('email', 'ali@example.com')->where('renewal_period', 1)->sole();
+
+    expect($renewal->prepaid)->toBe($left)->and($renewal->due())->toBe((int) $renewal->total - $left)->and($credit->fresh()->balance)->toBe(0)
+        ->and($credit->entries()->where('order_id', $renewal->id)->sole()->amount)->toBe(-$left)
+        ->and($other->prepaid)->toBe(0);
+
+    $renewal->update(['status' => 'cancelled']);
+    expect($credit->fresh()->balance)->toBe($left);
+});

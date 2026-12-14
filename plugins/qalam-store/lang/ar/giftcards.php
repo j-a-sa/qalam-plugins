@@ -73,4 +73,13 @@ return [
     'type_refund' => 'إرجاع',
     'type_adjust' => 'تعديل',
     'type_void' => 'أُوقفت مع طلبها',
+    'balance_title' => 'رصيد بطاقة الهدية',
+    'balance_intro' => 'أدخل رمز بطاقة الهدية لترى الرصيد المتبقي فيها وتاريخ انتهائها.',
+    'balance_code' => 'رمز بطاقة الهدية',
+    'balance_check' => 'اعرض الرصيد',
+    'balance_card' => 'رصيد البطاقة :card',
+    'balance_expires' => 'صالحة حتى :date.',
+    'balance_no_expiry' => 'لا تنتهي صلاحيتها.',
+    'balance_unknown' => 'لا يمكن استعمال هذا الرمز. تحقق منه وحاول مرة أخرى.',
+    'balance_retry' => 'يرجى المحاولة مرة أخرى.',
 ];

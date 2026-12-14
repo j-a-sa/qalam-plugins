@@ -36,6 +36,8 @@ Route::withoutMiddleware('web')->middleware('frontend')->get('/loyalty/r/{code}'
 
 $loyalty = function () {
     Route::withoutMiddleware('web')->middleware('frontend')->get('/loyalty', [LoyaltyController::class, 'page'])->name('loyalty');
+    Route::withoutMiddleware('web')->middleware('frontend')->get('/gift-cards/balance', [\QalamStore\Giftcards\BalanceController::class, 'page'])->name('gift-card-balance');
+    Route::withoutMiddleware(['web', ValidateCsrfToken::class])->middleware(['frontend', 'throttle:10,10,qalam-store-gift-card-balance'])->post('/gift-cards/balance', [\QalamStore\Giftcards\BalanceController::class, 'page'])->name('gift-card-balance.check');
 };
 
 Route::name('qalam-store.')->group($loyalty);

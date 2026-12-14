@@ -157,11 +157,36 @@ it('lets plugins add fields to the cart and sends them with every quote', functi
         ->assertSee('extras: extras()', false)->assertSee('data-qs-methods', false)->assertSee('data-qs-nothing-due', false);
 });
 
-it('keeps balances off subscription orders, which renew on a saved card', function () {
+it('takes balances on the first order of a subscription', function () {
     qshBalance('test-balance', 1000);
     $plan = Product::query()->create(['name' => 'اشتراك', 'price' => 3000, 'subscription_interval' => 'month']);
     $quote = (new Pricing(app(PluginManager::class)->instance('qalam-store')))->quote([$plan->id => 1], 'bank', null, 'الرياض', true, ['extras' => ['card' => 'GOOD']]);
 
     expect(collect($quote['lines'])->every(fn ($l) => isset($l['subscription'])))->toBeTrue()
-        ->and($quote['adjustments'])->toBe([])->and($quote['prepaid'])->toBe(0);
+        ->and($quote['prepaid'])->toBe(1000)->and($quote['amount_due'])->toBe($quote['total'] - 1000);
+});
+
+it('lets a renewal take a balance before it is billed, and bills it in full when the claim fails', function () {
+    $plan = Product::query()->create(['name' => 'اشتراك', 'price' => 3000, 'subscription_interval' => 'month']);
+    $seen = [];
+    Hooks::filter('qalam-store.renewal.tenders', function (array $rows, $subscription, Order $order) use (&$seen) {
+        $seen[] = [$subscription->id, $order->renewal_period];
+
+        return [...$rows, ['source' => $subscription->email === 'sara@example.com' ? 'test-balance' : 'test-refused', 'label' => 'رصيد', 'amount' => 1000, 'ref' => 'credit-1']];
+    });
+
+    foreach (['sara@example.com', 'ali@example.com'] as $email) {
+        $this->postJson('/store/checkout', qshCheckout([$plan->id => 1], ['email' => $email]))->assertOk();
+        Order::query()->latest('id')->first()->update(['payment_status' => 'paid', 'paid_at' => now(), 'status' => 'processing']);
+    }
+
+    $this->travelTo(\QalamStore\Models\Subscription::query()->first()->next_payment_at->copy()->addMinute());
+    \QalamStore\Subscriptions\Billing::run();
+
+    $taken = Order::query()->where('email', 'sara@example.com')->where('renewal_period', 1)->sole();
+    $refused = Order::query()->where('email', 'ali@example.com')->where('renewal_period', 1)->sole();
+    expect($seen)->toHaveCount(2)
+        ->and($taken->prepaid)->toBe(1000)->and($taken->due())->toBe($taken->total - 1000)->and($taken->adjustmentRows('tender')[0]['source'])->toBe('test-balance')
+        ->and($taken->payment_status)->toBe('unpaid')
+        ->and($refused->prepaid)->toBe(0)->and($refused->adjustments)->toBeNull()->and($refused->due())->toBe($refused->total);
 });

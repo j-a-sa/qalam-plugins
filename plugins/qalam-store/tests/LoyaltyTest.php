@@ -201,3 +201,21 @@ it('earns no points on gift cards and keeps points off their price', function ()
     Order::query()->sole()->update(['payment_status' => 'paid']);
     expect(Entry::query()->where('type', 'earn')->sole()->points)->toBe(100);
 });
+
+it('takes points off the first order of a subscription, not its renewals', function () {
+    Account::move($this->member->id, 1000, 'adjust');
+    $plan = Product::query()->create(['name' => 'صندوق شهري', 'price' => 10000, 'subscription_interval' => 'month']);
+    $this->actingAs($this->member, 'member');
+
+    $this->postJson('/store/checkout', qlCheckout([$plan->id => 1], ['extras' => ['loyalty_points' => '1']]))->assertOk();
+    $order = Order::query()->sole();
+    expect((int) $order->discount)->toBe(5000)->and(Account::for($this->member->id)->points)->toBe(0);
+
+    $order->update(['payment_status' => 'paid', 'paid_at' => now(), 'status' => 'processing']);
+    $subscription = \QalamStore\Models\Subscription::query()->sole();
+    expect($subscription->price)->toBe(10000);
+
+    $this->travelTo($subscription->next_payment_at->copy()->addMinute());
+    \QalamStore\Subscriptions\Billing::run();
+    expect((int) Order::query()->where('renewal_period', 1)->sole()->discount)->toBe(0);
+});

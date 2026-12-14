@@ -22,6 +22,7 @@ use QalamStore\Plugin;
 use QalamStore\Pricing;
 use QalamStore\Seller;
 use QalamStore\Support\Money;
+use RuntimeException;
 use Throwable;
 
 /**
@@ -362,6 +363,11 @@ final class Billing
     {
         $plugin = self::plugin();
         $method = $subscription->hasCard() ? (string) $subscription->card_gateway : (string) $subscription->payment_method;
+
+        if ($method === 'balance') {
+            $method = $plugin ? (array_values(Gateways::available($plugin))[0] ?? null)?->id() ?? 'bank' : 'bank';
+        }
+
         $download = OrderItem::query()->where('order_id', $subscription->original_order_id)->whereNotNull('product_id')->value('download_id');
         $amounts = self::amounts($subscription->price, $subscription->quantity, $method, (array) $subscription->address, $download !== null);
         $seller = $plugin ? Seller::details($plugin) : ['name' => '', 'vat' => ''];
@@ -397,11 +403,45 @@ final class Billing
             Product::moveStock((int) $subscription->product_id, $subscription->variant_id ? (int) $subscription->variant_id : null, -$subscription->quantity);
         }
 
-        if ($amounts['total'] <= 0) {
-            $order->update(['payment_status' => 'paid', 'paid_at' => now(), 'payment_reference' => 'free', 'status' => 'processing']);
+        self::prepay($subscription, $order);
+
+        if ($order->due() <= 0) {
+            $order->update(['payment_status' => 'paid', 'paid_at' => now(), 'payment_reference' => (int) $order->prepaid > 0 ? 'balance' : 'free', 'status' => 'processing']);
         }
 
         return $order;
+    }
+
+    /**
+     * Lets balances pay what they can of a renewal order (the qalam-store.renewal.tenders filter, then the
+     * same claim filter as checkout) before any saved card is charged. The claims run in a savepoint: if
+     * any of them fails, none is kept and the renewal is billed as usual.
+     */
+    private static function prepay(Subscription $subscription, Order $order): void
+    {
+        if ((int) $order->total <= 0) {
+            return;
+        }
+
+        [$rows] = Pricing::rows(Hooks::applyTypedFilters('array', 'qalam-store.renewal.tenders', [], $subscription, $order), 'tender', (int) $order->total);
+
+        if ($rows === []) {
+            return;
+        }
+
+        try {
+            DB::transaction(function () use ($order, $rows) {
+                $claimed = Hooks::applyTypedFilters('array', 'qalam-store.checkout.claim', array_map(fn (array $row) => $row + ['claimed' => false], $rows), $order, ['renewal' => true, 'email' => (string) $order->email, 'phone' => (string) $order->phone]);
+
+                if (count($claimed) !== count($rows) || collect($claimed)->contains(fn ($row) => ! is_array($row) || isset($row['error']) || ($row['claimed'] ?? false) !== true)) {
+                    throw new RuntimeException('renewal balance');
+                }
+
+                $order->update(['adjustments' => $rows, 'prepaid' => array_sum(array_column($rows, 'amount'))]);
+            });
+        } catch (RuntimeException) {
+            $order->refresh();
+        }
     }
 
     /** The order totals for one subscription line: shipping by the city's zone, the cash on delivery fee and VAT as at checkout. */

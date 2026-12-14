@@ -123,7 +123,7 @@ final class Pricing
         $total = $inclusive ? $gross : $gross + $vat;
         $prepaid = 0;
 
-        if ($lines !== [] && $total > 0 && ! collect($lines)->contains(fn (array $line) => isset($line['subscription']))) {
+        if ($lines !== [] && $total > 0) {
             $offered = Hooks::applyTypedFilters('array', 'qalam-store.quote.tenders', [], $context + ['lines' => $lines, 'subtotal' => $subtotal, 'total' => $total]);
             [$rows, $more] = self::rows($offered, 'tender', $total);
             $adjustments = array_merge($adjustments, $rows);
@@ -178,7 +178,7 @@ final class Pricing
      * source (the plugin's slug), a label and an amount in halalas, and may carry a ref for the plugin's
      * own use. Together they never pass $limit; a row with an error and no amount becomes a notice.
      */
-    private static function rows(array $offered, string $kind, int $limit): array
+    public static function rows(array $offered, string $kind, int $limit): array
     {
         $rows = [];
         $notices = [];

@@ -73,4 +73,13 @@ return [
     'type_refund' => 'Given back',
     'type_adjust' => 'Adjusted',
     'type_void' => 'Disabled with its order',
+    'balance_title' => 'Gift card balance',
+    'balance_intro' => 'Enter the code on your gift card to see what is left on it and when it expires.',
+    'balance_code' => 'Gift card code',
+    'balance_check' => 'Check balance',
+    'balance_card' => 'Card :card has',
+    'balance_expires' => 'Valid until :date.',
+    'balance_no_expiry' => 'It does not expire.',
+    'balance_unknown' => 'This code cannot be used. Check it and try again.',
+    'balance_retry' => 'Please try again.',
 ];

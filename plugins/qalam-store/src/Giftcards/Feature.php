@@ -4,6 +4,7 @@ namespace QalamStore\Giftcards;
 
 use App\Plugins\Hooks;
 use App\Plugins\PluginManager;
+use App\Support\Locales;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
@@ -22,11 +23,18 @@ class Feature
 {
     public const SOURCE = 'gift-cards';
 
+    public const ATTEMPTS = 10;
+
+    public const DECAY = 600;
+
     public static function register(): void
     {
         $feature = new self;
         Hooks::filter('qalam-store.cart.fields', fn (string $html, string $locale = '') => self::enabled() ? $html.$feature->cartFields() : $html, 20);
         Hooks::filter('qalam-store.quote.tenders', fn (array $rows, array $context) => self::enabled() ? [...$rows, ...$feature->tenders($context)] : $rows, 20);
+        Hooks::filter('qalam-store.renewal.tenders', fn (array $rows, $subscription = null) => self::enabled() && $subscription ? [...$rows, ...$feature->renewalTenders($subscription)] : $rows, 20);
+        Hooks::filter('locales.servable', fn ($servable, string $path = '') => $servable || ($path === '/gift-cards/balance' && self::enabled()));
+        Hooks::filter('frontend.not_found', fn ($response, $request = null) => $response ?? $feature->notFound($request));
         Hooks::filter('qalam-store.checkout.claim', fn (array $rows, Order $order) => $feature->claim($rows, $order), 20);
         Hooks::action('qalam-store.order_placed', fn (Order $order) => self::enabled() && $feature->placed($order));
         Hooks::action('qalam-store.order_paid', fn (Order $order) => $feature->paid($order));
@@ -41,6 +49,17 @@ class Feature
     public static function enabled(): bool
     {
         return (bool) self::store()?->setting('giftcards_enabled', false);
+    }
+
+    public static function limiterKey(): string
+    {
+        return 'qalam-store-gift-cards:'.sha1((string) request()->ip());
+    }
+
+    public function notFound($request): mixed
+    {
+        return $request && self::enabled() && Locales::fromRequest($request) !== null && Locales::strip($request->path()) === '/gift-cards/balance'
+            ? app(BalanceController::class)->page($request) : null;
     }
 
     public static function giftProducts(): array
@@ -99,16 +118,16 @@ class Feature
         $rows = [];
 
         if ($code !== '') {
-            $key = 'qalam-store-gift-cards:'.sha1((string) request()->ip());
+            $key = self::limiterKey();
 
-            if (RateLimiter::tooManyAttempts($key, 10)) {
+            if (RateLimiter::tooManyAttempts($key, self::ATTEMPTS)) {
                 return [$this->error('too_many')];
             }
 
             $card = Card::lookup($code);
 
             if (! $card) {
-                RateLimiter::hit($key, 600);
+                RateLimiter::hit($key, self::DECAY);
 
                 return [$this->error('invalid')];
             }
@@ -125,6 +144,27 @@ class Feature
         }
 
         return array_values($rows);
+    }
+
+    /**
+     * Store credit for a renewal, only when the customer paid the subscription's first order partly with
+     * their store credit: the same credit pays what it can of each renewal before any saved card is charged.
+     */
+    public function renewalTenders(object $subscription): array
+    {
+        $first = Order::query()->find($subscription->original_order_id);
+
+        foreach ($first ? $first->adjustmentRows('tender') : [] as $row) {
+            if (($row['source'] ?? null) === self::SOURCE && preg_match('/^card:(\d+)$/', (string) ($row['ref'] ?? ''), $m)) {
+                $credit = Card::query()->whereKey((int) $m[1])->where('kind', 'credit')->first();
+
+                if ($credit && $credit->problem() === null) {
+                    return [$this->row($credit)];
+                }
+            }
+        }
+
+        return [];
     }
 
     private function row(Card $card): array
