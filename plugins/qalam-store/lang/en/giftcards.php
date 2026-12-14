@@ -82,4 +82,5 @@ return [
     'balance_no_expiry' => 'It does not expire.',
     'balance_unknown' => 'This code cannot be used. Check it and try again.',
     'balance_retry' => 'Please try again.',
+    'out_of_scope' => 'Outside the scope of VAT',
 ];

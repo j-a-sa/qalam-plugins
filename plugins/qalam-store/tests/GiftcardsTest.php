@@ -202,6 +202,7 @@ it('sells gift card products without VAT or shipping and taxes what the card pay
     expect($order->items()->where('product_id', $this->gift->id)->sole()->tax_category)->toBe('O')
         ->and($order->items()->where('product_id', $this->mug->id)->sole()->tax_category)->toBe('S')
         ->and((int) $order->vat)->toBe(1631);
+    $this->get($order->url())->assertOk()->assertSeeInOrder([$this->gift->name, 'خارج نطاق ضريبة القيمة المضافة', $this->mug->name]);
 
     $order->update(['payment_status' => 'paid']);
     $code = Card::query()->where('order_id', $order->id)->sole()->code;

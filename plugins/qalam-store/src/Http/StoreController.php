@@ -431,7 +431,7 @@ class StoreController
                 'phone' => $order->phone,
                 'email' => (string) $order->email,
                 'address' => implode('، ', array_filter([$address['building'] ?? null, $address['street'] ?? null, $address['district'] ?? null, $address['city'] ?? null, $address['postal_code'] ?? null])),
-                'items' => $order->items->map(fn ($i) => ['name' => $i->name, 'quantity' => $i->quantity, 'unit' => Money::format($i->unit_price), 'total' => Money::format($i->total)])->all(),
+                'items' => $order->items->map(fn ($i) => ['name' => $i->name, 'quantity' => $i->quantity, 'unit' => Money::format($i->unit_price), 'total' => Money::format($i->total), 'note' => $i->tax_category === 'O' ? __('qalam-store::giftcards.out_of_scope') : ''])->all(),
                 'downloads' => $order->downloadsOpen() ? $order->items->filter(fn ($i) => $i->download_id)->map(fn ($i) => ['name' => $i->name, 'url' => route('qalam-store.download', ['number' => $order->number, 'item' => $i->id, 't' => $order->token])])->values()->all() : [],
                 'reviews' => $paid && (bool) $plugin->setting('reviews_enabled', true) ? $order->items->filter(fn ($i) => $i->product_id)->unique('product_id')->map(fn ($i) => ['product' => $i->product_id, 'name' => preg_replace('/ — .*$/u', '', $i->name), 'done' => isset($reviewed[$i->product_id])])->values()->all() : [],
                 'review_url' => route('qalam-store.review'),

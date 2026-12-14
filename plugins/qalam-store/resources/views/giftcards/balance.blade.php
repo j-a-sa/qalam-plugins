@@ -3,8 +3,8 @@
 .qgb form{display:grid;gap:.8rem;padding:1.2rem;border:1px solid var(--qgb-line);border-radius:14px;margin-top:1rem}
 .qgb label{display:grid;gap:.3rem;font-weight:600}
 .qgb input[type=text]{font:inherit;padding:.55rem .7rem;border:1px solid var(--qgb-line);border-radius:.5rem;background:transparent;color:inherit;letter-spacing:.08em}
-.qgb button{font:inherit;padding:.55rem 1rem;border:0;border-radius:.5rem;background:var(--q-accent,#1d4ed8);color:#fff;cursor:pointer;justify-self:start}
-.qgb-hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
+.qgb button{font:inherit;padding:.55rem 1rem;border:0;border-radius:.5rem;background:var(--q-primary,#0f3d3e);color:#fff;font-weight:600;cursor:pointer;justify-self:start}
+.qgb-hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .qgb-result{padding:1rem 1.2rem;border-radius:14px;background:var(--qgb-soft);border:1px solid var(--qgb-line);margin-top:1rem}
 .qgb-result strong{display:block;font-size:2rem;line-height:1.2}
 .qgb-error{padding:.8rem 1rem;border-radius:12px;background:color-mix(in srgb,#dc2626 10%,transparent);margin-top:1rem}

@@ -51,7 +51,7 @@
             <thead><tr><th>{{ labels.product }}</th><th class="num">{{ labels.quantity }}</th><th class="num">{{ labels.unit_price }}</th><th class="num">{{ labels.line_total }}</th></tr></thead>
             <tbody>
                 {% for item in order.items %}
-                    <tr><td>{{ item.name }}</td><td class="num">{{ item.quantity }}</td><td class="num">{{ item.unit }}</td><td class="num">{{ item.total }}</td></tr>
+                    <tr><td>{{ item.name }}{% if item.note %}<br><small style="opacity:.75">{{ item.note }}</small>{% endif %}</td><td class="num">{{ item.quantity }}</td><td class="num">{{ item.unit }}</td><td class="num">{{ item.total }}</td></tr>
                 {% endfor %}
             </tbody>
             <tfoot>
