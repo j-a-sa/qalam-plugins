@@ -1,0 +1,191 @@
+<?php
+
+use App\Core\Settings\Settings;
+use App\Models\User;
+use App\Plugins\Hooks;
+use App\Plugins\PluginManager;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\DB;
+use Livewire\Livewire;
+use QalamGiftcards\Filament\Resources\Cards\Pages\ListCards;
+use QalamGiftcards\Models\Card;
+use QalamStore\Models\Order;
+use QalamStore\Models\Product;
+use Tests\TestCase;
+
+pest()->extend(TestCase::class)->use(RefreshDatabase::class);
+
+function qgcCheckout(array $items, array $overrides = []): array
+{
+    return array_merge([
+        'name' => 'سارة أحمد', 'phone' => '0551234567', 'email' => 'sara@example.com',
+        'city' => 'الرياض', 'district' => 'العليا', 'street' => 'التحلية', 'building' => '2929', 'postal_code' => '12211',
+        'method' => 'bank', 'items' => json_encode($items), '_t' => Crypt::encryptString((string) (now()->timestamp - 30)),
+    ], $overrides);
+}
+
+function qgcCard(int $balance, array $attributes = []): array
+{
+    $card = Card::issue($attributes + ['kind' => 'gift', 'initial' => $balance, 'delivered_at' => now()]);
+    Card::move($card->id, $balance, 'issue');
+
+    return [$card->fresh(), $card->code];
+}
+
+function qgcMails(string $to): array
+{
+    return collect(app('mail.manager')->mailer('array')->getSymfonyTransport()->messages())
+        ->filter(fn ($m) => collect($m->getOriginalMessage()->getTo())->contains(fn ($a) => $a->getAddress() === $to))->values()->all();
+}
+
+beforeEach(function () {
+    config(['mail.default' => 'array']);
+    app(Settings::class)->set('plugin.qalam-saudi-business', ['legal_name_ar' => 'متجر قلم', 'vat_number' => '300000000000003']);
+    app(Settings::class)->set('plugin.qalam-store', ['bank_iban' => 'SA0380000000608010167519', 'bank_name' => 'الراجحي', 'shipping_fee' => 25, 'free_shipping_over' => 300, 'vat_rate' => 15, 'prices_include_vat' => true, 'vat_registered' => true]);
+    foreach (['qalam-saudi-business', 'qalam-store', 'qalam-giftcards'] as $slug) {
+        expect(app(PluginManager::class)->activate($slug))->toBe([]);
+    }
+    $this->mug = Product::query()->create(['name' => 'كوب فخاري', 'price' => 10000, 'stock' => 20]);
+    $this->gift = Product::query()->create(['name' => 'بطاقة هدية 100', 'price' => 10000]);
+    DB::table('qalam_giftcards_products')->insert(['product_id' => $this->gift->id]);
+});
+
+it('sells gift cards that are emailed with their code once the order is paid', function () {
+    $this->get('/store/cart')->assertOk()->assertSee('name="extras[giftcard]"', false)->assertSee('name="extras[gift_to_email]"', false);
+
+    $this->postJson('/store/checkout', qgcCheckout([$this->gift->id => 2], ['extras' => ['gift_to_name' => 'نورة', 'gift_to_email' => 'Noura@Example.com', 'gift_message' => 'كل عام وأنت بخير']]))->assertOk();
+    $order = Order::query()->sole();
+    $cards = Card::query()->where('order_id', $order->id)->get();
+
+    expect($cards)->toHaveCount(2)->and($cards->every(fn (Card $c) => ! $c->is_active && $c->balance === 0 && $c->initial === 10000 && $c->email === 'noura@example.com'))->toBeTrue()
+        ->and(qgcMails('noura@example.com'))->toBe([]);
+    expect(DB::table('qalam_giftcards_cards')->value('code'))->not->toContain('-');
+
+    $order->update(['payment_status' => 'paid']);
+    $order->update(['status' => 'completed']);
+    $cards = $cards->map->fresh();
+    $mails = qgcMails('noura@example.com');
+
+    expect($cards->every(fn (Card $c) => $c->is_active && $c->balance === 10000 && $c->delivered_at !== null))->toBeTrue()
+        ->and($mails)->toHaveCount(2)
+        ->and($mails[0]->getOriginalMessage()->getHtmlBody())->toContain($cards[0]->code)->toContain('نورة')->toContain('سارة أحمد')->toContain('كل عام وأنت بخير');
+
+    $order->update(['payment_status' => 'paid', 'notes' => 'x']);
+    expect(qgcMails('noura@example.com'))->toHaveCount(2);
+});
+
+it('pays part of an order from a gift card and keeps the rest on it', function () {
+    [$card, $code] = qgcCard(10000);
+    [$big, $bigCode] = qgcCard(50000);
+
+    $this->postJson('/store/quote', ['items' => [$this->mug->id => 2], 'method' => 'bank', 'extras' => ['giftcard' => strtolower($code)]])->assertOk()
+        ->assertJsonPath('adjustments.0.label', 'بطاقة هدية '.$card->masked())->assertJsonPath('amount_due', '125 ر.س');
+
+    $this->postJson('/store/checkout', qgcCheckout([$this->mug->id => 2], ['extras' => ['giftcard' => $code]]))->assertOk();
+    $order = Order::query()->latest('id')->first();
+
+    expect($order->total)->toBe(22500)->and((int) $order->prepaid)->toBe(10000)->and($order->due())->toBe(12500)->and($order->payment_status)->toBe('unpaid')
+        ->and($card->fresh()->balance)->toBe(0)->and($card->entries()->first())->type->toBe('redeem')->amount->toBe(-10000);
+
+    $this->postJson('/store/checkout', qgcCheckout([$this->mug->id => 1], ['method' => '', 'extras' => ['giftcard' => $bigCode]]))->assertOk();
+    $paid = Order::query()->latest('id')->first();
+
+    expect($paid->payment_status)->toBe('paid')->and($paid->payment_method)->toBe('balance')->and($big->fresh()->balance)->toBe(50000 - 12500);
+
+    $this->postJson('/store/quote', ['items' => [$this->mug->id => 1], 'extras' => ['giftcard' => $code]])->assertJsonPath('notices', [__('qalam-giftcards::messages.empty')]);
+});
+
+it('gives the balance back when the order is cancelled and takes it again if staff reopen it', function () {
+    [$card, $code] = qgcCard(10000);
+    $this->postJson('/store/checkout', qgcCheckout([$this->mug->id => 2], ['extras' => ['giftcard' => $code]]))->assertOk();
+    $order = Order::query()->sole();
+
+    $order->update(['status' => 'cancelled']);
+    expect($card->fresh()->balance)->toBe(10000);
+    $order->update(['status' => 'cancelled', 'notes' => 'again']);
+    expect($card->fresh()->balance)->toBe(10000);
+
+    Card::move($card->id, -4000, 'adjust', null, 'spent elsewhere');
+    $order->update(['status' => 'processing']);
+    expect($card->fresh()->balance)->toBe(0)->and($order->fresh()->admin_notes)->toContain('40 ر.س');
+});
+
+it('stops a cancelled gift card order from leaving working cards behind', function () {
+    $this->postJson('/store/checkout', qgcCheckout([$this->gift->id => 1]))->assertOk();
+    $order = Order::query()->sole();
+    $order->update(['payment_status' => 'paid']);
+    $card = Card::query()->where('order_id', $order->id)->sole();
+
+    expect($card->is_active)->toBeTrue()->and($card->email)->toBe('sara@example.com');
+    $order->update(['status' => 'cancelled']);
+    expect($card->fresh()->is_active)->toBeFalse()->and($card->fresh()->problem())->toBe('inactive');
+});
+
+it('refuses wrong, used up and expired codes, limits guessing, and keeps gift cards off gift card orders', function () {
+    [, $old] = qgcCard(5000, ['expires_at' => now()->subDay()]);
+    [, $good] = qgcCard(5000);
+    $notice = fn (array $extras, ?array $items = null) => $this->postJson('/store/quote', ['items' => $items ?? [$this->mug->id => 1], 'extras' => $extras])->json('notices');
+
+    expect($notice(['giftcard' => $old]))->toBe([__('qalam-giftcards::messages.expired')])
+        ->and($notice(['giftcard' => $good], [$this->gift->id => 1]))->toBe([__('qalam-giftcards::messages.not_for_gifts')])
+        ->and($notice(['gift_to_email' => 'not-an-email'], [$this->gift->id => 1]))->toBe([__('qalam-giftcards::messages.invalid_recipient')]);
+
+    for ($i = 0; $i < 10; $i++) {
+        expect($notice(['giftcard' => 'WRONG-CODE-'.$i]))->toBe([__('qalam-giftcards::messages.invalid')]);
+    }
+
+    expect($notice(['giftcard' => $good]))->toBe([__('qalam-giftcards::messages.too_many')]);
+    $this->postJson('/store/checkout', qgcCheckout([$this->mug->id => 1], ['extras' => ['giftcard' => 'WRONG-CODE-X']]))->assertStatus(422);
+    expect(Order::query()->count())->toBe(0);
+});
+
+it('refuses the order when the card was spent between the quote and the claim', function () {
+    [$card] = qgcCard(3000);
+    $rows = [['kind' => 'tender', 'source' => 'qalam-giftcards', 'label' => 'x', 'amount' => 5000, 'ref' => 'card:'.$card->id, 'claimed' => false]];
+    $order = new Order(['number' => 'QS-TEST']);
+    $order->id = 999;
+
+    $claimed = Hooks::applyFilters('qalam-store.checkout.claim', $rows, $order, []);
+
+    expect($claimed[0])->toHaveKey('error')->and($claimed[0]['claimed'])->toBeFalse()->and($card->fresh()->balance)->toBe(3000);
+});
+
+it('lets signed-in members with a verified email use their store credit without a code', function () {
+    expect(app(PluginManager::class)->activate('qalam-memberships'))->toBe([]);
+    $member = \QalamMemberships\Models\Member::query()->create(['name' => 'سارة', 'email' => 'sara@example.com', 'password' => 'secret-pass-123', 'email_verified_at' => now()]);
+    [$credit] = qgcCard(2000, ['kind' => 'credit', 'email' => 'sara@example.com']);
+
+    $this->get('/store/cart')->assertDontSee('extras[giftcard_credit]', false);
+    $this->actingAs($member, 'member');
+    $this->get('/store/cart')->assertOk()->assertSee('name="extras[giftcard_credit]"', false)->assertSee('استعمل رصيدي (20 ر.س)');
+
+    $this->postJson('/store/checkout', qgcCheckout([$this->mug->id => 1], ['extras' => ['giftcard_credit' => '1']]))->assertOk();
+    expect(Order::query()->sole()->prepaid)->toBe(2000)->and($credit->fresh()->balance)->toBe(0);
+
+    $member->forceFill(['email_verified_at' => null])->save();
+    $credit->forceFill(['balance' => 2000])->save();
+    $this->postJson('/store/quote', ['items' => [$this->mug->id => 1], 'extras' => ['giftcard_credit' => '1']])->assertJsonPath('adjustments', []);
+});
+
+it('lets staff issue cards and credit, adjust balances and pick the gift card products', function () {
+    $admin = User::factory()->role('admin')->create();
+    [$card] = qgcCard(5000, ['email' => 'buyer@example.com']);
+    $this->actingAs($admin)->get('/admin/qalam-giftcards')->assertOk()->assertSee($card->masked())->assertDontSee($card->code);
+    $this->actingAs($admin)->get('/admin/qalam-giftcards/'.$card->id)->assertOk()->assertSee('buyer@example.com');
+
+    Livewire::actingAs($admin)->test(ListCards::class)
+        ->callAction('issue', ['kind' => 'credit', 'email' => 'Ali@Example.com', 'amount' => 30, 'send' => true])->assertHasNoActionErrors()
+        ->callAction('issue', ['kind' => 'credit', 'email' => 'ali@example.com', 'amount' => 20, 'send' => false])->assertHasNoActionErrors()
+        ->callTableAction('adjust', $card, ['amount' => -20, 'note' => 'تصحيح'])->assertHasNoTableActionErrors()
+        ->callTableAction('adjust', $card, ['amount' => -500, 'note' => 'كثير'])
+        ->callAction('products', ['products' => [$this->mug->id]])->assertHasNoActionErrors();
+
+    $credit = Card::creditFor('ali@example.com');
+    expect($credit->balance)->toBe(5000)->and($credit->entries()->count())->toBe(2)
+        ->and(qgcMails('ali@example.com'))->toHaveCount(1)
+        ->and($card->fresh()->balance)->toBe(3000)->and($card->entries()->first()->note)->toBe('تصحيح')->and($card->entries()->first()->user_id)->toBe($admin->id)
+        ->and(\QalamGiftcards\Plugin::giftProducts())->toBe([$this->mug->id]);
+
+    expect($this->actingAs(User::factory()->role('author')->create())->get('/admin/qalam-giftcards')->status())->toBeIn([302, 403]);
+});

@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "بطاقات الهدايا", "en": "Qalam Gift Cards"},
+    "slug": "qalam-giftcards",
+    "version": "1.0.0",
+    "description": {
+        "ar": "بِع بطاقات هدايا من متجرك تصل رموزها بالبريد إلى من تُهدى إليه، ويستعملها العميل عند الدفع فيُخصم من رصيدها وما بقي يبقى لمرة قادمة. وأضف رصيداً لعملائك تديره من لوحة التحكم مع سجل لكل حركة.",
+        "en": "Sell gift cards in your store, with their codes emailed to the person they are for. Customers use them at checkout and whatever is left stays on the card. Give customers store credit too, managed in the admin with a record of every change."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamGiftcards\\Plugin",
+    "namespace": "QalamGiftcards\\",
+    "permissions": ["db", "mail", "admin-pages"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0", "plugins": ["qalam-store:>=1.1.0"]}
+}
