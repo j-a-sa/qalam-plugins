@@ -136,4 +136,9 @@ it('serves the branch pages in English', function () {
     $this->get('/en/branches')->assertOk()->assertSee('Our branches')->assertSee('Open now · 24 hours');
     $this->get('/en/branches/'.$this->olaya->slug)->assertOk()->assertSee('Opening hours')->assertSee('Saturday');
     $this->get('/en/branches/'.$this->closed->slug)->assertNotFound();
+    $this->get('/sitemap.xml')->assertOk()
+        ->assertSee('<loc>'.e(url('/en/branches')).'</loc>', false)
+        ->assertSee('<loc>'.e($this->olaya->url('en')).'</loc>', false)
+        ->assertSee('<xhtml:link rel="alternate" hreflang="en" href="'.e($this->olaya->url('en')).'"/>', false)
+        ->assertSee('<xhtml:link rel="alternate" hreflang="ar" href="'.e(str_replace('/en/', '/', $this->olaya->url('en'))).'"/>', false);
 });

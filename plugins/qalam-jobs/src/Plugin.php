@@ -71,10 +71,10 @@ class Plugin extends BasePlugin
             return [];
         }
 
-        return array_merge(
-            [['loc' => Locales::url('/jobs', Locales::default()), 'lastmod' => $jobs->max('updated_at')]],
-            $jobs->map(fn (Job $job) => ['loc' => $job->url(Locales::default()), 'lastmod' => $job->updated_at])->all(),
-        );
+        return self::inEveryLanguage(array_merge(
+            [[fn (string $locale) => Locales::url('/jobs', $locale), $jobs->max('updated_at')]],
+            $jobs->map(fn (Job $job) => [fn (string $locale) => $job->url($locale), $job->updated_at])->all(),
+        ));
     }
 
     public function expand(string $html): string
@@ -89,5 +89,24 @@ class Plugin extends BasePlugin
 
             return view('qalam-jobs::list', ['jobs' => $jobs->map(fn (Job $job) => $job->toCard())->all(), 'embedded' => true, 'all' => Locales::url('/jobs')])->render();
         }, $html);
+    }
+
+    private static function inEveryLanguage(array $entries): array
+    {
+        $urls = [];
+
+        foreach ($entries as [$address, $lastmod]) {
+            $alternates = [];
+
+            foreach (Locales::enabled() as $locale) {
+                $alternates[$locale] = $address($locale);
+            }
+
+            foreach ($alternates as $loc) {
+                $urls[] = ['loc' => $loc, 'lastmod' => $lastmod, 'alternates' => $alternates];
+            }
+        }
+
+        return $urls;
     }
 }

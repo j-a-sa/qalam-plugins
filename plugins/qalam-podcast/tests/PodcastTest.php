@@ -139,6 +139,11 @@ it('serves the podcast pages in English', function () {
     $this->get('/en/podcast')->assertOk()->assertSee('Subscribe with a podcast app')->assertSee('Season 1 · Episode 2');
     $this->get('/en/podcast/'.$this->first->slug)->assertOk()->assertSee('All episodes of');
     $this->get('/en/podcast/'.$this->future->slug)->assertNotFound();
+    $this->get('/sitemap.xml')->assertOk()
+        ->assertSee('<loc>'.e(url('/en/podcast')).'</loc>', false)
+        ->assertSee('<loc>'.e($this->first->url('en')).'</loc>', false)
+        ->assertSee('<xhtml:link rel="alternate" hreflang="en" href="'.e($this->first->url('en')).'"/>', false)
+        ->assertSee('<xhtml:link rel="alternate" hreflang="ar" href="'.e(str_replace('/en/', '/', $this->first->url('en'))).'"/>', false);
 });
 
 it('saves an episode from the dashboard', function () {

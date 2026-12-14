@@ -167,4 +167,7 @@ it('serves the English support page', function () {
     app(Settings::class)->set('languages.enabled', ['ar', 'en']);
 
     $this->get('/en/support')->assertOk()->assertSee('Open a support ticket')->assertSee('Lost the link to your ticket?');
+    $this->get('/sitemap.xml')->assertOk()
+        ->assertSee('<loc>'.e(url('/en/support')).'</loc>', false)
+        ->assertSee('<xhtml:link rel="alternate" hreflang="ar" href="'.e(url('/support')).'"/>', false);
 });

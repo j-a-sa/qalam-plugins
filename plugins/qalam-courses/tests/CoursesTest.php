@@ -144,6 +144,11 @@ it('serves the English pages', function () {
 
     $this->get('/en/courses')->assertOk()->assertSee('Courses')->assertSee('3 lessons');
     $this->get('/en/courses/'.$this->course->slug)->assertOk()->assertSee('Course contents')->assertSee('Free preview');
+    $this->get('/sitemap.xml')->assertOk()
+        ->assertSee('<loc>'.e(url('/en/courses')).'</loc>', false)
+        ->assertSee('<loc>'.e($this->course->url('en')).'</loc>', false)
+        ->assertSee('<xhtml:link rel="alternate" hreflang="en" href="'.e($this->course->url('en')).'"/>', false)
+        ->assertSee('<xhtml:link rel="alternate" hreflang="ar" href="'.e(str_replace('/en/', '/', $this->course->url('en'))).'"/>', false);
 });
 
 it('saves a course and its lessons from the dashboard', function () {

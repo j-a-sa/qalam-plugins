@@ -149,6 +149,11 @@ it('serves the English pages', function () {
 
     $this->get('/en/jobs')->assertOk()->assertSee('Careers')->assertSee(url('/en/jobs/'.$job->slug), false);
     $this->get('/en/jobs/'.$job->slug)->assertOk()->assertSee('Apply for this job')->assertSee('Full time');
+    $this->get('/sitemap.xml')->assertOk()
+        ->assertSee('<loc>'.e(url('/en/jobs')).'</loc>', false)
+        ->assertSee('<loc>'.e($job->url('en')).'</loc>', false)
+        ->assertSee('<xhtml:link rel="alternate" hreflang="en" href="'.e($job->url('en')).'"/>', false)
+        ->assertSee('<xhtml:link rel="alternate" hreflang="ar" href="'.e(str_replace('/en/', '/', $job->url('en'))).'"/>', false);
 });
 
 it('saves a job from the dashboard', function () {

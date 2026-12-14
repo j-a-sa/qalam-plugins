@@ -59,16 +59,34 @@ class Plugin extends BasePlugin
     public function sitemap(): array
     {
         try {
-            $locale = Locales::default();
-            $urls = [['loc' => Locales::url('/courses', $locale)]];
+            $entries = [[fn (string $locale) => Locales::url('/courses', $locale), null]];
 
             foreach (Course::query()->visible()->get(['slug', 'updated_at']) as $course) {
-                $urls[] = ['loc' => $course->url($locale), 'lastmod' => $course->updated_at?->toAtomString()];
+                $entries[] = [fn (string $locale) => $course->url($locale), $course->updated_at?->toAtomString()];
             }
 
-            return $urls;
+            return self::inEveryLanguage($entries);
         } catch (Throwable) {
             return [];
         }
+    }
+
+    private static function inEveryLanguage(array $entries): array
+    {
+        $urls = [];
+
+        foreach ($entries as [$address, $lastmod]) {
+            $alternates = [];
+
+            foreach (Locales::enabled() as $locale) {
+                $alternates[$locale] = $address($locale);
+            }
+
+            foreach ($alternates as $loc) {
+                $urls[] = ['loc' => $loc, 'lastmod' => $lastmod, 'alternates' => $alternates];
+            }
+        }
+
+        return $urls;
     }
 }

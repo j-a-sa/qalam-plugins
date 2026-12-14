@@ -57,10 +57,10 @@ class Plugin extends BasePlugin
             return [];
         }
 
-        return array_merge(
-            [['loc' => Locales::url('/branches', Locales::default()), 'lastmod' => $branches->max('updated_at')]],
-            $branches->map(fn (Branch $b) => ['loc' => $b->url(Locales::default()), 'lastmod' => $b->updated_at])->all(),
-        );
+        return self::inEveryLanguage(array_merge(
+            [[fn (string $locale) => Locales::url('/branches', $locale), $branches->max('updated_at')]],
+            $branches->map(fn (Branch $b) => [fn (string $locale) => $b->url($locale), $b->updated_at])->all(),
+        ));
     }
 
     public function expand(string $html): string
@@ -75,5 +75,24 @@ class Plugin extends BasePlugin
 
             return $branches->isEmpty() ? '' : view('qalam-branches::cards', ['branches' => $branches->map(fn (Branch $b) => $b->toCard())->all(), 'all' => Locales::url('/branches'), 'embedded' => true])->render();
         }, $html);
+    }
+
+    private static function inEveryLanguage(array $entries): array
+    {
+        $urls = [];
+
+        foreach ($entries as [$address, $lastmod]) {
+            $alternates = [];
+
+            foreach (Locales::enabled() as $locale) {
+                $alternates[$locale] = $address($locale);
+            }
+
+            foreach ($alternates as $loc) {
+                $urls[] = ['loc' => $loc, 'lastmod' => $lastmod, 'alternates' => $alternates];
+            }
+        }
+
+        return $urls;
     }
 }

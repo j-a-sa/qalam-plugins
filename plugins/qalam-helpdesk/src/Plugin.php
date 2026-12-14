@@ -16,7 +16,7 @@ class Plugin extends BasePlugin
     {
         Hooks::filter('locales.servable', fn ($servable, string $path = '') => $servable || $path === '/support' || str_starts_with($path, '/support/t/'));
         Hooks::filter('frontend.not_found', fn ($response, $request = null) => $response ?? $this->notFound($request));
-        Hooks::filter('sitemap.urls', fn (array $urls) => array_merge($urls, [['loc' => Locales::url('/support', Locales::default())]]));
+        Hooks::filter('sitemap.urls', fn (array $urls) => array_merge($urls, self::inEveryLanguage([[fn (string $locale) => Locales::url('/support', $locale), null]])));
         Hooks::filter('robots.lines', fn ($lines) => array_merge((array) $lines, ['Disallow: /support/t/']));
         Hooks::filter('dashboard.metrics', function (mixed $metrics) {
             if (! is_array($metrics) || ! auth()->user()?->can('customers.manage')) {
@@ -70,5 +70,24 @@ class Plugin extends BasePlugin
         }
 
         return null;
+    }
+
+    private static function inEveryLanguage(array $entries): array
+    {
+        $urls = [];
+
+        foreach ($entries as [$address, $lastmod]) {
+            $alternates = [];
+
+            foreach (Locales::enabled() as $locale) {
+                $alternates[$locale] = $address($locale);
+            }
+
+            foreach ($alternates as $loc) {
+                $urls[] = ['loc' => $loc, 'lastmod' => $lastmod, 'alternates' => $alternates];
+            }
+        }
+
+        return $urls;
     }
 }
