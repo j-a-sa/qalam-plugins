@@ -150,3 +150,22 @@ it('serves the English pages', function () {
     $this->get('/en/jobs')->assertOk()->assertSee('Careers')->assertSee(url('/en/jobs/'.$job->slug), false);
     $this->get('/en/jobs/'.$job->slug)->assertOk()->assertSee('Apply for this job')->assertSee('Full time');
 });
+
+it('saves a job from the dashboard', function () {
+    $this->actingAs(User::factory()->role('admin')->create());
+    $job = makeJob();
+
+    \Livewire\Livewire::test(\QalamJobs\Filament\Resources\Jobs\Pages\EditJob::class, ['record' => $job->getRouteKey()])
+        ->fillForm(['title' => 'مطور ويب أول', 'department' => 'المنتجات', 'location' => 'جدة', 'type' => 'contract', 'workplace' => 'remote', 'salary' => '15,000 ريال', 'closes_at' => '2027-01-31 17:00', 'summary' => 'خبرة خمس سنوات', 'description' => "## المهام\n\n- قيادة الفريق", 'is_active' => false, 'sort' => 3])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    $job = $job->fresh();
+    expect($job->title)->toBe('مطور ويب أول')->and($job->department)->toBe('المنتجات')->and($job->location)->toBe('جدة')
+        ->and($job->type)->toBe('contract')->and($job->workplace)->toBe('remote')->and($job->salary)->toBe('15,000 ريال')
+        ->and($job->closes_at->setTimezone(app(\App\Core\Dates\QalamDate::class)->settings()->timezone)->format('Y-m-d H:i'))->toBe('2027-01-31 17:00')->and($job->description)->toBe("## المهام\n\n- قيادة الفريق")
+        ->and((bool) $job->is_active)->toBeFalse()->and((int) $job->sort)->toBe(3);
+
+    \Livewire\Livewire::test(\QalamJobs\Filament\Resources\Jobs\Pages\EditJob::class, ['record' => $job->getRouteKey()])
+        ->fillForm(['title' => ''])->call('save')->assertHasFormErrors(['title' => 'required']);
+});

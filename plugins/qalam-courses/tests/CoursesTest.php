@@ -145,3 +145,34 @@ it('serves the English pages', function () {
     $this->get('/en/courses')->assertOk()->assertSee('Courses')->assertSee('3 lessons');
     $this->get('/en/courses/'.$this->course->slug)->assertOk()->assertSee('Course contents')->assertSee('Free preview');
 });
+
+it('saves a course and its lessons from the dashboard', function () {
+    $this->actingAs(User::factory()->role('admin')->create());
+    $undo = \Filament\Forms\Components\Repeater::fake();
+
+    \Livewire\Livewire::test(\QalamCourses\Filament\Resources\Courses\Pages\EditCourse::class, ['record' => $this->course->getRouteKey()])
+        ->fillForm(['title' => 'أساسيات Laravel 13', 'summary' => 'دورة محدثة', 'level' => 'intermediate', 'plan_ids' => [$this->gold->id], 'certificate' => false, 'sort' => 4])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    $course = $this->course->fresh();
+    expect($course->title)->toBe('أساسيات Laravel 13')->and($course->summary)->toBe('دورة محدثة')->and($course->level)->toBe('intermediate')
+        ->and(array_map('intval', (array) $course->plan_ids))->toBe([$this->gold->id])->and((bool) $course->certificate)->toBeFalse()->and((int) $course->sort)->toBe(4);
+
+    $lessons = \Livewire\Livewire::test(\QalamCourses\Filament\Resources\Courses\RelationManagers\LessonsRelationManager::class, ['ownerRecord' => $course, 'pageClass' => \QalamCourses\Filament\Resources\Courses\Pages\EditCourse::class]);
+    $lessons->callTableAction('create', data: [
+        'title' => 'النماذج', 'video_url' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', 'minutes' => 12, 'is_preview' => false, 'body' => 'نص النماذج', 'pass_mark' => 50,
+        'quiz' => [['question' => 'ما أمر إنشاء نموذج؟', 'options' => [['text' => 'make:model', 'correct' => true], ['text' => 'make:view', 'correct' => false]]]],
+    ])->assertHasNoTableActionErrors();
+
+    $lesson = Lesson::query()->where('title', 'النماذج')->firstOrFail();
+    expect($lesson->course_id)->toBe($course->id)->and((int) $lesson->minutes)->toBe(12)->and((int) $lesson->pass_mark)->toBe(50)
+        ->and($lesson->quiz[0]['question'])->toBe('ما أمر إنشاء نموذج؟')->and($lesson->quiz[0]['options'][0]['correct'])->toBeTrue()
+        ->and($lesson->hasQuiz())->toBeTrue();
+
+    $lessons->callTableAction('edit', $lesson, data: ['title' => 'النماذج والعلاقات', 'is_preview' => true])->assertHasNoTableActionErrors();
+    expect($lesson->fresh()->title)->toBe('النماذج والعلاقات')->and((bool) $lesson->fresh()->is_preview)->toBeTrue()
+        ->and($lesson->fresh()->quiz[0]['question'])->toBe('ما أمر إنشاء نموذج؟');
+
+    $undo();
+});

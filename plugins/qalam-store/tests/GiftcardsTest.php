@@ -387,3 +387,30 @@ it('leaves the renewal as it was when the credit cannot be given back', function
     expect($renewal->payment_method)->toBe('cod')->and($renewal->total)->toBe(6500)->and($renewal->prepaid)->toBe(6000)
         ->and($renewal->payment_status)->toBe('unpaid')->and($credit->fresh()->balance)->toBe(0);
 });
+
+it('saves the gift card setting on products from the dashboard', function () {
+    $this->actingAs(User::factory()->role('admin')->create());
+
+    Livewire::test(\QalamStore\Filament\Resources\Products\Pages\EditProduct::class, ['record' => $this->mug->getRouteKey()])
+        ->assertFormFieldVisible('is_gift_card')
+        ->fillForm(['name' => 'بطاقة هدية 150', 'price' => 150, 'is_gift_card' => true])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    $product = $this->mug->fresh();
+    expect($product->name)->toBe('بطاقة هدية 150')->and($product->price)->toBe(15000)->and((bool) $product->is_gift_card)->toBeTrue();
+
+    Livewire::test(\QalamStore\Filament\Resources\Products\Pages\CreateProduct::class)
+        ->fillForm(['name' => 'بطاقة هدية 50', 'price' => 50, 'is_gift_card' => true])
+        ->call('create')
+        ->assertHasNoFormErrors();
+    expect((bool) Product::query()->where('name', 'بطاقة هدية 50')->sole()->is_gift_card)->toBeTrue();
+
+    app(Settings::class)->set('plugin.qalam-store', ['giftcards_enabled' => false] + (array) app(Settings::class)->get('plugin.qalam-store', []));
+    Livewire::test(\QalamStore\Filament\Resources\Products\Pages\EditProduct::class, ['record' => $this->gift->getRouteKey()])
+        ->assertFormFieldHidden('is_gift_card')
+        ->fillForm(['name' => 'بطاقة هدية مئة'])
+        ->call('save')
+        ->assertHasNoFormErrors();
+    expect($this->gift->fresh()->name)->toBe('بطاقة هدية مئة')->and((bool) $this->gift->fresh()->is_gift_card)->toBeTrue();
+});

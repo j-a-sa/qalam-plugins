@@ -140,3 +140,26 @@ it('serves the podcast pages in English', function () {
     $this->get('/en/podcast/'.$this->first->slug)->assertOk()->assertSee('All episodes of');
     $this->get('/en/podcast/'.$this->future->slug)->assertNotFound();
 });
+
+it('saves an episode from the dashboard', function () {
+    $this->actingAs(User::factory()->role('admin')->create());
+
+    Livewire::test(\QalamPodcast\Filament\Resources\Episodes\Pages\EditEpisode::class, ['record' => $this->first->getRouteKey()])
+        ->assertFormSet(['duration' => '42:15'])
+        ->fillForm(['title' => 'الحلقة الأولى: البداية', 'summary' => 'ملخص جديد', 'notes' => "## المحاور\n\n- السوق", 'episode_type' => 'trailer', 'season' => 2, 'number' => 7, 'explicit' => true, 'is_published' => false])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    $episode = $this->first->fresh();
+    expect($episode->title)->toBe('الحلقة الأولى: البداية')->and($episode->summary)->toBe('ملخص جديد')->and($episode->notes)->toBe("## المحاور\n\n- السوق")
+        ->and($episode->episode_type)->toBe('trailer')->and($episode->season)->toBe(2)->and($episode->number)->toBe(7)
+        ->and($episode->explicit)->toBeTrue()->and($episode->is_published)->toBeFalse()
+        ->and($episode->duration)->toBe(2535)->and($episode->audio_path)->toBe('podcast/ep1.mp3');
+
+    Livewire::test(\QalamPodcast\Filament\Resources\Episodes\Pages\EditEpisode::class, ['record' => $this->first->getRouteKey()])
+        ->fillForm(['duration' => '1:02:03'])->call('save')->assertHasNoFormErrors();
+    expect($this->first->fresh()->duration)->toBe(3723);
+
+    Livewire::test(\QalamPodcast\Filament\Resources\Episodes\Pages\EditEpisode::class, ['record' => $this->first->getRouteKey()])
+        ->fillForm(['duration' => 'abc'])->call('save')->assertHasFormErrors(['duration']);
+});
