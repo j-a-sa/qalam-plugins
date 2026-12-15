@@ -174,3 +174,17 @@ it('saves a job from the dashboard', function () {
     \Livewire\Livewire::test(\QalamJobs\Filament\Resources\Jobs\Pages\EditJob::class, ['record' => $job->getRouteKey()])
         ->fillForm(['title' => ''])->call('save')->assertHasFormErrors(['title' => 'required']);
 });
+
+it('announces an applicant moved to hired once', function () {
+    $seen = [];
+    \App\Plugins\Hooks::action('qalam-jobs.hired', function (Application $application) use (&$seen) {
+        $seen[] = $application->id;
+    });
+    $application = makeJob()->applications()->create(['name' => 'سارة', 'email' => 'sara@example.com', 'status' => 'new']);
+
+    $application->update(['status' => 'interview']);
+    $application->update(['status' => 'hired']);
+    $application->update(['notes' => 'بدأت العمل']);
+
+    expect($seen)->toBe([$application->id]);
+});

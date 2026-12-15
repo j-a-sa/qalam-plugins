@@ -1,0 +1,8 @@
+{
+    "fields": [
+        {"key": "vat_rate", "type": "number", "label": {"ar": "نسبة ضريبة القيمة المضافة (%)", "en": "VAT rate (%)"}, "default": 15},
+        {"key": "record_purchases", "type": "toggle", "label": {"ar": "تسجيل استلام بضائع المخزون كمصروف", "en": "Record goods received in Inventory as an expense"}, "help": {"ar": "يعمل عند تفعيل إضافة المخزون: كل استلام لأمر شراء يُسجَّل مصروفاً في تصنيف «المشتريات».", "en": "Works when Inventory is active: each purchase order receipt is recorded as an expense under Purchases."}, "default": true},
+        {"key": "store_income", "type": "toggle", "label": {"ar": "احتساب طلبات المتجر المدفوعة في التقرير", "en": "Count paid Store orders in the report"}, "default": true},
+        {"key": "invoice_income", "type": "toggle", "label": {"ar": "احتساب الفواتير الصادرة في التقرير", "en": "Count issued invoices in the report"}, "help": {"ar": "لا تحتسبها إن كنت تسجل الدخل يدوياً أو كانت الفواتير لطلبات المتجر نفسها، حتى لا يُحسب الدخل مرتين.", "en": "Turn this off if you record income by hand or the invoices are for the same Store orders, so income is not counted twice."}, "default": true}
+    ]
+}

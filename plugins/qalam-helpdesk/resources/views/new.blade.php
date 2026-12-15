@@ -1,6 +1,7 @@
 <div class="qh">
     @include('qalam-helpdesk::styles')
     @if ($intro !== '')<p>{{ $intro }}</p>@endif
+    {!! (string) \App\Plugins\Hooks::applyFilters('qalam-helpdesk.before_form', '', $locale) !!}
     <form method="post" action="{{ $action }}" enctype="multipart/form-data" data-qh-form>
         <h2>{{ __('qalam-helpdesk::messages.new_title') }}</h2>
         <label>{{ __('qalam-helpdesk::messages.name') }} <span class="qh-req" aria-hidden="true">*</span><input type="text" name="name" required maxlength="150" autocomplete="name"></label>

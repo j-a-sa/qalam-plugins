@@ -1,0 +1,6 @@
+{
+    "fields": [
+        {"key": "hourly_rate", "type": "number", "label": {"ar": "سعر الساعة الافتراضي (ر.س)", "en": "Default hourly rate (SAR)"}, "help": {"ar": "يُستخدم للمشاريع التي لم يُحدد لها سعر.", "en": "Used for projects without their own rate."}, "default": 0},
+        {"key": "round_minutes", "type": "select", "label": {"ar": "تقريب مدة المؤقت", "en": "Round timer entries"}, "options": {"1": {"ar": "بدون تقريب", "en": "No rounding"}, "5": {"ar": "لأقرب 5 دقائق", "en": "Up to 5 minutes"}, "15": {"ar": "لأقرب ربع ساعة", "en": "Up to 15 minutes"}}, "default": "1"}
+    ]
+}
