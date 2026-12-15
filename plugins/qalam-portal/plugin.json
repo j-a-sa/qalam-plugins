@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "بوابة العملاء", "en": "Qalam Client Portal"},
+    "slug": "qalam-portal",
+    "version": "1.0.0",
+    "description": {
+        "ar": "صفحة واحدة يرى فيها عميلك بعد تسجيل دخوله عروض الأسعار والفواتير والعقود والملفات الخاصة به فقط، ويحمّلها بصيغة PDF. تعتمد على حسابات الأعضاء، وتعرض عروض الأسعار والفواتير والعقود عند تفعيل إضافاتها.",
+        "en": "One page where your signed-in client sees only their own quotations, invoices, contracts and files, and downloads them as PDF. Built on member accounts, and shows quotations, invoices and contracts when those plugins are active."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamPortal\\Plugin",
+    "namespace": "QalamPortal\\",
+    "permissions": ["db", "filesystem", "admin-pages"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0", "plugins": ["qalam-memberships:>=1.0.1"]}
+}

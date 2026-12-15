@@ -1,0 +1,6 @@
+{
+    "fields": [
+        {"key": "allow_negative", "type": "toggle", "label": {"ar": "السماح بمخزون سالب عند التعديل والتحويل", "en": "Allow negative stock on adjustments and transfers"}, "default": false},
+        {"key": "email_supplier", "type": "toggle", "label": {"ar": "إرسال أمر الشراء إلى بريد المورد عند اعتماده", "en": "Email the purchase order to the supplier when it is placed"}, "default": true}
+    ]
+}

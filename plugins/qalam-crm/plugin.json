@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "إدارة العملاء", "en": "Qalam CRM"},
+    "slug": "qalam-crm",
+    "version": "1.0.0",
+    "description": {
+        "ar": "جهات الاتصال والشركات في مكان واحد، ومسار للصفقات من أول تواصل حتى الفوز بها، ومهام ومتابعات بمواعيد، وسجل كامل لكل عميل. يضيف العملاء المحتملين تلقائياً من النماذج والمحادثة ومكتب الدعم عند تفعيلها، ويعرض عروض الأسعار والفواتير الخاصة بكل عميل.",
+        "en": "Contacts and companies in one place, a deals pipeline from first contact to won, tasks and follow-ups with due dates, and a full history for each customer. Adds leads from Forms, Chat and Help Desk automatically when they are active, and shows each customer's quotations and invoices."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamCrm\\Plugin",
+    "namespace": "QalamCrm\\",
+    "permissions": ["db", "mail", "admin-pages", "cron"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

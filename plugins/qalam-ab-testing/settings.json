@@ -1,0 +1,5 @@
+{
+    "fields": [
+        {"key": "exclude_staff", "type": "toggle", "label": {"ar": "استبعاد فريق الموقع المسجّل دخوله من الاختبارات", "en": "Leave signed-in site staff out of tests"}, "default": true}
+    ]
+}

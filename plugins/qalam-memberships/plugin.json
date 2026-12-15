@@ -1,7 +1,7 @@
 {
     "name": {"ar": "العضويات", "en": "Qalam Memberships"},
     "slug": "qalam-memberships",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": {
         "ar": "حسابات أعضاء بتسجيل ودخول واستعادة كلمة المرور، وخطط عضوية، ومحتوى خاص بالأعضاء لمقالات كاملة أو أجزاء منها.",
         "en": "Member accounts with sign-up, sign-in and password reset, membership plans, and members-only content for whole posts or sections."

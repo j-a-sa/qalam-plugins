@@ -208,6 +208,10 @@ class MemberController
                 'instructions' => trim((string) Plugin::config('payment_instructions', '')),
             ],
             'plans' => Plugin::plans(),
+            'links' => collect((array) Hooks::applyFilters('qalam-memberships.account_links', [], $member))
+                ->filter(fn ($link) => is_array($link) && is_string($link['label'] ?? null) && is_string($link['url'] ?? null))
+                ->map(fn ($link) => ['label' => $link['label'], 'url' => $link['url'], 'description' => is_string($link['description'] ?? null) ? $link['description'] : ''])
+                ->values()->all(),
         ], 'account');
     }
 

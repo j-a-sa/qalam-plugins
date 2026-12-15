@@ -1,0 +1,8 @@
+{% extends 'layout.twig' %}
+{% block body_class %}q-contract{% endblock %}
+{% block content %}
+<section class="q-wrap" style="padding-block:2rem 3rem">
+    <h1 class="q-article__title" lang="{{ contract_page.locale }}" dir="{{ contract_page.dir }}">{{ contract_page.title }}</h1>
+    {{ contract_page.html|raw }}
+</section>
+{% endblock %}

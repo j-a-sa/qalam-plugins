@@ -38,9 +38,13 @@ it('answers from the FAQ and posts without AI, then hands off to the team', func
     $unknown = $this->postJson('/qalam-chat/send', ['token' => $token, 'message' => 'هل تبيعون سيارات مستعملة؟'])->assertOk();
     expect($unknown->json('replies.0.handoff'))->toBeTrue();
 
+    $handed = [];
+    \App\Plugins\Hooks::action('qalam-chat.handoff', function ($c) use (&$handed) {
+        $handed[] = $c->contact;
+    });
     $this->postJson('/qalam-chat/handoff', ['token' => $token, 'name' => 'سارة', 'contact' => '0551234567'])->assertOk();
     $conversation = Conversation::query()->sole();
-    expect($conversation)->status->toBe('waiting')->contact->toBe('0551234567');
+    expect($conversation)->status->toBe('waiting')->contact->toBe('0551234567')->and($handed)->toBe(['0551234567']);
 
     $this->postJson('/qalam-chat/send', ['token' => $token, 'message' => 'أنتظر ردكم'])->assertOk()->assertJsonCount(0, 'replies');
 });

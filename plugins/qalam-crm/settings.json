@@ -1,0 +1,8 @@
+{
+    "fields": [
+        {"key": "capture_forms", "type": "toggle", "label": {"ar": "إضافة من يرسل نموذجاً كعميل محتمل", "en": "Add people who send a form as leads"}, "help": {"ar": "يعمل عند تفعيل إضافة النماذج، ويحتاج النموذج إلى حقل بريد أو جوال.", "en": "Works when Forms is active. The form needs an email or phone field."}, "default": true},
+        {"key": "capture_chat", "type": "toggle", "label": {"ar": "إضافة من يطلب التحدث مع الفريق في المحادثة", "en": "Add chat visitors who ask for the team"}, "default": true},
+        {"key": "capture_helpdesk", "type": "toggle", "label": {"ar": "إضافة من يفتح تذكرة دعم", "en": "Add people who open a support ticket"}, "default": true},
+        {"key": "task_digest", "type": "toggle", "label": {"ar": "رسالة صباحية لكل موظف بمهامه المستحقة اليوم", "en": "Morning email to each team member with tasks due today"}, "default": true}
+    ]
+}

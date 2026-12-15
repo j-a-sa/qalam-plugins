@@ -14,6 +14,13 @@
         <div>{{ labels.expires }}: {{ member.expires ?: labels.never }}</div>
         {% if member.requested_plan %}<div>{{ labels.pending_request }}: <strong>{{ member.requested_plan }}</strong></div>{% endif %}
     </div>
+    {% if links %}
+        <nav class="qm-links" aria-label="{{ labels.account }}">
+            {% for link in links %}
+                <a class="qm-note qm-link" href="{{ link.url }}"><strong>{{ link.label }}</strong>{% if link.description %}<span>{{ link.description }}</span>{% endif %}</a>
+            {% endfor %}
+        </nav>
+    {% endif %}
     {% if member.paid_pending %}
         <div class="qm-note"><strong>{{ labels.pending_note }}</strong>{% if member.instructions %}<div style="margin-top:.4rem">{{ member.instructions|nl2br }}</div>{% endif %}</div>
     {% endif %}
