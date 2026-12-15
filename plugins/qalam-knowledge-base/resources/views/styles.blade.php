@@ -32,7 +32,7 @@
     .qkb-vote button.qkb-no{background:transparent;color:var(--q-primary,#0f3d3e);border:1px solid currentColor}
     .qkb-vote label{display:grid;gap:.3rem;font-size:.9rem}
     .qkb-vote textarea{width:100%;box-sizing:border-box;min-height:80px;padding:.6rem .75rem;border:1px solid var(--q-border,rgba(0,0,0,.18));border-radius:.55rem;font:inherit;background:var(--q-background,#fff);color:var(--q-text,inherit)}
-    .qkb-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+    .qkb-hp{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap}
     .qkb-help{margin-top:1.6rem;padding:1rem 1.2rem;border-radius:.8rem;background:var(--q-surface,rgba(0,0,0,.04))}
     .qkb-help a{font-weight:700}
     .qkb-empty{opacity:.75}

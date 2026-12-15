@@ -115,7 +115,7 @@ it('suggests articles on the Help Desk page and links back to support', function
 
     expect(app(PluginManager::class)->activate('qalam-helpdesk'))->toBe([]);
 
-    $this->get('/support')->assertOk()->assertSee('قبل أن تفتح تذكرة')->assertSee('أين أجد فاتورتي الضريبية؟')->assertSee('data-qkb-suggest', false);
+    $this->get('/support')->assertOk()->assertSee('قبل أن تفتح تذكرة')->assertSee('أين أجد فاتورتي الضريبية؟')->assertSee('data-qkb-suggest', false)->assertSee("addEventListener('DOMContentLoaded', init)", false);
     $this->get('/help/'.rawurlencode($this->refund->slug))->assertSee('تواصل مع الدعم')->assertSee(url('/support'), false);
 
     app(\App\Core\Settings\Settings::class)->set('plugin.qalam-knowledge-base', ['helpdesk_suggest' => false]);
