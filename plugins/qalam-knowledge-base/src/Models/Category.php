@@ -20,6 +20,8 @@ class Category extends Model
 
     protected static function booted(): void
     {
+        static::saved(fn () => app(\App\Core\Cache\PageCache::class)->flush());
+        static::deleted(fn () => app(\App\Core\Cache\PageCache::class)->flush());
         static::saving(function (Category $category) {
             $category->locale = filled($category->locale) ? $category->locale : null;
             $category->slug = Article::uniqueSlug(static::class, (string) ($category->slug ?: $category->name), $category->id, 'category');

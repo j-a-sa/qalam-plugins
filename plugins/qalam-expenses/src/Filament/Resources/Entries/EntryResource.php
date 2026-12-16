@@ -59,7 +59,7 @@ class EntryResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        $t = fn (string $key) => self::t($key);
+        $t = fn (string $key, array $replace = []) => self::t($key, $replace);
 
         return $schema->components([
             Section::make()->columns(2)->columnSpanFull()->schema([
@@ -101,7 +101,7 @@ class EntryResource extends Resource
 
     public static function table(Table $table): Table
     {
-        $t = fn (string $key) => self::t($key);
+        $t = fn (string $key, array $replace = []) => self::t($key, $replace);
 
         return $table
             ->defaultSort('entry_date', 'desc')

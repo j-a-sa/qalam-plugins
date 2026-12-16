@@ -140,7 +140,7 @@ class OrderResource extends Resource
                 $result = $gateway ? $gateway->refund($r) : 'unsupported';
 
                 if ($result === true) {
-                    $r->update(['payment_status' => 'refunded']);
+                    $r->update(['payment_status' => 'refunded', 'status' => 'cancelled']);
                     Notification::make()->success()->title($t('refund_done'))->send();
 
                     return;

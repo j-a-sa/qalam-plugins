@@ -163,3 +163,12 @@ it('exports entries as CSV safely and keeps finance to people who manage sales',
     expect($this->get('/admin/qalam-expenses')->status())->toBeIn([302, 403])
         ->and($this->get('/admin/qalam-expenses-report')->status())->toBeIn([302, 403]);
 });
+
+it('names both accounts on a transfer in the entries list', function () {
+    $this->actingAs(User::factory()->role('admin')->create());
+    $bank = Account::query()->create(['name' => 'البنك', 'opening_balance' => 10000]);
+    $cash = Account::query()->create(['name' => 'الصندوق', 'kind' => 'cash']);
+    Entry::query()->create(['type' => 'transfer', 'entry_date' => '2026-12-03', 'amount' => 700, 'account_id' => $bank->id, 'to_account_id' => $cash->id]);
+
+    $this->get('/admin/qalam-expenses')->assertOk()->assertSee('من البنك إلى الصندوق')->assertDontSee(':from');
+});

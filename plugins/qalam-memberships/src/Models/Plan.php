@@ -20,6 +20,8 @@ class Plan extends Model
 
     protected static function booted(): void
     {
+        static::saved(fn () => app(\App\Core\Cache\PageCache::class)->flush());
+        static::deleted(fn () => app(\App\Core\Cache\PageCache::class)->flush());
         static::saving(function (Plan $plan) {
             $base = ArabicText::slug((string) ($plan->slug ?: $plan->name)) ?: 'plan';
             $slug = $base;

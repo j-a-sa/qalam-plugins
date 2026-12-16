@@ -196,7 +196,29 @@ class Feature
 
         $account->forceFill(['referral_rewarded_at' => now()])->save();
         Account::move($memberId, $this->number('referee_points', 100), 'referral', $order->id, __('qalam-store::loyalty.note_joined'));
-        Account::move((int) $account->referred_by, $this->number('referrer_points', 200), 'referral', null, __('qalam-store::loyalty.note_invited', ['name' => mb_substr((string) Member::query()->whereKey($memberId)->value('name'), 0, 60)]));
+        Account::move((int) $account->referred_by, $this->number('referrer_points', 200), 'referral', $order->id, __('qalam-store::loyalty.note_invited', ['name' => mb_substr((string) Member::query()->whereKey($memberId)->value('name'), 0, 60)]));
+    }
+
+    private function unreward(int $memberId, Order $order): void
+    {
+        $account = Account::query()->where('member_id', $memberId)->lockForUpdate()->first();
+
+        if (! $account || ! $account->referred_by || $account->referral_rewarded_at === null) {
+            return;
+        }
+
+        $entries = Entry::query()->where('type', 'referral')->where('order_id', $order->id)
+            ->whereIn('member_id', [$memberId, (int) $account->referred_by])->orderByDesc('id')->get()->unique('member_id');
+
+        if (! $entries->firstWhere('member_id', $memberId)) {
+            return;
+        }
+
+        foreach ($entries as $entry) {
+            Account::move((int) $entry->member_id, -(int) $entry->points, 'reverse', $order->id, $entry->note, partial: true);
+        }
+
+        $account->forceFill(['referral_rewarded_at' => null])->save();
     }
 
     public function status(Order $order, string $status): void
@@ -218,6 +240,8 @@ class Feature
                     Account::move((int) $link->member_id, -(int) $link->points_earned, 'reverse', $order->id, $order->number, partial: true);
                     DB::table('qalam_store_loyalty_orders')->where('order_id', $order->id)->update(['earned_reversed_at' => now(), 'points_earned' => 0]);
                 }
+
+                $this->unreward((int) $link->member_id, $order);
             });
 
             return;

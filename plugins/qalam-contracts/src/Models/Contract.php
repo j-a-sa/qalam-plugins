@@ -115,7 +115,7 @@ class Contract extends Model
     {
         $body = $this->status === 'signed' && is_array($this->snapshot) ? (string) ($this->snapshot['body'] ?? $this->body) : (string) $this->body;
 
-        return Str::markdown($body, ['html_input' => 'strip', 'allow_unsafe_links' => false]);
+        return (string) preg_replace('/<img\b[^>]*>/i', '', Str::markdown($body, ['html_input' => 'strip', 'allow_unsafe_links' => false]));
     }
 
     public function payload(): array

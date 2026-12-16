@@ -145,7 +145,7 @@ final class Crm
         $rows = [];
         $email = $contact->email;
 
-        if ($email && app(\App\Plugins\PluginManager::class)->isActive('qalam-quotations')) {
+        if ($email && app(\App\Plugins\PluginManager::class)->isActive('qalam-quotations') && \QalamQuotations\Access::allowed()) {
             foreach (\QalamQuotations\Models\Quotation::query()->whereRaw('lower(customer_email) = ?', [$email])->latest('id')->limit(50)->get() as $q) {
                 $rows[] = [
                     'type' => __('qalam-crm::messages.doc_quotation'), 'number' => (string) $q->number, 'date' => $q->issue_date,
@@ -155,7 +155,7 @@ final class Crm
             }
         }
 
-        if ($email && app(\App\Plugins\PluginManager::class)->isActive('qalam-invoice')) {
+        if ($email && app(\App\Plugins\PluginManager::class)->isActive('qalam-invoice') && \QalamInvoice\Access::allowed()) {
             foreach (\QalamInvoice\Models\Invoice::query()->whereRaw('lower(customer_email) = ?', [$email])->latest('id')->limit(50)->get() as $i) {
                 $rows[] = [
                     'type' => __('qalam-crm::messages.doc_invoice'), 'number' => $i->displayNumber(), 'date' => $i->issue_date,

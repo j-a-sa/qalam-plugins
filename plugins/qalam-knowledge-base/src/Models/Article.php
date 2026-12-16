@@ -34,6 +34,8 @@ class Article extends Model
 
     protected static function booted(): void
     {
+        static::saved(fn () => app(\App\Core\Cache\PageCache::class)->flush());
+        static::deleted(fn () => app(\App\Core\Cache\PageCache::class)->flush());
         static::saving(function (Article $article) {
             $article->locale = filled($article->locale) ? $article->locale : null;
             $article->slug = self::uniqueSlug(static::class, (string) ($article->slug ?: $article->title), $article->id, 'article');

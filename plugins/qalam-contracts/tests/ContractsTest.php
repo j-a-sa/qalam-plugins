@@ -212,3 +212,10 @@ it('has every message in both languages', function () {
 
     expect(array_keys($ar))->toEqualCanonicalizing(array_keys($en));
 });
+
+it('keeps images out of the contract so the PDF engine fetches nothing', function () {
+    $contract = qkContract(['body' => "## البنود\n![x](http://169.254.169.254/latest/meta-data/)\n\nنص العقد."]);
+
+    expect($contract->html())->toContain('نص العقد')->not->toContain('<img')->not->toContain('169.254.169.254')
+        ->and(\App\Core\Documents\Pdf::make('A4', storage_path('framework/cache/qalam-contracts'))->whitelistStreamWrappers)->toBe([]);
+});

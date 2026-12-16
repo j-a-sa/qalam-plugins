@@ -42,11 +42,11 @@
                     <span class="qc-avatar" style="background:hsl({{ $item['hue'] }} 45% 42%)" aria-hidden="true">{{ $item['initials'] }}</span>
                     <div class="qc-main">
                         <div class="qc-meta">
-                            <span class="qc-name">{{ $item['name'] }}</span>
+                            <span class="qc-name" dir="auto">{{ $item['name'] }}</span>
                             @if ($item['staff'])<span class="qc-staff">{{ __('qalam-comments::messages.staff') }}</span>@endif
                             <time class="qc-date" datetime="{{ $item['date'] }}">{{ $item['human'] }}</time>
                         </div>
-                        <div class="qc-body">{!! $item['body'] !!}</div>
+                        <div class="qc-body" dir="auto">{!! $item['body'] !!}</div>
                         @if ($open)
                             <button type="button" class="qc-reply-btn" data-qc-reply="{{ $item['id'] }}" data-qc-name="{{ $item['name'] }}">{{ __('qalam-comments::messages.reply') }}</button>
                         @endif
@@ -61,7 +61,7 @@
                                                 @if ($reply['staff'])<span class="qc-staff">{{ __('qalam-comments::messages.staff') }}</span>@endif
                                                 <time class="qc-date" datetime="{{ $reply['date'] }}">{{ $reply['human'] }}</time>
                                             </div>
-                                            <div class="qc-body">{!! $reply['body'] !!}</div>
+                                            <div class="qc-body" dir="auto">{!! $reply['body'] !!}</div>
                                         </div>
                                     </li>
                                 @endforeach
@@ -90,7 +90,7 @@
             <div class="qc-row">
                 <div>
                     <label for="qc-name">{{ __('qalam-comments::messages.name') }}</label>
-                    <input id="qc-name" name="name" required minlength="2" maxlength="80" autocomplete="name">
+                    <input id="qc-name" name="name" dir="auto" required minlength="2" maxlength="80" autocomplete="name">
                 </div>
                 <div>
                     <label for="qc-email">{{ __('qalam-comments::messages.email') }}@unless ($requireEmail) <small style="font-weight:400;opacity:.7">({{ __('qalam-comments::messages.optional') }})</small>@endunless</label>
@@ -99,7 +99,7 @@
             </div>
             <div>
                 <label for="qc-body">{{ __('qalam-comments::messages.comment') }}</label>
-                <textarea id="qc-body" name="body" required minlength="2" maxlength="5000"></textarea>
+                <textarea id="qc-body" name="body" dir="auto" required minlength="2" maxlength="5000"></textarea>
             </div>
             @if (($captcha ?? '') !== '')
                 {!! $captcha !!}

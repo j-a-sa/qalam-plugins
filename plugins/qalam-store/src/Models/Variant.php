@@ -21,6 +21,12 @@ class Variant extends Model
         return ['price' => 'integer', 'stock' => 'integer', 'is_active' => 'boolean'];
     }
 
+    protected static function booted(): void
+    {
+        static::saved(fn () => \Illuminate\Support\Facades\DB::afterCommit(fn () => app(\App\Core\Cache\PageCache::class)->flush()));
+        static::deleted(fn () => \Illuminate\Support\Facades\DB::afterCommit(fn () => app(\App\Core\Cache\PageCache::class)->flush()));
+    }
+
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);

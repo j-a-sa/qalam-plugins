@@ -18,6 +18,8 @@ class Service extends Model
 
     protected static function booted(): void
     {
+        static::saved(fn () => app(\App\Core\Cache\PageCache::class)->flush());
+        static::deleted(fn () => app(\App\Core\Cache\PageCache::class)->flush());
         static::saving(fn (Service $s) => $s->slug = Slug::unique(static::class, $s->slug ?: $s->name, $s->id));
     }
 

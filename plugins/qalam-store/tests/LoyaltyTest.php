@@ -243,3 +243,23 @@ it('knows the signed-in member on the cart and checkout requests a browser sends
     $this->unencryptedCookies = [];
     $this->postJson('/store/quote', ['items' => [$this->mug->id => 1], 'extras' => ['loyalty_points' => '1']])->assertJsonPath('adjustments', []);
 });
+
+it('takes the invite points back when the order that earned them is cancelled', function () {
+    request()->cookies->set(Feature::COOKIE, Account::for($this->member->id)->referral_code);
+    $friend = qlMember('friend@example.com', 'صديق');
+    Hooks::doAction('qalam-memberships.joined', $friend);
+    $this->actingAs($friend, 'member');
+    $this->postJson('/store/checkout', qlCheckout([$this->mug->id => 1]))->assertOk();
+    $order = Order::query()->sole();
+    $order->update(['payment_status' => 'paid']);
+
+    expect(Account::for($this->member->id)->points)->toBe(200)->and(Account::for($friend->id)->points)->toBe(200);
+
+    $order->update(['status' => 'cancelled']);
+    expect(Account::for($this->member->id)->points)->toBe(0)->and(Account::for($friend->id)->points)->toBe(0);
+    $order->update(['status' => 'cancelled', 'notes' => 'again']);
+    expect(Account::for($this->member->id)->points)->toBe(0)->and(Account::for($friend->id)->points)->toBe(0);
+
+    $order->update(['status' => 'processing']);
+    expect(Account::for($this->member->id)->points)->toBe(200)->and(Account::for($friend->id)->points)->toBe(200);
+});

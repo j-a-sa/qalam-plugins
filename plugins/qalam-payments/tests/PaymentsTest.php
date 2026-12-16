@@ -349,7 +349,7 @@ it('refunds card payments from the order list through the gateway', function () 
 
     $GLOBALS['qpRefund'] = ['status' => 'refunded', 'refunded' => $order->total];
     \Livewire\Livewire::test(\QalamStore\Filament\Resources\Orders\Pages\ListOrders::class)->callTableAction('refund', $order);
-    expect($order->fresh())->payment_status->toBe('refunded')->admin_notes->toContain(__('qalam-payments::messages.note_refunded', ['amount' => \App\Core\Business\Currency::format($order->total)]))
+    expect($order->fresh())->payment_status->toBe('refunded')->status->toBe('cancelled')->admin_notes->toContain(__('qalam-payments::messages.note_refunded', ['amount' => \App\Core\Business\Currency::format($order->total)]))
         ->and(Attempt::query()->first()->status)->toBe('refunded');
     Http::assertSent(fn ($r) => str_ends_with($r->url(), '/payments/11111111-2222-4333-8444-555555555555/refund') && $r['amount'] === $order->total);
 
