@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "الروابط المختصرة ورموز QR", "en": "Qalam Short Links"},
+    "slug": "qalam-short-links",
+    "version": "1.0.0",
+    "description": {
+        "ar": "روابط قصيرة على نطاقك مثل /go/offer تحوّل إلى أي عنوان، مع عدد النقرات ورمز QR قابل للتنزيل لكل رابط. تعمل فوق تحويلات إضافة تحسين محركات البحث، فلا نظام تحويل ثانٍ.",
+        "en": "Short links on your own domain such as /go/offer that send visitors to any address, with click counts and a downloadable QR code for each link. Built on the SEO plugin's redirects, so there is no second redirect system."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamShortLinks\\Plugin",
+    "namespace": "QalamShortLinks\\",
+    "permissions": ["db", "admin-pages", "cron"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0", "plugins": ["qalam-seo:>=1.0.0"]}
+}

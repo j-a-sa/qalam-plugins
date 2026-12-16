@@ -1,0 +1,7 @@
+{
+    "fields": [
+        {"key": "from_jobs", "type": "toggle", "label": {"ar": "إضافة المتقدم الذي يُنقل إلى «تم التعيين» موظفاً جديداً", "en": "Add an applicant moved to Hired as a new employee"}, "help": {"ar": "يعمل عند تفعيل إضافة الوظائف. يُضاف الموظف بحالة «قيد المباشرة» مع سيرته الذاتية.", "en": "Works when Jobs is active. The employee is added as Onboarding, with their CV."}, "default": true},
+        {"key": "weekend", "type": "select", "label": {"ar": "أيام عطلة نهاية الأسبوع", "en": "Weekend days"}, "help": {"ar": "لا تُحسب من أيام الإجازة.", "en": "Not counted as leave days."}, "options": {"fri_sat": {"ar": "الجمعة والسبت", "en": "Friday and Saturday"}, "sat_sun": {"ar": "السبت والأحد", "en": "Saturday and Sunday"}, "fri": {"ar": "الجمعة فقط", "en": "Friday only"}}, "default": "fri_sat"},
+        {"key": "document_days", "type": "number", "label": {"ar": "التنبيه قبل انتهاء الوثيقة بـ (يوم)", "en": "Remind before a document expires (days)"}, "default": 30}
+    ]
+}

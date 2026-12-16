@@ -1,0 +1,10 @@
+{
+    "fields": [
+        {"key": "title_ar", "type": "text", "label": {"ar": "عنوان مركز المساعدة (عربي)", "en": "Help center title (Arabic)"}, "default": "مركز المساعدة"},
+        {"key": "title_en", "type": "text", "label": {"ar": "عنوان مركز المساعدة (إنجليزي)", "en": "Help center title (English)"}, "default": "Help center"},
+        {"key": "intro_ar", "type": "textarea", "label": {"ar": "مقدمة الصفحة (عربي)", "en": "Page introduction (Arabic)"}, "default": ""},
+        {"key": "intro_en", "type": "textarea", "label": {"ar": "مقدمة الصفحة (إنجليزي)", "en": "Page introduction (English)"}, "default": ""},
+        {"key": "comments", "type": "toggle", "label": {"ar": "السماح للقارئ بكتابة ملاحظة مع تصويته", "en": "Let readers add a note with their vote"}, "default": true},
+        {"key": "helpdesk_suggest", "type": "toggle", "label": {"ar": "اقتراح مقالات في صفحة الدعم قبل فتح تذكرة", "en": "Suggest articles on the support page before a ticket is opened"}, "help": {"ar": "يعمل عند تفعيل إضافة مكتب الدعم.", "en": "Works when Help Desk is active."}, "default": true}
+    ]
+}

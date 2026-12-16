@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "الموارد البشرية", "en": "Qalam HR"},
+    "slug": "qalam-hr",
+    "version": "1.0.0",
+    "description": {
+        "ar": "ملفات الموظفين والأقسام في مكان واحد، وطلبات الإجازات برصيدها وموافقتها، ووثائق كل موظف مع تنبيه قبل انتهاء الإقامة أو العقد. عند تفعيل إضافة الوظائف يصبح المتقدم الذي تنقله إلى «تم التعيين» موظفاً جديداً مع سيرته الذاتية.",
+        "en": "Employee records and departments in one place, leave requests with balances and approval, and each employee's documents with a reminder before an iqama or contract expires. With Jobs active, an applicant you move to Hired becomes a new employee, CV included."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamHr\\Plugin",
+    "namespace": "QalamHr\\",
+    "permissions": ["db", "filesystem", "mail", "admin-pages", "cron"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

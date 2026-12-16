@@ -2,6 +2,7 @@
 
 namespace QalamJobs\Models;
 
+use App\Plugins\Hooks;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Storage;
@@ -24,6 +25,12 @@ class Application extends Model
             }
 
             Job::query()->whereKey($application->job_id)->where('applications_count', '>', 0)->decrement('applications_count');
+        });
+
+        static::updated(function (Application $application) {
+            if ($application->wasChanged('status') && $application->status === 'hired') {
+                Hooks::doAction('qalam-jobs.hired', $application);
+            }
         });
     }
 

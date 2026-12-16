@@ -58,6 +58,10 @@ it('places a purchase order, emails the supplier and receives it in parts', func
         ->and($mail->getTextBody())->toContain('كوب فخاري (MUG-1) × 10')->toContain('115.00 ر.س');
 
     $line = $order->lines()->sole();
+    $announced = [];
+    \App\Plugins\Hooks::action('qalam-inventory.received', function ($received, int $quantity, float $value) use (&$announced) {
+        $announced[] = [$received->status, $quantity, $value];
+    });
     expect(Inventory::receive($order->fresh(), [$line->id => 4]))->toBe(4);
     expect($order->fresh()->status)->toBe('partial')->and(Inventory::quantity($this->item, $this->main))->toBe(4)
         ->and((float) $this->item->fresh()->cost)->toBe(11.5);
@@ -65,7 +69,8 @@ it('places a purchase order, emails the supplier and receives it in parts', func
     expect(Inventory::receive($order->fresh(), [$line->id => 50]))->toBe(6);
     expect($order->fresh())->status->toBe('received')->received_at->not->toBeNull()
         ->and(Inventory::quantity($this->item, $this->main))->toBe(10)
-        ->and(Movement::query()->where('kind', 'receive')->sum('change'))->toBe(10);
+        ->and(Movement::query()->where('kind', 'receive')->sum('change'))->toBe(10)
+        ->and($announced)->toBe([['partial', 4, 46.0], ['received', 6, 69.0]]);
 
     expect(fn () => Inventory::receive($order->fresh(), [$line->id => 1]))->toThrow(RuntimeException::class);
 });

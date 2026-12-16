@@ -2,6 +2,7 @@
 
 namespace QalamInventory;
 
+use App\Plugins\Hooks;
 use App\Plugins\PluginManager;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -176,7 +177,8 @@ final class Inventory
             throw new RuntimeException(__('qalam-inventory::messages.cannot_receive'));
         }
 
-        return DB::transaction(function () use ($order, $quantities, $note) {
+        $value = 0.0;
+        $received = DB::transaction(function () use ($order, $quantities, $note, &$value) {
             $received = 0;
 
             foreach ($order->lines()->with('item')->lockForUpdate()->get() as $line) {
@@ -194,6 +196,7 @@ final class Inventory
                 }
 
                 $received += $quantity;
+                $value += $quantity * (float) $line->unit_cost;
             }
 
             if ($received === 0) {
@@ -205,6 +208,14 @@ final class Inventory
 
             return $received;
         });
+
+        try {
+            Hooks::doAction('qalam-inventory.received', $order->fresh(), $received, round($value, 2));
+        } catch (Throwable $e) {
+            report($e);
+        }
+
+        return $received;
     }
 
     public static function low(): Collection
