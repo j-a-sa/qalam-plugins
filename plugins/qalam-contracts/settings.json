@@ -1,0 +1,8 @@
+{
+    "fields": [
+        {"key": "template_ar", "type": "textarea", "label": {"ar": "نص العقد الافتراضي (عربي)", "en": "Default contract text (Arabic)"}, "help": {"ar": "يمكنك استخدام {site} و{client} و{company} و{quotation} و{total} و{date}.", "en": "You can use {site}, {client}, {company}, {quotation}, {total} and {date}."}, "default": "## الطرف الأول\n{site}، ويلتزم بتقديم الخدمات المتفق عليها.\n\n## الطرف الثاني\n{client} {company}\n\n## موضوع العقد\nتنفيذ ما ورد في عرض السعر رقم {quotation} بقيمة إجمالية {total}.\n\n## المدة والدفع\nيبدأ العقد من تاريخ توقيعه، ويُدفع المبلغ حسب الاتفاق.\n\n## أحكام عامة\nيخضع هذا العقد لأنظمة المملكة العربية السعودية."},
+        {"key": "template_en", "type": "textarea", "label": {"ar": "نص العقد الافتراضي (إنجليزي)", "en": "Default contract text (English)"}, "default": "## First party\n{site}, which agrees to provide the services described below.\n\n## Second party\n{client} {company}\n\n## Scope\nDelivering what quotation {quotation} describes, for a total of {total}.\n\n## Term and payment\nThe contract starts on the day it is signed, and payment follows the agreed schedule.\n\n## General\nThis contract is governed by the laws of the Kingdom of Saudi Arabia."},
+        {"key": "notify_email", "type": "text", "label": {"ar": "بريد تنبيهات التوقيع", "en": "Email for signing alerts"}, "help": {"ar": "عنوان أو أكثر مفصولة بفاصلة. إن تُرك فارغاً تصل التنبيهات إلى المدراء.", "en": "One or more addresses, separated by commas. When empty, alerts go to the administrators."}, "default": ""},
+        {"key": "drawn_signature", "type": "toggle", "label": {"ar": "السماح للعميل برسم توقيعه بالإصبع أو الفأرة", "en": "Let clients draw their signature with a finger or mouse"}, "default": true}
+    ]
+}

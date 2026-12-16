@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- The account page shows links that other plugins add through the new `qalam-memberships.account_links` filter, such as the client portal.
+
 ## 1.0.0
 
 - First release, for Qalam 1.0.

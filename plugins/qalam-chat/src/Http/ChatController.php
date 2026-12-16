@@ -129,6 +129,7 @@ class ChatController
         $conversation->forceFill(['name' => mb_substr($name, 0, 120), 'contact' => mb_substr($contact, 0, 160), 'status' => 'waiting'])->save();
         $conversation->add('system', __('qalam-chat::messages.handoff_note', ['name' => $name, 'contact' => $contact]));
         $this->notify($conversation, (string) $conversation->messages()->where('role', 'visitor')->latest('id')->value('body'));
+        \App\Plugins\Hooks::doAction('qalam-chat.handoff', $conversation);
 
         return response()->json(['ok' => true, 'message' => __('qalam-chat::messages.handoff_done')]);
     }

@@ -1,0 +1,8 @@
+{
+    "fields": [
+        {"key": "title_ar", "type": "text", "label": {"ar": "عنوان الصفحة (عربي)", "en": "Page title (Arabic)"}, "default": "بوابة العملاء"},
+        {"key": "title_en", "type": "text", "label": {"ar": "عنوان الصفحة (إنجليزي)", "en": "Page title (English)"}, "default": "Client portal"},
+        {"key": "intro_ar", "type": "textarea", "label": {"ar": "مقدمة (عربي)", "en": "Introduction (Arabic)"}, "default": "هنا تجد كل مستنداتك معنا في مكان واحد."},
+        {"key": "intro_en", "type": "textarea", "label": {"ar": "مقدمة (إنجليزي)", "en": "Introduction (English)"}, "default": "All your documents with us, in one place."}
+    ]
+}

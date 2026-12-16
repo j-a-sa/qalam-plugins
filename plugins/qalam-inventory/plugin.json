@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "المخزون والمشتريات", "en": "Qalam Inventory"},
+    "slug": "qalam-inventory",
+    "version": "1.0.0",
+    "description": {
+        "ar": "الموردون وأوامر الشراء واستلام البضائع والمخزون في كل مستودع أو فرع، مع سجل لكل حركة وتنبيه عند انخفاض المخزون. يربط المستودع الإلكتروني بمخزون المتجر عند تفعيله، والمستودعات بالفروع عند تفعيل إضافة الفروع.",
+        "en": "Suppliers, purchase orders, receiving goods and stock in each warehouse or branch, with a log of every movement and a low-stock alert. Ties the online warehouse to Store stock when Store is active, and warehouses to branches when Branches is active."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamInventory\\Plugin",
+    "namespace": "QalamInventory\\",
+    "permissions": ["db", "mail", "admin-pages"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

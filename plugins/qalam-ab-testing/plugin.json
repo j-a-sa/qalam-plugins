@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "اختبار A/B", "en": "Qalam A/B Testing"},
+    "slug": "qalam-ab-testing",
+    "version": "1.0.0",
+    "description": {
+        "ar": "قسّم زوار صفحة بين نسختين وقارن النتائج: نسبة التحويل لكل نسخة، والفرق بينهما، ومدى الثقة في النتيجة. الهدف صفحة يصلها الزائر أو نموذج يرسله أو طلب في المتجر. يحترم موافقة الزائر على ملفات تعريف الارتباط، ويرسل الأحداث إلى Google Analytics عند تفعيل إضافة التحليلات.",
+        "en": "Split a page's visitors between two versions and compare the results: the conversion rate of each version, the difference, and how confident the result is. The goal is a page the visitor reaches, a form they send or a Store order. Respects the visitor's cookie consent, and sends events to Google Analytics when the Analytics plugin is active."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamAbTesting\\Plugin",
+    "namespace": "QalamAbTesting\\",
+    "permissions": ["db", "admin-pages"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}
