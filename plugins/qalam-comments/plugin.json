@@ -1,7 +1,7 @@
 {
     "name": {"ar": "التعليقات", "en": "Qalam Comments"},
     "slug": "qalam-comments",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": {
         "ar": "تعليقات مع ردود ومراجعة قبل النشر وحماية من الرسائل المزعجة، وتنبيهات بالبريد.",
         "en": "Threaded comments with moderation, spam protection and email alerts."

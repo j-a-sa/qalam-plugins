@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- Saving a plan refreshes the pages that show it.
+
 ## 1.0.1
 
 - The account page shows links that other plugins add through the new `qalam-memberships.account_links` filter, such as the client portal.

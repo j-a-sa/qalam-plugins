@@ -1,7 +1,7 @@
 {
     "name": {"ar": "مركز المساعدة", "en": "Qalam Knowledge Base"},
     "slug": "qalam-knowledge-base",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": {
         "ar": "مقالات مساعدة مرتبة في تصنيفات على صفحة /help، مع بحث يفهم العربية وتصويت \"هل أفادتك؟\" وملاحظات القراء. عند تفعيل مكتب الدعم تُقترح المقالات المناسبة قبل أن يفتح العميل تذكرة.",
         "en": "Help articles in categories at /help, with search that understands Arabic, \"Was this helpful?\" votes and reader feedback. With Help Desk active, matching articles are suggested before a customer opens a ticket."

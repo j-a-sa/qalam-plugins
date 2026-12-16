@@ -1,7 +1,7 @@
 {
     "name": {"ar": "المصروفات والحسابات", "en": "Qalam Expenses"},
     "slug": "qalam-expenses",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": {
         "ar": "سجّل مصروفاتك ودخلك مع الإيصالات وضريبة القيمة المضافة، وتابع رصيد كل حساب بنكي أو صندوق نقدي، وكرّر المصروفات الثابتة كالإيجار تلقائياً. تقرير شهري أو ربعي للأرباح والمصروفات وضريبة المدخلات والمخرجات، يشمل مبيعات المتجر والفواتير ومشتريات المخزون عند تفعيلها.",
         "en": "Record expenses and income with receipts and VAT, follow the balance of each bank account or cash box, and repeat fixed costs such as rent automatically. A monthly or quarterly report of profit, spending and input and output VAT, including Store sales, invoices and Inventory purchases when they are active."
