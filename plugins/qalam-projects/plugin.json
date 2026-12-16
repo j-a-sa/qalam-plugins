@@ -1,7 +1,7 @@
 {
     "name": {"ar": "المشاريع وسجل الساعات", "en": "Qalam Projects"},
     "slug": "qalam-projects",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": {
         "ar": "مشاريع عملائك في مكان واحد: لوحة مهام لكل مشروع، وفريق ومواعيد وميزانية ساعات، وسجل ساعات العمل بمؤقت أو إدخال يدوي. حوّل الساعات غير المفوترة إلى مسودة فاتورة عند تفعيل إضافة الفواتير، واربط المشروع بعميله في إدارة العملاء.",
         "en": "Your client projects in one place: a task board for each project, a team, dates and an hours budget, and a timesheet with a timer or manual entries. Turn unbilled hours into a draft invoice when Invoices is active, and link each project to its CRM contact."

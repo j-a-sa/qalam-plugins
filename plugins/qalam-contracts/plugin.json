@@ -1,7 +1,7 @@
 {
     "name": {"ar": "العقود والتوقيع الإلكتروني", "en": "Qalam Contracts"},
     "slug": "qalam-contracts",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": {
         "ar": "أرسل العقد إلى عميلك برابط خاص ليقرأه ويوقّعه من جواله أو حاسوبه. يُسجَّل اسم الموقِّع ووقت التوقيع وعنوان IP وبصمة SHA-256 للنسخة الموقَّعة، وتبقى تلك النسخة كما هي دون تعديل. يحوّل عرض السعر إلى عقد بضغطة عند تفعيل إضافة عروض الأسعار.",
         "en": "Send a contract to your client through a private link to read and sign from a phone or computer. The signer's name, the time, the IP address and a SHA-256 fingerprint of the signed version are recorded, and the signed version is never changed afterwards. Turns a quotation into a contract in one click when Quotations is active."

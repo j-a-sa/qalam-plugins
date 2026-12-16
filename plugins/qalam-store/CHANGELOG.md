@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- A refund also cancels the order, so gift cards, points, coupons and stock are reversed. Cancelling the order that earned an invite bonus takes both bonuses back. Saving a product option refreshes the store pages.
+
 ## 1.1.0
 
 - Checkout hooks for other plugins: `qalam-store.quote.discounts` adds discounts that lower the taxed price like a coupon, `qalam-store.quote.tenders` pays part of an order from a balance without changing its VAT, `qalam-store.checkout.claim` takes those balances inside the checkout transaction, and `qalam-store.cart.fields` adds fields to the cart.

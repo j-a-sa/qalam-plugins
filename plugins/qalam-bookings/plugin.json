@@ -1,7 +1,7 @@
 {
     "name": {"ar": "الحجوزات", "en": "Qalam Bookings"},
     "slug": "qalam-bookings",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": {
         "ar": "حجز المواعيد للخدمات والتسجيل في الفعاليات، مع أوقات العمل والسعة وتذكير تلقائي بالبريد وزر لإرسال تذكير عبر واتساب وملف تقويم.",
         "en": "Appointment booking for services and event registration, with working hours, capacity, automatic email reminders, a one-tap WhatsApp reminder button and calendar files."
