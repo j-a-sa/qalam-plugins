@@ -107,7 +107,7 @@ class ViewProject extends ViewRecord
                     }
                 }),
             Action::make('invoice')->label($t('make_invoice'))->icon('heroicon-o-document-text')->color('gray')
-                ->visible(fn () => Projects::canManage() && Projects::active('qalam-invoice') && Projects::unbilledMinutes($project) > 0)
+                ->visible(fn () => Projects::canManage() && Projects::active('qalam-invoice') && \QalamInvoice\Access::allowed() && Projects::unbilledMinutes($project) > 0)
                 ->requiresConfirmation()
                 ->modalDescription(fn () => $t('make_invoice_help', ['hours' => Projects::hours(Projects::unbilledMinutes($project)), 'rate' => Projects::money($project->rate())]))
                 ->action(function () use ($project) {

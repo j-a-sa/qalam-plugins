@@ -161,3 +161,19 @@ it('lists projects on the CRM contact page and on the dashboard', function () {
         $this->get($url)->assertOk();
     }
 });
+
+it('leaves invoicing to staff with the sales permission', function () {
+    expect(app(PluginManager::class)->activate('qalam-saudi-business'))->toBe([])
+        ->and(app(PluginManager::class)->activate('qalam-invoice'))->toBe([]);
+    \QalamInvoice\Config::save(['mode' => 'nontax']);
+    $manager = User::factory()->role('editor')->create();
+    $manager->givePermissionTo(['access admin', 'customers.manage']);
+    $this->actingAs($manager);
+    $project = Project::query()->create(['name' => 'متجر الورد', 'client_name' => 'محل الورد', 'client_email' => 'rose@example.com', 'hourly_rate' => 200]);
+    TimeEntry::query()->create(['project_id' => $project->id, 'user_id' => $manager->id, 'work_date' => '2026-12-01', 'minutes' => 90]);
+
+    expect(fn () => Projects::invoice($project))->toThrow(RuntimeException::class);
+    Livewire::test(ViewProject::class, ['record' => $project->getRouteKey()])->assertActionHidden('invoice');
+    expect(\QalamInvoice\Models\Invoice::query()->count())->toBe(0)
+        ->and(TimeEntry::query()->whereNotNull('invoiced_at')->count())->toBe(0);
+});

@@ -62,6 +62,8 @@ class Form extends Model
 
     protected static function booted(): void
     {
+        static::saved(fn () => app(\App\Core\Cache\PageCache::class)->flush());
+        static::deleted(fn () => app(\App\Core\Cache\PageCache::class)->flush());
         // Submissions go with the form through the database cascade, which skips their file clean-up.
         static::deleting(fn (Form $form) => $form->submissions()->each(fn ($submission) => $submission->delete()));
         static::saving(function (Form $form) {

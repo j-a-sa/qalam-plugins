@@ -117,7 +117,7 @@
                 @else
                     <label for="{{ $id }}">{{ $field['label'] }}{!! $mark !!}</label>
                     @if ($field['type'] === 'textarea')
-                        <textarea id="{{ $id }}" name="{{ $name }}" maxlength="5000" placeholder="{{ $field['placeholder'] ?? '' }}" @required($required)></textarea>
+                        <textarea id="{{ $id }}" name="{{ $name }}" dir="auto" maxlength="5000" placeholder="{{ $field['placeholder'] ?? '' }}" @required($required)></textarea>
                     @elseif ($field['type'] === 'select')
                         <select id="{{ $id }}" name="{{ $name }}" @required($required)>
                             <option value="">—</option>
@@ -128,7 +128,7 @@
                     @elseif ($field['type'] === 'file')
                         <input id="{{ $id }}" type="file" name="{{ $name }}" accept="{{ '.'.implode(',.', array_keys(\QalamForms\Models\Form::FILE_TYPES)) }}" @required($required)>
                     @else
-                        <input id="{{ $id }}" type="{{ $field['type'] }}" name="{{ $name }}" maxlength="500" placeholder="{{ $field['placeholder'] ?? '' }}" @required($required) @if ($field['type'] === 'email' || $field['type'] === 'tel') dir="ltr" @endif>
+                        <input id="{{ $id }}" type="{{ $field['type'] }}" name="{{ $name }}" maxlength="500" placeholder="{{ $field['placeholder'] ?? '' }}" @required($required) @if ($field['type'] === 'email' || $field['type'] === 'tel') dir="ltr" @else dir="auto" @endif>
                     @endif
                 @endif
                 @if (! empty($field['help']))<div class="qf-help">{{ $field['help'] }}</div>@endif

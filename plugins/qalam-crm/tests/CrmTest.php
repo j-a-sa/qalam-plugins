@@ -175,3 +175,15 @@ it('has every message in both languages', function () {
 
     expect(array_keys($ar))->toEqualCanonicalizing(array_keys($en));
 });
+
+it('lists quotations and invoices only for staff who may open them', function () {
+    expect(app(PluginManager::class)->activate('qalam-saudi-business'))->toBe([])
+        ->and(app(PluginManager::class)->activate('qalam-quotations'))->toBe([]);
+    $support = User::factory()->role('editor')->create();
+    $support->givePermissionTo(['customers.manage']);
+    $this->actingAs($support);
+    $contact = Contact::query()->create(['name' => 'أحمد', 'email' => 'ahmad@example.com']);
+    \QalamQuotations\Models\Quotation::createWithNumber(['customer_name' => 'أحمد', 'customer_email' => 'ahmad@example.com', 'vat_rate' => 15]);
+
+    expect(Crm::documents($contact))->toBe([]);
+});

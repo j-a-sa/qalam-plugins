@@ -19,6 +19,8 @@ class Event extends Model
 
     protected static function booted(): void
     {
+        static::saved(fn () => app(\App\Core\Cache\PageCache::class)->flush());
+        static::deleted(fn () => app(\App\Core\Cache\PageCache::class)->flush());
         static::saving(fn (Event $e) => $e->slug = Slug::unique(static::class, $e->slug ?: $e->title, $e->id));
         // Registrations copy the event's time: moving the event moves them, and their reminder is sent again.
         static::updated(function (Event $e) {

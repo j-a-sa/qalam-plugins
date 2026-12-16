@@ -71,6 +71,7 @@ return [
     'make_invoice_help' => 'Creates a draft invoice for :hours unbilled hours at :rate an hour, and marks those hours as invoiced.',
     'invoice_note' => 'Work on :project from :from to :to',
     'invoice_off' => 'Turn on Invoices first.',
+    'invoice_denied' => 'Making invoices needs the sales permission.',
     'nothing_to_bill' => 'There are no unbilled hours.',
     'not_member' => 'You are not on this project team.',
     'dashboard_label' => 'Hours logged this month',

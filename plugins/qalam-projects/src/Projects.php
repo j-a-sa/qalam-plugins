@@ -165,6 +165,10 @@ final class Projects
             throw new RuntimeException(__('qalam-projects::messages.invoice_off'));
         }
 
+        if (! \QalamInvoice\Access::allowed()) {
+            throw new RuntimeException(__('qalam-projects::messages.invoice_denied'));
+        }
+
         $entries = $project->entries()->unbilled()->with('task:id,title')->orderBy('work_date')->get();
 
         if ($entries->isEmpty()) {
