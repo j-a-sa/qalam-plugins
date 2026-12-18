@@ -2,6 +2,7 @@
 
 namespace QalamForms;
 
+use App\Core\Privacy\PersonalData;
 use App\Plugins\Hooks;
 use App\Plugins\Plugin as BasePlugin;
 use Illuminate\Console\Scheduling\Schedule;
@@ -14,6 +15,16 @@ class Plugin extends BasePlugin
 {
     public function register(): void
     {
+        Hooks::filter('privacy.personal_data', fn (array $sources) => $sources + [
+            'qalam-forms' => [
+                'label' => fn () => __('qalam-forms::messages.privacy_label'),
+                'model' => Submission::class,
+                'query' => fn (string $email) => Submission::query()->whereRaw("lower(data) like ? escape '!'", ['%'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], (string) json_encode($email)).'%']),
+                'export' => ['data', 'page_url', 'payment_status', 'created_at'],
+                'erase' => PersonalData::DELETE,
+            ],
+        ]);
+
         Hooks::filter('customers.sources', fn (array $sources) => $sources + ['forms' => true]);
         Hooks::filter('customers.records', fn (array $rows) => array_merge($rows, self::customerRows()));
         Hooks::filter('content.blocks', fn (string $html) => (new FormRenderer($this))->expand($html));

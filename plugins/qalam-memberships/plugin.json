@@ -1,7 +1,7 @@
 {
     "name": {"ar": "العضويات", "en": "Qalam Memberships"},
     "slug": "qalam-memberships",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "description": {
         "ar": "حسابات أعضاء بتسجيل ودخول واستعادة كلمة المرور، وخطط عضوية، ومحتوى خاص بالأعضاء لمقالات كاملة أو أجزاء منها.",
         "en": "Member accounts with sign-up, sign-in and password reset, membership plans, and members-only content for whole posts or sections."
@@ -10,5 +10,5 @@
     "class": "QalamMemberships\\Plugin",
     "namespace": "QalamMemberships\\",
     "permissions": ["db", "mail", "admin-pages", "cron"],
-    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0-rc.4"}
 }

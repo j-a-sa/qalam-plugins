@@ -2,6 +2,7 @@
 
 namespace QalamStore;
 
+use App\Core\Privacy\PersonalData;
 use App\Demo\CoverArt;
 use App\Plugins\Hooks;
 use App\Plugins\Plugin as BasePlugin;
@@ -12,7 +13,10 @@ use QalamStore\Blocks\ProductsBlock;
 use QalamStore\Filament\Resources\Coupons\CouponResource;
 use QalamStore\Filament\Resources\Orders\OrderResource;
 use QalamStore\Filament\Resources\Products\ProductResource;
+use QalamStore\Models\Order;
 use QalamStore\Models\Product;
+use QalamStore\Models\Review;
+use QalamStore\Models\Subscription;
 use QalamStore\Support\Money;
 use Throwable;
 
@@ -20,6 +24,32 @@ class Plugin extends BasePlugin
 {
     public function register(): void
     {
+        Hooks::filter('privacy.personal_data', fn (array $sources) => $sources + [
+            'qalam-store-orders' => [
+                'label' => fn () => __('qalam-store::messages.privacy_orders'),
+                'model' => Order::class,
+                'email' => 'email',
+                'export' => ['number', 'status', 'customer_name', 'email', 'phone', 'address', 'notes', 'total', 'created_at'],
+                'erase' => PersonalData::KEEP,
+                'reason' => fn () => __('qalam-store::messages.privacy_kept'),
+            ],
+            'qalam-store-subscriptions' => [
+                'label' => fn () => __('qalam-store::messages.privacy_subscriptions'),
+                'model' => Subscription::class,
+                'email' => 'email',
+                'export' => ['name', 'status', 'interval', 'customer_name', 'email', 'phone', 'address', 'created_at'],
+                'erase' => PersonalData::KEEP,
+                'reason' => fn () => __('qalam-store::messages.privacy_kept'),
+            ],
+            'qalam-store-reviews' => [
+                'label' => fn () => __('qalam-store::messages.privacy_reviews'),
+                'model' => Review::class,
+                'query' => fn (string $email) => Review::query()->whereIn('order_id', Order::query()->whereRaw('lower(email) = ?', [$email])->select('id')),
+                'export' => ['name', 'body', 'created_at'],
+                'erase' => PersonalData::DELETE,
+            ],
+        ]);
+
         Hooks::filter('locales.servable', fn ($servable, string $path = '') => $servable || $path === '/'.$this->base() || str_starts_with($path, '/'.$this->base().'/'));
         Hooks::filter('frontend.not_found', fn ($response, $request = null) => $response ?? $this->notFound($request));
         Hooks::filter('customers.sources', fn (array $sources) => $sources + ['store' => true]);

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- Contacts show in Tools > Personal data: exported, and anonymized on erase so deals and history stay.
+- Needs Qalam 1.0.0-rc.4.
+
 ## 1.0.1
 
 - Contact pages list quotations and invoices only for staff with the sales permission.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.2
+
+- Orders, subscriptions and reviews show in Tools > Personal data. Orders and subscriptions are kept on erase for tax records; reviews are deleted.
+- Order alerts go to the administration email in Settings when the store alert address is empty.
+- Needs Qalam 1.0.0-rc.4.
+
 ## 1.1.1
 
 - A refund also cancels the order, so gift cards, points, coupons and stock are reversed. Cancelling the order that earned an invite bonus takes both bonuses back. Saving a product option refreshes the store pages.

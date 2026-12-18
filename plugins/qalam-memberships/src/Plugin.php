@@ -2,6 +2,7 @@
 
 namespace QalamMemberships;
 
+use App\Core\Privacy\PersonalData;
 use App\Core\Settings\Settings;
 use App\Plugins\Hooks;
 use App\Plugins\Plugin as BasePlugin;
@@ -22,6 +23,16 @@ class Plugin extends BasePlugin
 {
     public function register(): void
     {
+        Hooks::filter('privacy.personal_data', fn (array $sources) => $sources + [
+            'qalam-memberships' => [
+                'label' => fn () => __('qalam-memberships::messages.privacy_label'),
+                'model' => Member::class,
+                'email' => 'email',
+                'export' => ['name', 'email', 'phone', 'status', 'locale', 'created_at'],
+                'erase' => PersonalData::DELETE,
+            ],
+        ]);
+
         Hooks::filter('customers.sources', fn (array $sources) => $sources + ['memberships' => true]);
         Hooks::filter('customers.records', fn (array $rows) => auth()->user()?->can('users.manage') ? array_merge($rows, self::customerRows()) : $rows);
         config([

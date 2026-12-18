@@ -36,4 +36,5 @@ return [
     'not_yet' => 'لم يحمّله بعد',
     'share_file' => 'مشاركة ملف',
     'open_portal' => 'فتح البوابة',
+    'privacy_label' => 'ملفات بوابة العملاء',
 ];

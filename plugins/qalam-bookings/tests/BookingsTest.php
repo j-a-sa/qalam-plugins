@@ -219,3 +219,24 @@ it('caps the seats one visitor or one phone number holds across open bookings', 
 
     expect(Booking::query()->sum('seats'))->toEqual(13)->and($event->seatsLeft())->toBe(37);
 });
+
+it('sends new bookings to its own alert address, then the admin email, then the administrators', function () {
+    User::factory()->role('admin')->create(['email' => 'boss@example.com']);
+    $to = function () {
+        $messages = app('mail.manager')->mailer('array')->getSymfonyTransport()->messages();
+
+        return collect($messages)->map(fn ($m) => $m->getEnvelope()->getRecipients()[0]->getAddress())->all();
+    };
+    $book = fn (string $start) => $this->postJson('/book/'.$this->service->slug, qbPerson(['starts_at' => $start, 'email' => null]))->assertOk();
+
+    $book('2026-11-29T07:00:00+00:00');
+    expect($to())->toBe(['boss@example.com']);
+
+    app(Settings::class)->set('general.admin_email', 'office@example.com');
+    $book('2026-11-29T09:00:00+00:00');
+    expect($to())->toBe(['boss@example.com', 'office@example.com']);
+
+    Config::save(['notify_email' => 'desk@example.com']);
+    $book('2026-11-29T10:00:00+00:00');
+    expect($to())->toBe(['boss@example.com', 'office@example.com', 'desk@example.com']);
+});

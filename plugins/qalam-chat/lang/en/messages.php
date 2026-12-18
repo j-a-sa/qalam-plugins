@@ -71,4 +71,5 @@ return [
     'saved' => 'Settings saved.',
     'api_key_core_saved' => 'Uses the Anthropic key saved under Settings > AI.',
     'api_key_core_missing' => 'For AI answers, add an Anthropic key under Settings > AI.',
+    'privacy_label' => 'Chat conversations',
 ];

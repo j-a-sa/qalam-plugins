@@ -1,9 +1,10 @@
 <?php
 
+use App\Core\Content\PrivacyPage;
+use App\Core\Settings\Settings;
 use App\Models\Post;
 use App\Models\User;
 use App\Plugins\PluginManager;
-use App\Core\Settings\Settings;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Crypt;
 use Livewire\Livewire;
@@ -57,6 +58,7 @@ it('holds new comments for review and publishes approved ones safely', function 
 });
 
 it('auto-approves returning commenters and threads replies one level deep', function () {
+    qcSettings(['thread_depth' => 2]);
     $first = Comment::query()->create(['post_id' => $this->post->id, 'name' => 'سارة', 'email' => 'sara@example.com', 'body' => 'أول', 'status' => Comment::APPROVED]);
     $reply = Comment::query()->create(['post_id' => $this->post->id, 'parent_id' => $first->id, 'name' => 'علي', 'body' => 'رد', 'status' => Comment::APPROVED]);
 
@@ -164,4 +166,118 @@ it('holds or refuses comments the Qalam Captcha spam filter flags', function () 
         ->callTableAction('notSpam', $held);
 
     expect($held->fresh())->status->toBe(Comment::APPROVED)->spam_reasons->toBeNull();
+});
+
+it('nests replies up to the chosen depth and turns replies off at depth one', function () {
+    qcSettings(['thread_depth' => 3, 'moderation' => 'none', 'per_minute' => 50]);
+    $one = Comment::query()->create(['post_id' => $this->post->id, 'name' => 'أ', 'body' => 'المستوى الأول', 'status' => Comment::APPROVED]);
+    $two = Comment::query()->create(['post_id' => $this->post->id, 'parent_id' => $one->id, 'name' => 'ب', 'body' => 'المستوى الثاني', 'status' => Comment::APPROVED]);
+    $three = Comment::query()->create(['post_id' => $this->post->id, 'parent_id' => $two->id, 'name' => 'ج', 'body' => 'المستوى الثالث', 'status' => Comment::APPROVED]);
+    $url = '/qalam-comments/'.$this->post->id;
+
+    $this->postJson($url, ['name' => 'سارة', 'email' => 's@example.com', 'body' => 'على الثاني', 'parent_id' => $two->id, '_t' => qcToken()])->assertOk();
+    $this->postJson($url, ['name' => 'سارة', 'email' => 's@example.com', 'body' => 'على الثالث', 'parent_id' => $three->id, '_t' => qcToken()])->assertOk();
+
+    expect(Comment::query()->where('body', 'على الثاني')->value('parent_id'))->toBe($two->id)
+        ->and(Comment::query()->where('body', 'على الثالث')->value('parent_id'))->toBe($two->id);
+
+    $html = $this->get('/blog/'.$this->post->slug)->assertOk()->getContent();
+    expect(substr_count($html, 'class="qc-replies"'))->toBe(2)
+        ->and($html)->toContain('data-qc-reply="'.$two->id.'"')->not->toContain('data-qc-reply="'.$three->id.'"');
+
+    qcSettings(['thread_depth' => 1]);
+    $this->postJson($url, ['name' => 'سارة', 'email' => 's@example.com', 'body' => 'رد ممنوع', 'parent_id' => $one->id, '_t' => qcToken()])->assertStatus(422);
+    $this->get('/blog/'.$this->post->slug)->assertDontSee('data-qc-reply=', false);
+});
+
+it('splits top-level comments into pages in the chosen order', function () {
+    qcSettings(['per_page' => 2, 'order' => 'newest']);
+
+    foreach (range(1, 5) as $i) {
+        Comment::query()->create(['post_id' => $this->post->id, 'name' => 'زائر', 'body' => 'تعليق رقم '.$i, 'status' => Comment::APPROVED, 'created_at' => now()->subMinutes(10 - $i)]);
+    }
+
+    $first = $this->get('/blog/'.$this->post->slug)->assertOk()->getContent();
+    expect($first)->toContain('تعليق رقم 5')->toContain('تعليق رقم 4')->not->toContain('تعليق رقم 3')
+        ->toContain('cpage=3#comments')
+        ->and(strpos($first, 'تعليق رقم 5'))->toBeLessThan(strpos($first, 'تعليق رقم 4'));
+
+    $this->get('/blog/'.$this->post->slug.'?cpage=3')->assertOk()->assertSee('تعليق رقم 1')->assertDontSee('تعليق رقم 2');
+
+    qcSettings(['per_page' => 0, 'order' => 'oldest']);
+    $all = $this->get('/blog/'.$this->post->slug)->assertOk()->getContent();
+    expect($all)->toContain('تعليق رقم 1')->toContain('تعليق رقم 5')->not->toContain('class="qc-pages"')
+        ->and(strpos($all, 'تعليق رقم 1'))->toBeLessThan(strpos($all, 'تعليق رقم 5'));
+});
+
+it('lets only signed-in users comment when asked, under their account name', function () {
+    qcSettings(['members_only' => true, 'moderation' => 'known', 'per_minute' => 50]);
+    $url = '/qalam-comments/'.$this->post->id;
+
+    $this->get('/blog/'.$this->post->slug)->assertOk()
+        ->assertSee(__('qalam-comments::messages.members_only'))
+        ->assertSee('/qalam-comments/'.$this->post->id.'/sign-in', false)
+        ->assertDontSee('data-qc-form', false);
+    $this->postJson($url, ['name' => 'زائر', 'email' => 'v@example.com', 'body' => 'مرحباً', '_t' => qcToken()])->assertForbidden();
+
+    $this->get('/qalam-comments/'.$this->post->id.'/sign-in')->assertRedirect(filament()->getLoginUrl());
+    expect(session('url.intended'))->toEndWith('#comments');
+
+    $member = User::factory()->role('contributor')->create(['name' => 'منى العتيبي', 'email' => 'Mona@Example.com']);
+    $this->actingAs($member);
+    $this->get('/blog/'.$this->post->slug)->assertOk()->assertSee('منى العتيبي')->assertDontSee('id="qc-name"', false);
+
+    $this->postJson($url, ['name' => 'Someone Else', 'body' => 'بلا رمز', '_t' => qcToken()])->assertStatus(419);
+    expect(Comment::query()->count())->toBe(0);
+
+    $this->postJson($url, ['name' => 'Someone Else', 'email' => 'other@example.com', 'body' => 'تعليقي', '_t' => qcToken(), '_token' => session()->token()])->assertOk();
+
+    $comment = Comment::query()->sole();
+    expect($comment->user_id)->toBe($member->id)
+        ->and($comment->name)->toBe('منى العتيبي')
+        ->and($comment->email)->toBe('mona@example.com')
+        ->and($comment->status)->toBe(Comment::PENDING);
+
+    $comment->update(['status' => Comment::APPROVED]);
+    $this->postJson($url, ['body' => 'تعليق ثانٍ', '_t' => qcToken(), '_token' => session()->token()])->assertOk();
+
+    expect(Comment::query()->where('body', 'تعليق ثانٍ')->value('status'))->toBe(Comment::APPROVED);
+});
+
+it('shows initials, Gravatar or no avatars as chosen', function () {
+    Comment::query()->create(['post_id' => $this->post->id, 'name' => 'سارة أحمد', 'email' => 'Sara@Example.com', 'body' => 'مرحباً', 'status' => Comment::APPROVED]);
+    $hash = hash('sha256', 'sara@example.com');
+
+    $this->get('/blog/'.$this->post->slug)->assertSee('<span class="qc-avatar"', false)->assertDontSee('gravatar.com', false);
+
+    qcSettings(['avatars' => 'gravatar']);
+    $this->get('/blog/'.$this->post->slug)->assertSee('https://www.gravatar.com/avatar/'.$hash.'?s=96&amp;d=identicon&amp;r=g', false);
+
+    qcSettings(['avatars' => 'none']);
+    $this->get('/blog/'.$this->post->slug)->assertDontSee('qc-avatar"', false)->assertSee('مرحباً');
+});
+
+it('emails new comments to the admin email when no alert address is set, unless alerts are off', function () {
+    config(['mail.default' => 'array']);
+    app(Settings::class)->set('general.admin_email', 'office@example.com');
+    qcSettings(['per_minute' => 50]);
+    $url = '/qalam-comments/'.$this->post->id;
+    $messages = fn () => app('mail.manager')->mailer('array')->getSymfonyTransport()->messages();
+
+    $this->postJson($url, ['name' => 'سارة', 'email' => 'sara@example.com', 'body' => 'سؤال', '_t' => qcToken()])->assertOk();
+
+    expect($messages())->toHaveCount(1)
+        ->and($messages()[0]->getEnvelope()->getRecipients()[0]->getAddress())->toBe('office@example.com');
+
+    qcSettings(['notify' => false]);
+    $this->postJson($url, ['name' => 'سارة', 'email' => 'sara@example.com', 'body' => 'سؤال آخر', '_t' => qcToken()])->assertOk();
+
+    expect($messages())->toHaveCount(1);
+});
+
+it('links the privacy policy page under the comment form', function () {
+    $page = Post::factory()->page()->published()->create(['slug' => 'privacy']);
+    app(Settings::class)->set(PrivacyPage::KEY, $page->id);
+
+    $this->get('/blog/'.$this->post->slug)->assertOk()->assertSee('href="'.e(PrivacyPage::url()).'" rel="privacy-policy"', false);
 });

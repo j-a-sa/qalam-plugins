@@ -70,4 +70,5 @@ return [
     'mail_staff_reply' => 'رد العميل على :reference: :subject',
     'mail_links_subject' => 'روابط تذاكر الدعم الخاصة بك',
     'mail_links_body' => "هذه روابط تذاكر الدعم الأخيرة الخاصة بك:\n\n:links\n\nإن لم تطلب هذه الرسالة فتجاهلها.",
+    'privacy_label' => 'تذاكر الدعم',
 ];

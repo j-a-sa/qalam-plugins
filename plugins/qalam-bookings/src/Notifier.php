@@ -2,7 +2,7 @@
 
 namespace QalamBookings;
 
-use App\Models\User;
+use App\Core\Settings\AdminEmail;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 use QalamBookings\Models\Booking;
@@ -30,9 +30,7 @@ final class Notifier
         }
 
         $custom = trim((string) Config::get()['notify_email']);
-        $to = filter_var($custom, FILTER_VALIDATE_EMAIL)
-            ? [$custom]
-            : User::role('admin')->pluck('email')->filter(fn ($e) => filter_var($e, FILTER_VALIDATE_EMAIL))->values()->all();
+        $to = AdminEmail::recipients($custom);
 
         if ($to !== []) {
             self::send($to, __('qalam-bookings::messages.mail_admin_subject', ['title' => $booking->title, 'when' => $booking->whenText()]), implode("\n", [

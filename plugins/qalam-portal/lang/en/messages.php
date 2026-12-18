@@ -36,4 +36,5 @@ return [
     'not_yet' => 'Not yet',
     'share_file' => 'Share a file',
     'open_portal' => 'Open portal',
+    'privacy_label' => 'Client portal files',
 ];

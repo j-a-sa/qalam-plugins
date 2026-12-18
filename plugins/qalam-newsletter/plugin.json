@@ -1,7 +1,7 @@
 {
     "name": {"ar": "النشرة البريدية", "en": "Qalam Newsletter"},
     "slug": "qalam-newsletter",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": {
         "ar": "نماذج اشتراك مع تأكيد بالبريد، وإدارة المشتركين، وحملات وسلاسل بريدية آلية تُرسل على دفعات تناسب الاستضافة المشتركة، مع تتبع اختياري ومزامنة مع Mailchimp.",
         "en": "Signup forms with double opt-in, subscriber management, campaigns and automated email series sent in hosting-friendly batches, with optional tracking and Mailchimp sync."
@@ -10,5 +10,5 @@
     "class": "QalamNewsletter\\Plugin",
     "namespace": "QalamNewsletter\\",
     "permissions": ["db", "http-outbound", "filesystem", "mail", "admin-pages", "cron"],
-    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0-rc.4"}
 }

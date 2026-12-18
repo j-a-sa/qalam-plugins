@@ -2,8 +2,8 @@
 
 namespace QalamChat\Http;
 
+use App\Core\Settings\AdminEmail;
 use App\Http\Controllers\FrontendController;
-use App\Models\User;
 use App\Plugins\PluginManager;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -199,7 +199,7 @@ class ChatController
         }
 
         $custom = trim((string) $this->plugin()->setting('notify_email', ''));
-        $to = filter_var($custom, FILTER_VALIDATE_EMAIL) ? [$custom] : User::role('admin')->pluck('email')->filter(fn ($e) => filter_var($e, FILTER_VALIDATE_EMAIL))->values()->all();
+        $to = AdminEmail::recipients($custom);
 
         if ($to === []) {
             return;

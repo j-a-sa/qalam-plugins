@@ -65,6 +65,11 @@ class Comment extends Model
         return $this->belongsTo(Post::class);
     }
 
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(\App\Models\User::class);
+    }
+
     public function parent(): BelongsTo
     {
         return $this->belongsTo(self::class, 'parent_id');
@@ -101,10 +106,19 @@ class Comment extends Model
         return hexdec(substr(md5(mb_strtolower((string) ($this->email ?: $this->name))), 0, 4)) % 360;
     }
 
-    public function toView(): array
+    /** A Gravatar address for the commenter's email, used only when the site owner chose Gravatar avatars. */
+    public function gravatar(): ?string
+    {
+        $email = mb_strtolower(trim((string) $this->email));
+
+        return $email === '' ? null : 'https://www.gravatar.com/avatar/'.hash('sha256', $email).'?s=96&d=identicon&r=g';
+    }
+
+    public function toView(string $avatars = 'initials'): array
     {
         return [
             'id' => $this->id,
+            'avatar' => $avatars === 'gravatar' ? $this->gravatar() : null,
             'name' => $this->name,
             'initials' => $this->initials(),
             'hue' => $this->hue(),
