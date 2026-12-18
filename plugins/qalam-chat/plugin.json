@@ -1,7 +1,7 @@
 {
     "name": {"ar": "المحادثة والمساعد الذكي", "en": "Qalam Chat"},
     "slug": "qalam-chat",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "description": {
         "ar": "نافذة محادثة تجيب الزوار من محتوى موقعك وأسئلتك الشائعة، بالذكاء الاصطناعي أو بدونه، مع تحويل المحادثة لفريقك والرد من لوحة التحكم.",
         "en": "A chat widget that answers visitors from your site content and FAQ, with or without AI, and hands conversations to your team to reply from the dashboard."
@@ -11,5 +11,5 @@
     "namespace": "QalamChat\\",
     "settings_page": "QalamChat\\Filament\\ChatSettingsPage",
     "permissions": ["db", "http-outbound", "mail", "admin-pages", "cron"],
-    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0-rc.4"}
 }

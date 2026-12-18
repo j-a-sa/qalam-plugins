@@ -2,6 +2,7 @@
 
 namespace QalamHelpdesk;
 
+use App\Core\Privacy\PersonalData;
 use App\Plugins\Hooks;
 use App\Plugins\Plugin as BasePlugin;
 use App\Support\Locales;
@@ -14,6 +15,16 @@ class Plugin extends BasePlugin
 {
     public function register(): void
     {
+        Hooks::filter('privacy.personal_data', fn (array $sources) => $sources + [
+            'qalam-helpdesk' => [
+                'label' => fn () => __('qalam-helpdesk::messages.privacy_label'),
+                'model' => Ticket::class,
+                'email' => 'email',
+                'export' => ['reference', 'subject', 'name', 'email', 'category', 'status', 'created_at', 'messages'],
+                'erase' => PersonalData::DELETE,
+            ],
+        ]);
+
         Hooks::filter('locales.servable', fn ($servable, string $path = '') => $servable || $path === '/support' || str_starts_with($path, '/support/t/'));
         Hooks::filter('frontend.not_found', fn ($response, $request = null) => $response ?? $this->notFound($request));
         Hooks::filter('sitemap.urls', fn (array $urls) => array_merge($urls, self::inEveryLanguage([[fn (string $locale) => Locales::url('/support', $locale), null]])));

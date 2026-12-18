@@ -2,7 +2,7 @@
 
 namespace QalamJobs;
 
-use App\Models\User;
+use App\Core\Settings\AdminEmail;
 use App\Plugins\PluginManager;
 use Illuminate\Support\Facades\Mail;
 use QalamJobs\Models\Application;
@@ -48,17 +48,7 @@ final class Mailer
     /** @return list<string> */
     public static function staff(string $setting): array
     {
-        $emails = array_values(array_filter(array_map('trim', explode(',', $setting)), fn ($e) => filter_var($e, FILTER_VALIDATE_EMAIL)));
-
-        if ($emails !== []) {
-            return $emails;
-        }
-
-        try {
-            return User::query()->whereHas('roles', fn ($q) => $q->where('name', 'admin'))->pluck('email')->filter()->values()->all();
-        } catch (Throwable) {
-            return [];
-        }
+        return AdminEmail::recipients($setting);
     }
 
     private static function send(array $to, string $subject, string $body, ?string $replyTo = null): void

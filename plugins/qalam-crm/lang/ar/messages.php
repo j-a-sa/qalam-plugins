@@ -101,4 +101,6 @@ return [
     'dashboard_overdue' => '{1} مهمة متأخرة|[2,*] :count مهام متأخرة',
     'digest_subject' => 'مهامك لليوم (:count)',
     'digest_body' => "مرحباً :name،\n\nهذه مهامك المستحقة اليوم أو المتأخرة:\n\n:tasks\n\nكل المهام: :url",
+    'privacy_label' => 'جهات اتصال إدارة العملاء',
+    'privacy_anonymous' => 'جهة اتصال ممسوحة',
 ];

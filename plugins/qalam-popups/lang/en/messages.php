@@ -68,4 +68,5 @@ return [
     'invalid_email' => 'Enter a valid email address.',
     'too_many' => 'Too many attempts, try again in a minute.',
     'network' => 'Could not send, please try again.',
+    'privacy_label' => 'Pop-up sign-ups',
 ];

@@ -117,4 +117,5 @@ return [
     'mail_reminder' => "Hello :name,\n\nA reminder of your booking “:title” on :when.",
     'mail_manage' => 'To view or cancel your booking:',
     'days' => ['sun' => 'Sunday', 'mon' => 'Monday', 'tue' => 'Tuesday', 'wed' => 'Wednesday', 'thu' => 'Thursday', 'fri' => 'Friday', 'sat' => 'Saturday'],
+    'privacy_label' => 'Bookings',
 ];

@@ -101,4 +101,6 @@ return [
     'dashboard_overdue' => '{1} :count overdue task|[2,*] :count overdue tasks',
     'digest_subject' => 'Your tasks for today (:count)',
     'digest_body' => "Hello :name,\n\nThese tasks are due today or overdue:\n\n:tasks\n\nAll tasks: :url",
+    'privacy_label' => 'CRM contacts',
+    'privacy_anonymous' => 'Erased contact',
 ];

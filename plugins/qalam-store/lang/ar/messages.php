@@ -205,4 +205,8 @@ return [
     'adjustment_failed' => 'تعذّر خصم رصيدك لهذا الطلب. حاول مرة أخرى.',
     'adjustments' => 'الأرصدة والخصومات',
     'method_balance' => 'مدفوع من الرصيد',
+    'privacy_orders' => 'طلبات المتجر',
+    'privacy_subscriptions' => 'اشتراكات المتجر',
+    'privacy_reviews' => 'تقييمات المنتجات',
+    'privacy_kept' => 'تبقى الطلبات والاشتراكات لحفظ السجلات الضريبية والمحاسبية.',
 ];

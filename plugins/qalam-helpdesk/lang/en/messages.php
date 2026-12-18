@@ -70,4 +70,5 @@ return [
     'mail_staff_reply' => 'Customer reply on :reference: :subject',
     'mail_links_subject' => 'Your support ticket links',
     'mail_links_body' => "These are the links to your recent support tickets:\n\n:links\n\nIf you did not ask for this email, you can ignore it.",
+    'privacy_label' => 'Support tickets',
 ];

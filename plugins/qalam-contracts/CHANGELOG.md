@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- Contract alerts go to the administration email in Settings when the contracts alert address is empty.
+- Needs Qalam 1.0.0-rc.4.
+
 ## 1.0.1
 
 - Images in a contract are left out of the page and the PDF, so the server never fetches outside addresses.

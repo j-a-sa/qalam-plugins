@@ -2,7 +2,7 @@
 
 namespace QalamMemberships;
 
-use App\Models\User;
+use App\Core\Settings\AdminEmail;
 use App\Plugins\Hooks;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
@@ -45,7 +45,7 @@ final class Accounts
      * confirmation link and stay signed out until they use it, unless confirmation is turned off (then
      * they are signed in, still unconfirmed, so a provider sign-in later still treats the address as unproven).
      *
-     * @param array{name: string, email: string, password: string, phone?: ?string, plan?: ?int, verified?: bool} $data
+     * @param  array{name: string, email: string, password: string, phone?: ?string, plan?: ?int, verified?: bool}  $data
      */
     public static function register(array $data): Member
     {
@@ -81,7 +81,7 @@ final class Accounts
     public static function notifyAdmins(Member $member, bool $planChange = false, ?Plan $requested = null): void
     {
         $custom = trim((string) Plugin::config('notify_email', ''));
-        $to = filter_var($custom, FILTER_VALIDATE_EMAIL) ? [$custom] : User::role('admin')->pluck('email')->filter(fn ($e) => filter_var($e, FILTER_VALIDATE_EMAIL))->values()->all();
+        $to = AdminEmail::recipients($custom);
 
         if ($to === []) {
             return;

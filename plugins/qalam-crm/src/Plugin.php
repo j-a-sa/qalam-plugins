@@ -10,6 +10,7 @@ use QalamCrm\Filament\Resources\Companies\CompanyResource;
 use QalamCrm\Filament\Resources\Contacts\ContactResource;
 use QalamCrm\Filament\Resources\Deals\DealResource;
 use QalamCrm\Filament\Resources\Tasks\TaskResource;
+use QalamCrm\Models\Contact;
 use QalamCrm\Models\Deal;
 use QalamCrm\Models\Task;
 use Throwable;
@@ -18,6 +19,16 @@ class Plugin extends BasePlugin
 {
     public function register(): void
     {
+        Hooks::filter('privacy.personal_data', fn (array $sources) => $sources + [
+            'qalam-crm' => [
+                'label' => fn () => __('qalam-crm::messages.privacy_label'),
+                'model' => Contact::class,
+                'email' => 'email',
+                'export' => ['name', 'email', 'phone', 'job_title', 'stage', 'source', 'notes', 'created_at'],
+                'erase' => ['name' => __('qalam-crm::messages.privacy_anonymous'), 'email' => null, 'phone' => null, 'job_title' => null, 'notes' => null],
+            ],
+        ]);
+
         Hooks::action('qalam-forms.submitted', fn ($form = null, $data = []) => self::quietly(fn () => Crm::fromForm($form, is_array($data) ? $data : [])));
         Hooks::action('qalam-chat.handoff', fn ($conversation = null) => self::quietly(fn () => Crm::fromChat($conversation)));
         Hooks::action('qalam-helpdesk.opened', fn ($ticket = null) => self::quietly(fn () => Crm::fromTicket($ticket)));

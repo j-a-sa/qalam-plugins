@@ -2,6 +2,7 @@
 
 namespace QalamJobs;
 
+use App\Core\Privacy\PersonalData;
 use App\Plugins\Hooks;
 use App\Plugins\Plugin as BasePlugin;
 use App\Support\Locales;
@@ -17,6 +18,16 @@ class Plugin extends BasePlugin
 {
     public function register(): void
     {
+        Hooks::filter('privacy.personal_data', fn (array $sources) => $sources + [
+            'qalam-jobs' => [
+                'label' => fn () => __('qalam-jobs::messages.privacy_label'),
+                'model' => Application::class,
+                'email' => 'email',
+                'export' => ['name', 'email', 'phone', 'link', 'cover', 'cv_name', 'status', 'created_at'],
+                'erase' => PersonalData::DELETE,
+            ],
+        ]);
+
         Hooks::filter('locales.servable', fn ($servable, string $path = '') => $servable || $path === '/jobs' || str_starts_with($path, '/jobs/'));
         Hooks::filter('frontend.not_found', fn ($response, $request = null) => $response ?? $this->notFound($request));
         Hooks::filter('content.blocks', fn (string $html) => $this->expand($html), 25);

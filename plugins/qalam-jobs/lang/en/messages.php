@@ -81,4 +81,5 @@ return [
     'mail_staff_subject' => 'New application for :job from :name',
     'mail_applicant_subject' => 'We received your application for :job',
     'mail_applicant_body' => "Hello :name,\n\nThank you for applying for :job. We received your application and will contact you if it moves forward.",
+    'privacy_label' => 'Job applications',
 ];

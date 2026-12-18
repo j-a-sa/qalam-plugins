@@ -30,6 +30,11 @@
         .qc-err{background:#fef2f2;color:#991b1b}
         .qc-replying{display:flex;gap:.6rem;align-items:center;font-size:.9rem;background:rgba(0,0,0,.04);padding:.5rem .8rem;border-radius:.5rem}
         .qc-replying button{background:none;border:0;color:#991b1b;cursor:pointer;font:inherit}
+        img.qc-avatar{object-fit:cover;background:rgba(0,0,0,.06)}
+        .qc-pages{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1.5rem}
+        .qc-pages a,.qc-pages span{min-width:2.2rem;padding:.35rem .6rem;border-radius:.45rem;text-align:center;border:1px solid rgba(0,0,0,.15);text-decoration:none;color:inherit}
+        .qc-pages span{background:var(--q-primary,#0f3d3e);border-color:transparent;color:#fff}
+        .qc-signed{margin:0;font-size:.92rem}
         .qc-privacy{font-size:.8rem;opacity:.65;margin:0}
     </style>
 
@@ -38,44 +43,25 @@
     @if ($items !== [])
         <ol>
             @foreach ($items as $item)
-                <li class="qc-item" id="comment-{{ $item['id'] }}">
-                    <span class="qc-avatar" style="background:hsl({{ $item['hue'] }} 45% 42%)" aria-hidden="true">{{ $item['initials'] }}</span>
-                    <div class="qc-main">
-                        <div class="qc-meta">
-                            <span class="qc-name" dir="auto">{{ $item['name'] }}</span>
-                            @if ($item['staff'])<span class="qc-staff">{{ __('qalam-comments::messages.staff') }}</span>@endif
-                            <time class="qc-date" datetime="{{ $item['date'] }}">{{ $item['human'] }}</time>
-                        </div>
-                        <div class="qc-body" dir="auto">{!! $item['body'] !!}</div>
-                        @if ($open)
-                            <button type="button" class="qc-reply-btn" data-qc-reply="{{ $item['id'] }}" data-qc-name="{{ $item['name'] }}">{{ __('qalam-comments::messages.reply') }}</button>
-                        @endif
-                        @if ($item['replies'] !== [])
-                            <ol class="qc-replies">
-                                @foreach ($item['replies'] as $reply)
-                                    <li class="qc-item" id="comment-{{ $reply['id'] }}">
-                                        <span class="qc-avatar" style="background:hsl({{ $reply['hue'] }} 45% 42%)" aria-hidden="true">{{ $reply['initials'] }}</span>
-                                        <div class="qc-main">
-                                            <div class="qc-meta">
-                                                <span class="qc-name">{{ $reply['name'] }}</span>
-                                                @if ($reply['staff'])<span class="qc-staff">{{ __('qalam-comments::messages.staff') }}</span>@endif
-                                                <time class="qc-date" datetime="{{ $reply['date'] }}">{{ $reply['human'] }}</time>
-                                            </div>
-                                            <div class="qc-body" dir="auto">{!! $reply['body'] !!}</div>
-                                        </div>
-                                    </li>
-                                @endforeach
-                            </ol>
-                        @endif
-                    </div>
-                </li>
+                @include('qalam-comments::item', ['item' => $item])
             @endforeach
         </ol>
+        @if ($pages > 1)
+            <nav class="qc-pages" aria-label="{{ __('qalam-comments::messages.pages') }}">
+                @foreach (range(1, $pages) as $n)
+                    @if ($n === $page)<span aria-current="page">{{ $n }}</span>@else<a href="{{ $pageUrl($n) }}">{{ $n }}</a>@endif
+                @endforeach
+            </nav>
+        @endif
     @elseif ($open)
         <p>{{ __('qalam-comments::messages.be_first') }}</p>
     @endif
 
-    @if ($open)
+    @if ($open && $membersOnly && ! $user)
+        <p class="qc-note" style="background:rgba(0,0,0,.04)">{{ __('qalam-comments::messages.members_only') }}
+            <a href="{{ $loginUrl }}">{{ __('qalam-comments::messages.sign_in') }}</a>@if ($signUpUrl) · <a href="{{ $signUpUrl }}">{{ __('qalam-comments::messages.sign_up') }}</a>@endif
+        </p>
+    @elseif ($open)
         <form class="qc-form" method="post" action="{{ $action }}" novalidate data-qc-form>
             <h3 style="margin:0;font-size:1.1rem">{{ __('qalam-comments::messages.leave') }}</h3>
             <div class="qc-note qc-ok" data-qc-ok hidden role="status"></div>
@@ -86,7 +72,11 @@
             </div>
             <input type="hidden" name="parent_id" value="" data-qc-parent>
             <input type="hidden" name="_t" value="{{ $token }}">
+            @if ($user)<input type="hidden" name="_token" value="{{ csrf_token() }}">@endif
             <div class="qc-hp" aria-hidden="true"><label>Website <input type="text" name="_website" tabindex="-1" autocomplete="off"></label></div>
+            @if ($user)
+                <p class="qc-signed">{{ __('qalam-comments::messages.signed_in_as', ['name' => $user['name']]) }}</p>
+            @else
             <div class="qc-row">
                 <div>
                     <label for="qc-name">{{ __('qalam-comments::messages.name') }}</label>
@@ -97,6 +87,7 @@
                     <input id="qc-email" name="email" type="email" @required($requireEmail) maxlength="160" autocomplete="email" dir="ltr">
                 </div>
             </div>
+            @endif
             <div>
                 <label for="qc-body">{{ __('qalam-comments::messages.comment') }}</label>
                 <textarea id="qc-body" name="body" dir="auto" required minlength="2" maxlength="5000"></textarea>
@@ -104,7 +95,7 @@
             @if (($captcha ?? '') !== '')
                 {!! $captcha !!}
             @endif
-            <p class="qc-privacy">{{ __('qalam-comments::messages.privacy') }}</p>
+            <p class="qc-privacy">{{ __('qalam-comments::messages.privacy') }}@if ($privacyUrl) <a href="{{ $privacyUrl }}" rel="privacy-policy">{{ __('settings.privacy.link') }}</a>@endif</p>
             <button type="submit">{{ __('qalam-comments::messages.submit') }}</button>
         </form>
         <script nonce="{{ \App\Core\Security\Csp::nonce() }}">
@@ -120,7 +111,7 @@
                         replyingText.textContent = label.replace('%s', btn.getAttribute('data-qc-name'));
                         replying.hidden = false;
                         form.scrollIntoView({behavior: 'smooth', block: 'start'});
-                        form.querySelector('#qc-name').focus({preventScroll: true});
+                        (form.querySelector('#qc-name') || form.querySelector('#qc-body')).focus({preventScroll: true});
                     });
                 });
                 form.querySelector('[data-qc-cancel]').addEventListener('click', function () { parent.value = ''; replying.hidden = true; });
