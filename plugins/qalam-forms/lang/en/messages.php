@@ -148,4 +148,5 @@ return [
     'refunded' => 'The payment was refunded.',
     'refund_failed' => 'The refund did not go through: :reason',
     'dashboard_new' => '{0} no new messages|{1} 1 new message|[2,*] :count new messages',
+    'privacy_label' => 'Form submissions',
 ];

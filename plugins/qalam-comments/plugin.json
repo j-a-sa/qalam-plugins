@@ -1,7 +1,7 @@
 {
     "name": {"ar": "التعليقات", "en": "Qalam Comments"},
     "slug": "qalam-comments",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "description": {
         "ar": "تعليقات مع ردود ومراجعة قبل النشر وحماية من الرسائل المزعجة، وتنبيهات بالبريد.",
         "en": "Threaded comments with moderation, spam protection and email alerts."
@@ -10,5 +10,5 @@
     "class": "QalamComments\\Plugin",
     "namespace": "QalamComments\\",
     "permissions": ["db", "mail", "admin-pages", "cron"],
-    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0-rc.4"}
 }

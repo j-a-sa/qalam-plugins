@@ -2,6 +2,7 @@
 
 namespace QalamChat;
 
+use App\Core\Privacy\PersonalData;
 use App\Plugins\Hooks;
 use App\Plugins\Plugin as BasePlugin;
 use Illuminate\Console\Scheduling\Schedule;
@@ -14,6 +15,16 @@ class Plugin extends BasePlugin
 {
     public function register(): void
     {
+        Hooks::filter('privacy.personal_data', fn (array $sources) => $sources + [
+            'qalam-chat' => [
+                'label' => fn () => __('qalam-chat::messages.privacy_label'),
+                'model' => Conversation::class,
+                'email' => 'contact',
+                'export' => ['name', 'contact', 'page', 'created_at', 'messages'],
+                'erase' => PersonalData::DELETE,
+            ],
+        ]);
+
         Hooks::filter('ai.in_use', fn () => true);
         Hooks::filter('admin.hubs', fn (array $hubs) => $hubs + ['chat' => [
             'label' => __('qalam-chat::messages.hub'),

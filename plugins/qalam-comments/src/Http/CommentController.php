@@ -2,6 +2,7 @@
 
 namespace QalamComments\Http;
 
+use App\Core\Settings\AdminEmail;
 use App\Http\Controllers\FrontendController;
 use App\Models\Post;
 use App\Plugins\Hooks;
@@ -55,8 +56,18 @@ class CommentController
             return $this->reply($request, false, $captcha, 422, $record);
         }
 
-        $name = trim(strip_tags((string) $request->input('name')));
-        $email = mb_strtolower(trim((string) $request->input('email'))) ?: null;
+        $user = $request->user();
+
+        if ($user !== null && ! hash_equals((string) $request->session()->token(), (string) $request->input('_token'))) {
+            return $this->reply($request, false, $t('expired'), 419, $record);
+        }
+
+        if ($user === null && $plugin->membersOnly()) {
+            return $this->reply($request, false, $t('members_only'), 403, $record);
+        }
+
+        $name = $user ? mb_substr(trim((string) $user->name), 0, 80) : trim(strip_tags((string) $request->input('name')));
+        $email = $user ? mb_strtolower((string) $user->email) : (mb_strtolower(trim((string) $request->input('email'))) ?: null);
         $body = trim(str_replace("\r\n", "\n", (string) $request->input('body')));
         $errors = [];
 
@@ -75,8 +86,14 @@ class CommentController
         $parent = null;
 
         if ($request->filled('parent_id')) {
-            $parent = Comment::query()->approved()->where('post_id', $record->id)->find((int) $request->input('parent_id'));
-            $parent = $parent?->parent_id ? $parent->parent : $parent;
+            $parent = $plugin->depth() > 1 ? Comment::query()->approved()->where('post_id', $record->id)->find((int) $request->input('parent_id')) : null;
+            $chain = [];
+
+            for ($node = $parent; $node !== null && count($chain) <= Plugin::MAX_DEPTH * 4; $node = $node->parent) {
+                array_unshift($chain, $node);
+            }
+
+            $parent = $chain === [] ? null : $chain[min(count($chain), $plugin->depth() - 1) - 1];
 
             if (! $parent) {
                 $errors[] = $t('invalid_parent');
@@ -107,10 +124,11 @@ class CommentController
         $comment = Comment::query()->create([
             'post_id' => $record->id,
             'parent_id' => $parent?->id,
+            'user_id' => $user?->id,
             'name' => $name,
             'email' => $email,
             'body' => $body,
-            'status' => $flagged ? Comment::SPAM : (new Moderator($plugin))->status($name, $email, $body),
+            'status' => $flagged ? Comment::SPAM : (new Moderator($plugin))->status($name, $email, $body, $user?->id),
             'spam_reasons' => $reasons !== [] ? mb_substr(implode(',', $reasons), 0, 255) : null,
             'ip_hash' => hash('sha256', (string) $request->ip().config('app.key')),
             'user_agent' => mb_substr((string) $request->userAgent(), 0, 255) ?: null,
@@ -127,7 +145,7 @@ class CommentController
 
     private function notify(Plugin $plugin, Post $post, Comment $comment): void
     {
-        $recipients = array_values(array_filter(array_map('trim', explode(',', (string) $plugin->setting('notify_email'))), fn ($e) => filter_var($e, FILTER_VALIDATE_EMAIL)));
+        $recipients = $plugin->setting('notify', true) ? AdminEmail::recipients((string) $plugin->setting('notify_email')) : [];
 
         if ($recipients === []) {
             return;
@@ -155,6 +173,15 @@ class CommentController
         } catch (Throwable $e) {
             report($e);
         }
+    }
+
+    /** Sends a visitor to the sign-in page and brings them back to the comments afterwards. */
+    public function signIn(int $post): Response
+    {
+        $record = Post::query()->published()->findOrFail($post);
+        session()->put('url.intended', ViewData::postUrl($record).'#comments');
+
+        return redirect()->to(filament()->getLoginUrl());
     }
 
     private function reply(Request $request, bool $ok, string $message, int $status, ?Post $post = null, ?Comment $comment = null): Response

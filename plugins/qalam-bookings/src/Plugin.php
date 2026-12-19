@@ -2,6 +2,7 @@
 
 namespace QalamBookings;
 
+use App\Core\Privacy\PersonalData;
 use App\Plugins\Hooks;
 use App\Plugins\Plugin as BasePlugin;
 use Illuminate\Console\Scheduling\Schedule;
@@ -10,6 +11,7 @@ use QalamBookings\Filament\BookingSettingsPage;
 use QalamBookings\Filament\Resources\Bookings\BookingResource;
 use QalamBookings\Filament\Resources\Events\EventResource;
 use QalamBookings\Filament\Resources\Services\ServiceResource;
+use QalamBookings\Models\Booking;
 use QalamBookings\Models\Event;
 use QalamBookings\Models\Service;
 
@@ -17,6 +19,16 @@ class Plugin extends BasePlugin
 {
     public function register(): void
     {
+        Hooks::filter('privacy.personal_data', fn (array $sources) => $sources + [
+            'qalam-bookings' => [
+                'label' => fn () => __('qalam-bookings::messages.privacy_label'),
+                'model' => Booking::class,
+                'email' => 'email',
+                'export' => ['title', 'name', 'phone', 'email', 'notes', 'status', 'starts_at', 'ends_at', 'created_at'],
+                'erase' => PersonalData::DELETE,
+            ],
+        ]);
+
         Hooks::filter('customers.sources', fn (array $sources) => $sources + ['bookings' => true]);
         Hooks::filter('customers.records', fn (array $rows) => array_merge($rows, self::customerRows()));
         Hooks::filter('sitemap.urls', fn (array $urls) => array_merge($urls, $this->sitemap()));

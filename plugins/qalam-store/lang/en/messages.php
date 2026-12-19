@@ -205,4 +205,8 @@ return [
     'adjustment_failed' => 'We could not apply your balance to this order. Please try again.',
     'adjustments' => 'Balances and discounts',
     'method_balance' => 'Paid from balance',
+    'privacy_orders' => 'Store orders',
+    'privacy_subscriptions' => 'Store subscriptions',
+    'privacy_reviews' => 'Product reviews',
+    'privacy_kept' => 'Orders and subscriptions are kept for tax and accounting records.',
 ];

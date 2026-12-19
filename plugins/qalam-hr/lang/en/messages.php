@@ -95,4 +95,6 @@ return [
     'documents_mail_body' => "Hello :name,\n\nThese documents expire soon or have expired:\n\n:list\n\nReview them here: :url\n",
     'dashboard_label' => 'Employees',
     'dashboard_pending' => '{1} leave request waiting|[2,*] :count leave requests waiting',
+    'privacy_label' => 'Employee records',
+    'privacy_kept' => 'Employee records are kept as employment records; edit or delete them in HR.',
 ];

@@ -2,7 +2,7 @@
 
 namespace QalamStore;
 
-use App\Models\User;
+use App\Core\Settings\AdminEmail;
 use Illuminate\Support\Facades\Mail;
 use QalamStore\Models\Order;
 use QalamStore\Payments\Gateways;
@@ -34,9 +34,7 @@ final class Mailer
         }
 
         $custom = trim((string) $this->plugin->setting('notify_email'));
-        $admins = filter_var($custom, FILTER_VALIDATE_EMAIL)
-            ? [$custom]
-            : User::role('admin')->pluck('email')->filter(fn ($e) => filter_var($e, FILTER_VALIDATE_EMAIL))->values()->all();
+        $admins = AdminEmail::recipients($custom);
 
         if ($admins !== []) {
             $this->send($admins, __('qalam-store::messages.mail_admin_subject', ['number' => $order->number, 'total' => $data['total']]), view('qalam-store::mail', $data + ['admin' => true])->render());

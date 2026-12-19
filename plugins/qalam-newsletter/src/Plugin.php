@@ -2,6 +2,7 @@
 
 namespace QalamNewsletter;
 
+use App\Core\Privacy\PersonalData;
 use App\Models\Post;
 use App\Plugins\Hooks;
 use App\Plugins\Plugin as BasePlugin;
@@ -20,6 +21,16 @@ class Plugin extends BasePlugin
 {
     public function register(): void
     {
+        Hooks::filter('privacy.personal_data', fn (array $sources) => $sources + [
+            'qalam-newsletter' => [
+                'label' => fn () => __('qalam-newsletter::messages.privacy_label'),
+                'model' => Subscriber::class,
+                'email' => 'email',
+                'export' => ['email', 'name', 'locale', 'status', 'source', 'created_at'],
+                'erase' => PersonalData::DELETE,
+            ],
+        ]);
+
         Hooks::filter('admin.hubs', fn (array $hubs) => $hubs + ['newsletter' => [
             'label' => __('qalam-newsletter::messages.group'),
             'icon' => 'heroicon-o-newspaper',

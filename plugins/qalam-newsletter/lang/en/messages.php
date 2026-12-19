@@ -159,4 +159,5 @@ return [
     'mailchimp_sync' => 'Sync now',
     'mailchimp_sync_confirm' => 'Sends every confirmed and unsubscribed subscriber, with their tags, to the Mailchimp audience. The rest goes out in the background every minute.',
     'mailchimp_synced' => ':count subscribers queued for Mailchimp.',
+    'privacy_label' => 'Newsletter subscription',
 ];

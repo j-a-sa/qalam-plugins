@@ -159,4 +159,5 @@ return [
     'mailchimp_sync' => 'مزامنة الآن',
     'mailchimp_sync_confirm' => 'يُرسل كل المشتركين المؤكدين والملغين مع وسومهم إلى جمهور Mailchimp، ويُكمل الباقي في الخلفية كل دقيقة.',
     'mailchimp_synced' => 'أُضيف :count مشترك إلى طابور المزامنة مع Mailchimp.',
+    'privacy_label' => 'الاشتراك في النشرة',
 ];

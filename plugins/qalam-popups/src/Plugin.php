@@ -2,16 +2,28 @@
 
 namespace QalamPopups;
 
+use App\Core\Privacy\PersonalData;
 use App\Plugins\Hooks;
 use App\Plugins\Plugin as BasePlugin;
 use QalamPopups\Filament\Resources\Leads\LeadResource;
 use QalamPopups\Filament\Resources\Popups\PopupResource;
+use QalamPopups\Models\Lead;
 use QalamPopups\Models\Popup;
 
 class Plugin extends BasePlugin
 {
     public function register(): void
     {
+        Hooks::filter('privacy.personal_data', fn (array $sources) => $sources + [
+            'qalam-popups' => [
+                'label' => fn () => __('qalam-popups::messages.privacy_label'),
+                'model' => Lead::class,
+                'email' => 'email',
+                'export' => ['email', 'name', 'page', 'created_at'],
+                'erase' => PersonalData::DELETE,
+            ],
+        ]);
+
         Hooks::filter('theme.body_end', fn (string $html) => $html.$this->runtime(), 70);
     }
 

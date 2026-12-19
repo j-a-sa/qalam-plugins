@@ -119,4 +119,5 @@ return [
     'expired_subject' => 'Your membership has ended',
     'expired_mail' => "Hello :name,\n\nYour membership has ended. You can renew it here: :url",
     'free_plan_used' => 'You already used this free plan. Choose another plan to continue.',
+    'privacy_label' => 'Memberships',
 ];

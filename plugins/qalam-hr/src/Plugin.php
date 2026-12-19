@@ -2,6 +2,7 @@
 
 namespace QalamHr;
 
+use App\Core\Privacy\PersonalData;
 use App\Plugins\Hooks;
 use App\Plugins\Plugin as BasePlugin;
 use Illuminate\Console\Scheduling\Schedule;
@@ -17,6 +18,17 @@ class Plugin extends BasePlugin
 {
     public function register(): void
     {
+        Hooks::filter('privacy.personal_data', fn (array $sources) => $sources + [
+            'qalam-hr' => [
+                'label' => fn () => __('qalam-hr::messages.privacy_label'),
+                'model' => Employee::class,
+                'email' => 'email',
+                'export' => ['number', 'name', 'email', 'phone', 'national_id', 'nationality', 'job_title', 'contract_type', 'status', 'created_at'],
+                'erase' => PersonalData::KEEP,
+                'reason' => fn () => __('qalam-hr::messages.privacy_kept'),
+            ],
+        ]);
+
         Hooks::action('qalam-jobs.hired', function ($application = null) {
             try {
                 Hr::fromApplication($application);

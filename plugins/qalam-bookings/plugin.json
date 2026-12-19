@@ -1,7 +1,7 @@
 {
     "name": {"ar": "الحجوزات", "en": "Qalam Bookings"},
     "slug": "qalam-bookings",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "description": {
         "ar": "حجز المواعيد للخدمات والتسجيل في الفعاليات، مع أوقات العمل والسعة وتذكير تلقائي بالبريد وزر لإرسال تذكير عبر واتساب وملف تقويم.",
         "en": "Appointment booking for services and event registration, with working hours, capacity, automatic email reminders, a one-tap WhatsApp reminder button and calendar files."
@@ -11,5 +11,5 @@
     "namespace": "QalamBookings\\",
     "settings_page": "QalamBookings\\Filament\\BookingSettingsPage",
     "permissions": ["db", "filesystem", "mail", "admin-pages", "cron"],
-    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0-rc.4"}
 }

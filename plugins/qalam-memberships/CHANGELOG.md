@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3
+
+- Members show in Tools > Personal data: exported, and deleted on erase.
+- Member alerts go to the administration email in Settings when the memberships alert address is empty.
+- Needs Qalam 1.0.0-rc.4.
+
 ## 1.0.2
 
 - Saving a plan refreshes the pages that show it.

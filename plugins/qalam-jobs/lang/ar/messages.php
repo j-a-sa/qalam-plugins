@@ -81,4 +81,5 @@ return [
     'mail_staff_subject' => 'طلب جديد لوظيفة :job من :name',
     'mail_applicant_subject' => 'وصلنا طلبك لوظيفة :job',
     'mail_applicant_body' => "مرحباً :name،\n\nشكراً لتقديمك على وظيفة :job. وصلنا طلبك وسنتواصل معك إن انتقل إلى المرحلة التالية.",
+    'privacy_label' => 'طلبات التوظيف',
 ];

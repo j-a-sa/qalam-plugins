@@ -8,7 +8,7 @@ class Moderator
 {
     public function __construct(private Plugin $plugin) {}
 
-    public function status(string $name, ?string $email, string $body): string
+    public function status(string $name, ?string $email, string $body, ?int $userId = null): string
     {
         $text = mb_strtolower($name.' '.$email.' '.$body);
 
@@ -28,8 +28,10 @@ class Moderator
 
         return match ((string) $this->plugin->setting('moderation', 'known')) {
             'none' => Comment::APPROVED,
-            'known' => $email && Comment::query()->approved()->where('email', mb_strtolower($email))->where('is_staff', false)->exists()
-                && ! \App\Models\User::query()->whereRaw('lower(email) = ?', [mb_strtolower($email)])->exists() ? Comment::APPROVED : Comment::PENDING,
+            'known' => $userId !== null
+                ? (Comment::query()->approved()->where('user_id', $userId)->exists() ? Comment::APPROVED : Comment::PENDING)
+                : ($email && Comment::query()->approved()->where('email', mb_strtolower($email))->where('is_staff', false)->whereNull('user_id')->exists()
+                    && ! \App\Models\User::query()->whereRaw('lower(email) = ?', [mb_strtolower($email)])->exists() ? Comment::APPROVED : Comment::PENDING),
             default => Comment::PENDING,
         };
     }
